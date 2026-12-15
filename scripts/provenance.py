@@ -57,6 +57,7 @@ ORGS = {
     "comsoc": ("IEEE ComSoc", "media", r"comsoc"),
     "substrate": ("The Substrate", "media", r"the substrate"),
     "isec": ("International Security (journal)", "academic", r"international security"),
+    "foreignaffairs": ("Foreign Affairs", "media", r"foreign affairs"),
     "newyorker": ("The New Yorker", "media", r"new yorker"),
     "cts": ("Center for Technology and Statecraft", "think-tank", r"center for technology and statecraft"),
     "telegeography": ("TeleGeography", "analyst", r"telegeography"),
@@ -70,7 +71,7 @@ PUBLISHER = {
     "digitimes": "digitimes", "futurum": "futurum", "taipeitimes": "taipeitimes", "rusi": "rusi",
     "register": "theregister", "fortune": "fortune", "techcrunch": "techcrunch", "cnbc": "reuters",
     "washtimes": "washtimes", "rand": "rand", "brookings": "brookings", "csis": "csis", "benzinga": "benzinga",
-    "wccftech": "wccftech", "farrell": "isec", "nyt": "nyt", "newyorker": "newyorker",
+    "wccftech": "wccftech", "farrell": "isec", "nyt": "nyt", "newyorker": "newyorker", "foreignaffairs": "foreignaffairs",
 }
 ATTRIB = re.compile(r"according to|estimat|report|cit(?:ed|ing|es)|data from|analys|said|says|figures|survey|research|note[sd]?\b|study|per\b", re.I)
 

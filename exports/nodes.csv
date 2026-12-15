@@ -1,35 +1,36 @@
 id,label,type,region,chokepoint,degree,betweenness
-minerals,"Critical minerals (gallium, germanium, rare earths)",resource,CN,True,3,0.0782
-eda,"EDA software (Synopsys, Cadence)",company,US,True,2,0.0056
-asml,ASML,company,NL,True,6,0.2692
-equip_us_jp,"US & Japanese equipment (AMAT, Lam, KLA, TEL)",company,US/JP,False,3,0.0757
-euv,EUV lithography,technology,,True,2,0.038
-duv,Immersion DUV lithography,technology,,False,2,0.0262
-nvidia,Nvidia,company,US,False,3,0.0574
-hyperscalers,Hyperscalers & frontier AI labs,company,US,False,1,0.0
-tsmc,TSMC,company,TW,True,7,0.1982
+minerals,"Critical minerals (gallium, germanium, rare earths)",resource,CN,True,3,0.0753
+eda,"EDA software (Synopsys, Cadence)",company,US,True,2,0.0053
+asml,ASML,company,NL,True,6,0.2612
+equip_us_jp,"US & Japanese equipment (AMAT, Lam, KLA, TEL)",company,US/JP,False,3,0.073
+euv,EUV lithography,technology,,True,2,0.0356
+duv,Immersion DUV lithography,technology,,False,2,0.0245
+nvidia,Nvidia,company,US,False,3,0.0558
+hyperscalers,Hyperscalers & frontier AI labs,company,US,False,2,0.0
+tsmc,TSMC,company,TW,True,7,0.1983
 logic,Advanced logic fabrication (≤7nm),technology,,True,2,0.0
-hbm_makers,"SK hynix, Samsung, Micron",company,KR/US,True,3,0.0542
+hbm_makers,"SK hynix, Samsung, Micron",company,KR/US,True,3,0.0507
 hbm,HBM memory,technology,,True,2,0.0113
-cowos,Advanced packaging (CoWoS),technology,,True,4,0.0839
-accelerators,AI accelerators (Western),technology,,False,4,0.0948
-huawei,Huawei (Ascend),company,CN,False,2,0.0192
-smic,SMIC,company,CN,False,7,0.2741
-cxmt,CXMT,company,CN,False,2,0.0121
-ascend,Ascend accelerators,technology,CN,False,4,0.0934
-cn_labs,"Chinese AI labs (DeepSeek, Alibaba…)",company,CN,False,3,0.0354
-remote,Third-country data centers (remote access),company,,False,4,0.1377
-us_gov,US government (Commerce/BIS),government,US,False,2,0.0207
-nl_gov,Dutch government,government,NL,False,2,0.0667
-cn_gov,Chinese government,government,CN,False,2,0.0128
-us_controls,US export controls (2022→2026),policy,US,False,6,0.3268
+cowos,Advanced packaging (CoWoS),technology,,True,4,0.0986
+accelerators,AI accelerators (Western),technology,,False,5,0.1511
+huawei,Huawei (Ascend),company,CN,False,2,0.0179
+smic,SMIC,company,CN,False,7,0.2629
+cxmt,CXMT,company,CN,False,2,0.0127
+ascend,Ascend accelerators,technology,CN,False,4,0.0959
+cn_labs,"Chinese AI labs (DeepSeek, Alibaba…)",company,CN,False,3,0.0439
+remote,Third-country data centers (remote access),company,,False,4,0.1539
+us_gov,US government (Commerce/BIS),government,US,False,2,0.0193
+nl_gov,Dutch government,government,NL,False,2,0.0645
+cn_gov,Chinese government,government,CN,False,2,0.012
+us_controls,US export controls (2022→2026),policy,US,False,6,0.3265
 match_act,MATCH Act (proposed),policy,US,False,1,0.0
-big_fund,Big Fund III (CNY 344 bn),policy,CN,False,3,0.0735
-cn_mineral_controls,Chinese mineral controls,policy,CN,False,2,0.0197
-chips_act,CHIPS Act (US),policy,US,False,2,0.0103
+big_fund,Big Fund III (CNY 344 bn),policy,CN,False,3,0.0709
+cn_mineral_controls,Chinese mineral controls,policy,CN,False,2,0.0185
+chips_act,CHIPS Act (US),policy,US,False,2,0.0097
 zeiss,Zeiss (EUV optics),company,DE,True,1,0.0
-wafers,"Silicon wafers (Shin-Etsu, SUMCO, GlobalWafers)",resource,JP/TW,True,2,0.0244
+wafers,"Silicon wafers (Shin-Etsu, SUMCO, GlobalWafers)",resource,JP/TW,True,2,0.0228
 west_capital,"US investors (banks, funds, pensions)",company,US,False,1,0.0
+servers,"AI server assembly (Foxconn, Quanta)",company,TW,True,2,0.0
 v_ai_demand,Demand for AI compute,variable,,False,,
 v_west_compute,AI compute available (West),variable,,False,,
 v_capability,AI model capability,variable,,False,,

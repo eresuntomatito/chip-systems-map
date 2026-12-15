@@ -148,5 +148,10 @@
   "file": "sources/pdf/newyorker-2026-computer-chips.pdf",
   "sha256": "134c6317163247401f8ccbcb07e081fda81a1b662e5621f234f616ea37771741",
   "bytes": 19334654
+ },
+ "foreignaffairs-2026-ai-ambitions-taiwan": {
+  "file": "sources/pdf/foreignaffairs-2026-ai-ambitions-taiwan.pdf",
+  "sha256": "b63403a71958a7fe940ef297451ab5c46e11cf64ea63c2d3abcef0b9b8bf1ab0",
+  "bytes": 2522451
  }
 }

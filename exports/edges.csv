@@ -39,11 +39,13 @@ e37,big_fund,cxmt,funds,,fortune-2024-big-fund-iii
 e38,cn_gov,cn_mineral_controls,enacts,,spglobal-2026-minerals-pause
 e39,cn_mineral_controls,minerals,restricts,,ui-2025-mineral-export-restrictions
 e40,us_gov,chips_act,enacts,,sia-bcg-2024-emerging-resilience
-e41,chips_act,tsmc,funds,,sia-bcg-2024-emerging-resilience
+e41,chips_act,tsmc,funds,,sia-bcg-2024-emerging-resilience;foreignaffairs-2026-ai-ambitions-taiwan
 e42,zeiss,asml,supplies,,newyorker-2026-computer-chips
 e43,wafers,tsmc,supplies,,newyorker-2026-computer-chips
 e44,wafers,smic,supplies,,cset-2021-supply-chain
 e45,west_capital,remote,funds,,nyt-2026-china-loophole-nvidia
+e46,accelerators,servers,input_to,,foreignaffairs-2026-ai-ambitions-taiwan
+e47,servers,hyperscalers,supplies,,foreignaffairs-2026-ai-ambitions-taiwan
 c1,v_ai_demand,v_vendor_revenue,causes,+,toms-2023-tsmc-cowos-shortage
 c2,v_vendor_revenue,v_capacity_invest,causes,+,digitimes-2026-cowos-cagr
 c3,v_capacity_invest,v_west_compute,causes,+,wccftech-cowos-price

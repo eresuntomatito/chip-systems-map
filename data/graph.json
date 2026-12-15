@@ -170,6 +170,12 @@
      "claim": "Bloomberg Economics estimates the first year of a war over Taiwan could cost the world economy $10.6 trillion.",
      "quote": "the first year of a war over Taiwan could cost the world economy $10.6 trillion",
      "confidence": "medium"
+    },
+    {
+     "source": "foreignaffairs-2026-ai-ambitions-taiwan",
+     "claim": "Taiwan's foreign minister puts Taiwan's share of the most advanced chips above 90% (consistent with SIA/BCG).",
+     "quote": "Taiwan produces more than 90 percent of the world's most cutting-edge semiconductors",
+     "confidence": "medium"
     }
    ]
   },
@@ -532,6 +538,28 @@
      "claim": "US financial firms put nearly $7.5 billion into China-linked data-center companies in Southeast Asia.",
      "quote": "Wall Street banks, Connecticut hedge funds and state pension administrators had poured nearly $7.5 billion",
      "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "servers",
+   "label": "AI server assembly (Foxconn, Quanta)",
+   "type": "company",
+   "region": "TW",
+   "desc": "Accelerators become usable compute only once built into servers and racks; Taiwanese contract manufacturers dominate.",
+   "chokepoint": true,
+   "evidence": [
+    {
+     "source": "foreignaffairs-2026-ai-ambitions-taiwan",
+     "claim": "Taiwanese companies assemble roughly 90% of the servers powering the AI economy.",
+     "quote": "Taiwanese companies also assemble roughly 90 percent of the servers that power the global AI economy",
+     "confidence": "medium"
+    },
+    {
+     "source": "foreignaffairs-2026-ai-ambitions-taiwan",
+     "claim": "Foxconn alone accounts for about 40% of the AI server market.",
+     "quote": "Foxconn, which accounts for approximately 40 percent of the world's AI server market",
+     "confidence": "medium"
     }
    ]
   },
@@ -1271,6 +1299,12 @@
      "claim": "Over 100 announced projects spread geographically.",
      "quote": "over 100 new semiconductor manufacturing",
      "confidence": "medium"
+    },
+    {
+     "source": "foreignaffairs-2026-ai-ambitions-taiwan",
+     "claim": "TSMC has committed $265 billion to fabs in Arizona.",
+     "quote": "TSMC has committed to investing $265 billion in semiconductor fabrication plants in Arizona",
+     "confidence": "high"
     }
    ]
   },
@@ -1329,6 +1363,34 @@
      "claim": "Nearly half of the China-linked data-center projects received US investment.",
      "quote": "Nearly half of the data center projects with Chinese ties have received U.S. investment",
      "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e46",
+   "from": "accelerators",
+   "to": "servers",
+   "rel": "input_to",
+   "evidence": [
+    {
+     "source": "foreignaffairs-2026-ai-ambitions-taiwan",
+     "claim": "Taiwan manufactures the AI servers on which US platforms run.",
+     "quote": "Taiwan is the world's leading manufacturer of the AI servers on which they run",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e47",
+   "from": "servers",
+   "to": "hyperscalers",
+   "rel": "supplies",
+   "evidence": [
+    {
+     "source": "foreignaffairs-2026-ai-ambitions-taiwan",
+     "claim": "Foxconn and Quanta build servers for Alphabet, Amazon and Meta.",
+     "quote": "including Alphabet, Amazon, and Meta",
+     "confidence": "medium"
     }
    ]
   }

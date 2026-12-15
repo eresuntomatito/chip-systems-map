@@ -396,5 +396,19 @@
   "get": "user-provided",
   "share": "private",
   "note": "Provided by the user (subscription). Long-form feature; full article URL is truncated in the saved PDF."
+ },
+ {
+  "id": "foreignaffairs-2026-ai-ambitions-taiwan",
+  "title": "America's AI Ambitions Depend on Taiwan",
+  "publisher": "Foreign Affairs",
+  "authors": "Lin Chia-lung (Taiwan's Minister of Foreign Affairs)",
+  "date": "2026-11-03",
+  "kind": "analysis",
+  "url": "https://www.foreignaffairs.com/taiwan/",
+  "pdf_url": "",
+  "get": "user-provided",
+  "share": "private",
+  "perspective": "Interested party: written by Taiwan's foreign minister to argue for US-Taiwan partnership.",
+  "note": "Provided by the user. Advocacy essay; treat its figures as claims by an interested party and corroborate. Full URL truncated in the saved PDF."
  }
 ]

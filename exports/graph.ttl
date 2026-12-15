@@ -33,6 +33,7 @@ cm:chips_act a cm:Policy ; rdfs:label "CHIPS Act (US)" .
 cm:zeiss a cm:Company ; rdfs:label "Zeiss (EUV optics)" ; cm:chokepoint true .
 cm:wafers a cm:Resource ; rdfs:label "Silicon wafers (Shin-Etsu, SUMCO, GlobalWafers)" ; cm:chokepoint true .
 cm:west_capital a cm:Company ; rdfs:label "US investors (banks, funds, pensions)" .
+cm:servers a cm:Company ; rdfs:label "AI server assembly (Foxconn, Quanta)" ; cm:chokepoint true .
 cm:v_ai_demand a cm:Variable ; rdfs:label "Demand for AI compute" .
 cm:v_west_compute a cm:Variable ; rdfs:label "AI compute available (West)" .
 cm:v_capability a cm:Variable ; rdfs:label "AI model capability" .
@@ -84,6 +85,7 @@ cm:src_wccftech_cowos_price a cm:Source ; dct:title "TSMC CoWoS price hike of up
 cm:src_farrell_newman_2019 a cm:Source ; dct:title "Weaponized Interdependence: How Global Economic Networks Shape State Coercion" ; dct:publisher "International Security 44(1)" ; dct:date "2019" ; cm:url <https://doi.org/10.1162/isec_a_00351> .
 cm:src_nyt_2026_china_loophole_nvidia a cm:Source ; dct:title "How China Exploited a Loophole to Gain Access to Nvidia Chips and American Money" ; dct:publisher "The New York Times" ; dct:date "2026-12-07" ; cm:url <https://www.nytimes.com/2026/12/07/technology/> .
 cm:src_newyorker_2026_computer_chips a cm:Source ; dct:title "Computer Chips Are the Most Magnificent Things Humanity Has Ever Made" ; dct:publisher "The New Yorker" ; dct:date "2026-10-19" ; cm:url <https://www.newyorker.com/magazine/2026/10/26/> .
+cm:src_foreignaffairs_2026_ai_ambitions_taiwan a cm:Source ; dct:title "America's AI Ambitions Depend on Taiwan" ; dct:publisher "Foreign Affairs" ; dct:date "2026-11-03" ; cm:url <https://www.foreignaffairs.com/taiwan/> .
 
 cm:minerals cm:supplies cm:equip_us_jp .
 cm:e1 a cm:Claim ; cm:subject cm:minerals ; cm:predicate cm:supplies ; cm:object cm:equip_us_jp ;
@@ -211,7 +213,8 @@ cm:e40 a cm:Claim ; cm:subject cm:us_gov ; cm:predicate cm:enacts ; cm:object cm
     cm:supportedBy cm:src_sia_bcg_2024_emerging_resilience .
 cm:chips_act cm:funds cm:tsmc .
 cm:e41 a cm:Claim ; cm:subject cm:chips_act ; cm:predicate cm:funds ; cm:object cm:tsmc ;
-    cm:supportedBy cm:src_sia_bcg_2024_emerging_resilience .
+    cm:supportedBy cm:src_sia_bcg_2024_emerging_resilience ;
+    cm:supportedBy cm:src_foreignaffairs_2026_ai_ambitions_taiwan .
 cm:zeiss cm:supplies cm:asml .
 cm:e42 a cm:Claim ; cm:subject cm:zeiss ; cm:predicate cm:supplies ; cm:object cm:asml ;
     cm:supportedBy cm:src_newyorker_2026_computer_chips .
@@ -224,6 +227,12 @@ cm:e44 a cm:Claim ; cm:subject cm:wafers ; cm:predicate cm:supplies ; cm:object 
 cm:west_capital cm:funds cm:remote .
 cm:e45 a cm:Claim ; cm:subject cm:west_capital ; cm:predicate cm:funds ; cm:object cm:remote ;
     cm:supportedBy cm:src_nyt_2026_china_loophole_nvidia .
+cm:accelerators cm:input_to cm:servers .
+cm:e46 a cm:Claim ; cm:subject cm:accelerators ; cm:predicate cm:input_to ; cm:object cm:servers ;
+    cm:supportedBy cm:src_foreignaffairs_2026_ai_ambitions_taiwan .
+cm:servers cm:supplies cm:hyperscalers .
+cm:e47 a cm:Claim ; cm:subject cm:servers ; cm:predicate cm:supplies ; cm:object cm:hyperscalers ;
+    cm:supportedBy cm:src_foreignaffairs_2026_ai_ambitions_taiwan .
 cm:v_ai_demand cm:increases cm:v_vendor_revenue .
 cm:c1 a cm:Claim ; cm:subject cm:v_ai_demand ; cm:predicate cm:increases ; cm:object cm:v_vendor_revenue ;
     cm:supportedBy cm:src_toms_2023_tsmc_cowos_shortage .

@@ -107,7 +107,7 @@ const COLOR = {company:"var(--sky)", technology:"var(--mint)", resource:"var(--l
 const TYPE_ES = {company:"Company", technology:"Technology / capability", resource:"Resource", policy:"Policy", government:"Government", variable:"Causal variable"};
 const REL_ES = {supplies:"supplies", produces:"produces", enables:"enables", input_to:"is an input to", designs_for:"designs for (fab)", restricts:"restricts", enacts:"enacts", funds:"funds", licenses:"licenses", pressures:"pressures"};
 const FLOW = ["supplies","produces","enables","input_to","funds"];
-const COL = {zeiss:0,wafers:1,west_capital:5,minerals:0,eda:0,cn_mineral_controls:0, asml:1,equip_us_jp:1,nl_gov:1,match_act:1, euv:2,duv:2,nvidia:2,huawei:2,big_fund:2,cn_gov:2, tsmc:3,smic:3,hbm_makers:3,cxmt:3,chips_act:3,us_gov:3, logic:4,hbm:4,cowos:4,us_controls:4, accelerators:5,ascend:5, hyperscalers:6,remote:6,cn_labs:6};
+const COL = {zeiss:0,wafers:1,west_capital:5,servers:5,minerals:0,eda:0,cn_mineral_controls:0, asml:1,equip_us_jp:1,nl_gov:1,match_act:1, euv:2,duv:2,nvidia:2,huawei:2,big_fund:2,cn_gov:2, tsmc:3,smic:3,hbm_makers:3,cxmt:3,chips_act:3,us_gov:3, logic:4,hbm:4,cowos:4,us_controls:4, accelerators:5,ascend:5, hyperscalers:6,remote:6,cn_labs:6};
 const CN = new Set(["CN"]);
 const STATS = DATA.stats, ORGS = DATA.orgs;
 const KIND_COLOR = {report:"var(--mint)", analysis:"var(--sky)", news:"var(--rose)", academic:"var(--lav)"};
@@ -290,7 +290,7 @@ function sourcePanel(id){
   for (const kind of ["nodes","edges","causal","constraints"]) for (const o of G[kind]) for (const e of (o.evidence||[])) if (e.source === id) claims.push({o, kind, e});
   const cs = DATA.cites.filter(c => c.from === id).sort((a,b) => (b.kind==="cites") - (a.kind==="cites") || b.count - a.count);
   return `<span class="tag">${esc(s.kind)}</span><span class="tag">${s.share==="public" ? "Shareable" : "Private copy"}</span>${PDFS.has(id) ? `<span class="tag">PDF in repo</span>` : `<span class="tag hot">PDF pending</span>`}
-  <h2>${esc(s.title)}</h2><p class="lede">${esc(s.publisher)} · ${esc(s.authors)} · ${esc(s.date)} · <a href="${esc(s.url)}">open original</a></p>
+  <h2>${esc(s.title)}</h2>${s.perspective ? `<p class="pend">⚠ ${esc(s.perspective)}</p>` : ""}<p class="lede">${esc(s.publisher)} · ${esc(s.authors)} · ${esc(s.date)} · <a href="${esc(s.url)}">open original</a></p>
   <div class="cols" style="gap:12px;margin:14px 0"><div class="stat"><div class="big">${st.claims}</div><span>claims backed</span></div><div class="stat"><div class="big">${st.verified}</div><span>quotes verified</span></div><div class="stat"><div class="big">${st.cited_by.length}</div><span>sources cite it</span></div></div>
   <h3>Claims it backs</h3>${claims.map(c => `<div class="ev conf-${esc(c.e.confidence)}"><a href="#" data-goto="${esc(c.o.id)}" data-kind="${c.kind}">${esc(targetName(c.o))}</a>: ${esc(c.e.claim)}${quoteHTML(c.e)}</div>`).join("") || `<p class="lede">None yet.</p>`}
   <h3>Whom it cites</h3>${cs.map(c => `<div class="ev"><a href="#" data-org="${esc(c.to)}">${esc(ORGS[c.to].name)}</a> <small>${c.kind} · ${c.count}×</small><small>${esc(c.example)}</small></div>`).join("") || `<p class="lede">No organisations detected.</p>`}
