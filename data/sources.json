@@ -521,7 +521,7 @@
   "kind": "academic",
   "url": "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/",
   "pdf_url": "",
-  "get": "pdf-from-landing-page",
+  "get": "user-provided",
   "share": "private"
  },
  {
@@ -546,7 +546,7 @@
   "kind": "academic",
   "url": "https://doi.org/10.1002/sdr.261",
   "pdf_url": "",
-  "get": "pdf-from-landing-page",
+  "get": "user-provided",
   "share": "private"
  },
  {
@@ -558,9 +558,9 @@
   "kind": "academic",
   "url": "https://scholar.google.com/scholar?q=The+Fifth+Discipline:+The+Art+and+Practice+of+the+Learning+Organization",
   "pdf_url": "",
-  "get": "book",
+  "get": "user-provided",
   "share": "private",
-  "note": "Book: cited by chapter; a PDF is optional."
+  "note": "Front matter and opening chapters only (OCR from a scan). Private, kept out of git."
  },
  {
   "id": "kim-1994-systems-archetypes",
@@ -684,7 +684,7 @@
   "kind": "academic",
   "url": "https://scholar.google.com/scholar?q=Foundations+of+Modern+Query+Languages+for+Graph+Databases",
   "pdf_url": "",
-  "get": "pdf-from-landing-page",
+  "get": "user-provided",
   "share": "private"
  },
  {
@@ -758,5 +758,44 @@
   "pdf_url": "",
   "get": "print-to-pdf",
   "share": "public"
+ },
+ {
+  "id": "sterman-2002-esd-system-dynamics",
+  "title": "System Dynamics: Systems Thinking and Modeling for a Complex World",
+  "publisher": "MIT Engineering Systems Division, Working Paper ESD-WP-2003-01.13",
+  "authors": "John D. Sterman",
+  "date": "2002-05",
+  "kind": "academic",
+  "url": "https://dspace.mit.edu/handle/1721.1/102741",
+  "pdf_url": "",
+  "get": "pdf-from-landing-page",
+  "share": "private",
+  "note": "Sterman's own short summary of the ideas in Business Dynamics (2000); used where the book itself is not in the repo."
+ },
+ {
+  "id": "lane-1997-industrial-dynamics-review",
+  "title": "Review of Industrial Dynamics (J. W. Forrester)",
+  "publisher": "Journal of the Operational Research Society 48(10)",
+  "authors": "David C. Lane",
+  "date": "1997",
+  "kind": "academic",
+  "url": "https://doi.org/10.1057/palgrave.jors.2600946",
+  "pdf_url": "",
+  "get": "pdf-from-landing-page",
+  "share": "private",
+  "note": "A review of Forrester's book, not the book itself: secondary source for Forrester's ideas."
+ },
+ {
+  "id": "branz-2021-system-archetypes",
+  "title": "System Archetypes",
+  "publisher": "Social System Design Lab, Washington University in St. Louis",
+  "authors": "Mikayla Branz, Allie Farrell, Min Hu, William Liem, Ellis Ballard",
+  "date": "2021-04",
+  "kind": "report",
+  "url": "https://openscholarship.wustl.edu/ssdl/",
+  "pdf_url": "",
+  "get": "pdf-from-landing-page",
+  "share": "private",
+  "note": "Teaching guide with templates and examples of each archetype; a practical companion to Senge (1990) and Kim (1994)."
  }
 ]

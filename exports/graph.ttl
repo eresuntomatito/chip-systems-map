@@ -115,6 +115,9 @@ cm:src_edge_2024_graphrag a cm:Source ; dct:title "From Local to Global: A Graph
 cm:src_w3c_2013_prov_o a cm:Source ; dct:title "PROV-O: The PROV Ontology" ; dct:publisher "W3C Recommendation" ; dct:date "2013" ; cm:url <https://www.w3.org/TR/prov-o/> .
 cm:src_w3c_2014_rdf11 a cm:Source ; dct:title "RDF 1.1 Concepts and Abstract Syntax" ; dct:publisher "W3C Recommendation" ; dct:date "2014" ; cm:url <https://www.w3.org/TR/rdf11-concepts/> .
 cm:src_w3c_2017_shacl a cm:Source ; dct:title "Shapes Constraint Language (SHACL)" ; dct:publisher "W3C Recommendation" ; dct:date "2017" ; cm:url <https://www.w3.org/TR/shacl/> .
+cm:src_sterman_2002_esd_system_dynamics a cm:Source ; dct:title "System Dynamics: Systems Thinking and Modeling for a Complex World" ; dct:publisher "MIT Engineering Systems Division, Working Paper ESD-WP-2003-01.13" ; dct:date "2002-05" ; cm:url <https://dspace.mit.edu/handle/1721.1/102741> .
+cm:src_lane_1997_industrial_dynamics_review a cm:Source ; dct:title "Review of Industrial Dynamics (J. W. Forrester)" ; dct:publisher "Journal of the Operational Research Society 48(10)" ; dct:date "1997" ; cm:url <https://doi.org/10.1057/palgrave.jors.2600946> .
+cm:src_branz_2021_system_archetypes a cm:Source ; dct:title "System Archetypes" ; dct:publisher "Social System Design Lab, Washington University in St. Louis" ; dct:date "2021-04" ; cm:url <https://openscholarship.wustl.edu/ssdl/> .
 
 cm:minerals cm:supplies cm:equip_us_jp .
 cm:e1 a cm:Claim ; cm:subject cm:minerals ; cm:predicate cm:supplies ; cm:object cm:equip_us_jp ;

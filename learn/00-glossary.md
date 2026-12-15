@@ -38,7 +38,7 @@ The simplified picture of how something works that a person carries in their hea
 
 *In this map:* This repository is a mental model of the chip ecosystem made explicit, with every assumption tied to evidence.
 
-*Source:* Senge (1990), ch. 10, Mental Models; Sterman (2002), whole article
+*Source:* Senge (1990), ch. 1 — “Mental models are deeply ingrained assumptions, generalizations, or even pictures or images that influence how we understand the world and how we take action” ✓; Sterman (2002), p. 501 — “requires the use of formal models and simulations to test our mental models and develop our intuition about complex systems” ✓
 
 ## Causal loop diagrams
 
@@ -64,7 +64,7 @@ A closed chain of causal links in which a change eventually feeds back to influe
 
 *In this map:* All seven loops (R1–R5, B1, B2).
 
-*Source:* Meadows (2008), ch. 1, The Basics — “A feedback loop is formed when changes in a stock affect the flows into or out of that same stock” ✓; Forrester (1961), ch. 2
+*Source:* Meadows (2008), ch. 1, The Basics — “A feedback loop is formed when changes in a stock affect the flows into or out of that same stock” ✓; Forrester (1961), ch. 2; Lane (1997), p. 1037 (on Forrester 1961) — “linked by information feedback loops involving delays and non-linear relationships” ✓
 
 **Reinforcing loop (R)**
 
@@ -114,7 +114,7 @@ A recurring combination of loops that produces a recognisable pattern of behavio
 
 *In this map:* Each loop is tagged with its archetype.
 
-*Source:* Senge (1990), ch. 6 and appendix 2, Systems Archetypes; Kim (1994), whole volume
+*Source:* Senge (1990), ch. 6 and appendix 2, Systems Archetypes; Kim (1994), whole volume; Branz et al. (2021), p. 1 — “System archetypes are visual descriptions of generic, recurring system structures in the form of Causal Loop Diagrams” ✓
 
 **Limits to growth**
 
@@ -122,7 +122,7 @@ A reinforcing process drives growth until it runs into a balancing process that 
 
 *In this map:* R1 (AI demand) runs into B1 (CoWoS and HBM capacity). (`R1`, `B1`)
 
-*Source:* Senge (1990), ch. 6; Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo — “Neither renewable nor nonrenewable limits to growth allow a physical stock to grow forever” ✓
+*Source:* Senge (1990), ch. 6; Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo — “Neither renewable nor nonrenewable limits to growth allow a physical stock to grow forever” ✓; Branz et al. (2021), archetype #5 — “archetype illustrates a reinforcing growth loop: as more effort is applied, performance improves” ✓
 
 **Escalation**
 
@@ -138,7 +138,7 @@ A fix relieves a symptom in the short term but has side effects that, after a de
 
 *In this map:* R3, incumbent revenue erosion: a hypothesis the evidence currently contests. (`R3`)
 
-*Source:* Senge (1990), appendix 2; Kim (1994), whole volume
+*Source:* Senge (1990), appendix 2; Kim (1994), whole volume; Branz et al. (2021), archetype #2 — “archetype describes attempts to address a problem through a short-term fix” ✓
 
 **Policy resistance**
 
@@ -146,7 +146,7 @@ The tendency of interventions to be delayed, diluted or defeated by the system's
 
 *In this map:* Workarounds (smuggling, remote access, 'compliant' chips) blunting export controls: R5 and c20. (`R5`, `c20`)
 
-*Source:* Sterman (2000), ch. 1; Meadows (2008), ch. 5, System Traps
+*Source:* Sterman (2002), p. 3 — “policy resistance, the tendency for interventions to be defeated by the response of the system to the intervention itself” ✓; Sterman (2000), ch. 1; Meadows (2008), ch. 5, System Traps
 
 **Counterintuitive behaviour**
 
@@ -154,7 +154,7 @@ Complex systems often respond to policies in the opposite way from what intuitio
 
 *In this map:* Controls meant to slow China's chip industry can accelerate its innovation effort (R2, Liu et al. 2026). (`R2`, `c12`)
 
-*Source:* Forrester (1971), whole article
+*Source:* Forrester (1971), whole article; Sterman (2002), p. 5 — “the often counterintuitive behavior of complex systems that emerges from the interactions of the agents over time” ✓
 
 ## Constraints and leverage
 
@@ -172,7 +172,7 @@ A place in a system where a small change can produce a large shift in behaviour.
 
 *In this map:* The policies in the map (controls, Big Fund, CHIPS Act, MATCH Act) act at different leverage points; see the exercise in learn/01. (`us_controls`, `big_fund`, `chips_act`)
 
-*Source:* Meadows (1999), whole paper; Meadows (2008), ch. 6, Leverage Points
+*Source:* Meadows (1999), whole essay — “Leverage points are points of power” ✓; Meadows (2008), ch. 6, Leverage Points
 
 **Network hub**
 
@@ -298,7 +298,7 @@ A graph model in which nodes and relationships both carry key–value properties
 
 *In this map:* exports/graph.cypher; evidence sits directly on relationships as properties.
 
-*Source:* Angles et al. (2017), §2, data models
+*Source:* Angles et al. (2017), §2, data models — “property graphs, where nodes and edges can further have attributes” ✓
 
 **Reification**
 
@@ -321,6 +321,7 @@ Retrieval-augmented generation in which a language model first builds or uses a 
 - Aidan Hogan, Eva Blomqvist, Michael Cochez et al. (2021). *Knowledge Graphs*. ACM Computing Surveys 54(4). https://arxiv.org/abs/2003.02320
 - Daniel H. Kim (1994). *Systems Archetypes I: Diagnosing Systemic Issues and Designing High-Leverage Interventions*. Pegasus Communications. https://scholar.google.com/scholar?q=Systems+Archetypes+I:+Diagnosing+Systemic+Issues+and+Designing+High-Leverage+Interventions
 - Darren Edge, Ha Trinh, Newman Cheng et al. (2024). *From Local to Global: A Graph RAG Approach to Query-Focused Summarization*. arXiv preprint. https://arxiv.org/abs/2404.16130
+- David C. Lane (1997). *Review of Industrial Dynamics (J. W. Forrester)*. Journal of the Operational Research Society 48(10). https://doi.org/10.1057/palgrave.jors.2600946
 - Donella H. Meadows (1999). *Leverage Points: Places to Intervene in a System*. Sustainability Institute. https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/
 - Donella H. Meadows (ed. Diana Wright) (2008). *Thinking in Systems: A Primer*. Chelsea Green. https://scholar.google.com/scholar?q=Thinking+in+Systems:+A+Primer
 - Eliyahu M. Goldratt, Jeff Cox (1984). *The Goal: A Process of Ongoing Improvement*. North River Press. https://scholar.google.com/scholar?q=The+Goal:+A+Process+of+Ongoing+Improvement
@@ -329,10 +330,12 @@ Retrieval-augmented generation in which a language model first builds or uses a 
 - Henry Farrell, Abraham L. Newman (2019). *Weaponized Interdependence: How Global Economic Networks Shape State Coercion*. International Security 44(1). https://doi.org/10.1162/isec_a_00351
 - Jay W. Forrester (1971). *Counterintuitive behavior of social systems*. Technology Review 73(3). https://scholar.google.com/scholar?q=Counterintuitive+behavior+of+social+systems
 - Jay W. Forrester (1961). *Industrial Dynamics*. MIT Press. https://scholar.google.com/scholar?q=Industrial+Dynamics
+- John D. Sterman (2002). *System Dynamics: Systems Thinking and Modeling for a Complex World*. MIT Engineering Systems Division, Working Paper ESD-WP-2003-01.13. https://dspace.mit.edu/handle/1721.1/102741
 - John D. Sterman (2002). *All models are wrong: reflections on becoming a systems scientist*. System Dynamics Review 18(4). https://doi.org/10.1002/sdr.261
 - John D. Sterman (2000). *Business Dynamics: Systems Thinking and Modeling for a Complex World*. McGraw-Hill. https://scholar.google.com/scholar?q=Business+Dynamics:+Systems+Thinking+and+Modeling+for+a+Complex+World
 - Linton C. Freeman (1977). *A Set of Measures of Centrality Based on Betweenness*. Sociometry 40(1). https://doi.org/10.2307/3033543
 - Michael Bostock, Vadim Ogievetsky, Jeffrey Heer (2011). *D3: Data-Driven Documents*. IEEE Transactions on Visualization and Computer Graphics 17(12). https://scholar.google.com/scholar?q=D3:+Data-Driven+Documents
+- Mikayla Branz, Allie Farrell, Min Hu, William Liem, Ellis Ballard (2021). *System Archetypes*. Social System Design Lab, Washington University in St. Louis. https://openscholarship.wustl.edu/ssdl/
 - Peter M. Senge (1990). *The Fifth Discipline: The Art and Practice of the Learning Organization*. Doubleday. https://scholar.google.com/scholar?q=The+Fifth+Discipline:+The+Art+and+Practice+of+the+Learning+Organization
 - Renzo Angles, Marcelo Arenas, Pablo Barceló, Aidan Hogan, Juan Reutter, Domagoj Vrgoč (2017). *Foundations of Modern Query Languages for Graph Databases*. ACM Computing Surveys 50(5). https://scholar.google.com/scholar?q=Foundations+of+Modern+Query+Languages+for+Graph+Databases
 - Thomas M. J. Fruchterman, Edward M. Reingold (1991). *Graph drawing by force-directed placement*. Software: Practice and Experience 21(11). https://scholar.google.com/scholar?q=Graph+drawing+by+force-directed+placement

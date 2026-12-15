@@ -63,11 +63,13 @@
   "refs": [
    {
     "source": "senge-1990-fifth-discipline",
-    "locator": "ch. 10, Mental Models"
+    "locator": "ch. 1",
+    "quote": "Mental models are deeply ingrained assumptions, generalizations, or even pictures or images that influence how we understand the world and how we take action"
    },
    {
     "source": "sterman-2002-all-models-wrong",
-    "locator": "whole article"
+    "locator": "p. 501",
+    "quote": "requires the use of formal models and simulations to test our mental models and develop our intuition about complex systems"
    }
   ]
  },
@@ -123,6 +125,11 @@
    {
     "source": "forrester-1961-industrial-dynamics",
     "locator": "ch. 2"
+   },
+   {
+    "source": "lane-1997-industrial-dynamics-review",
+    "locator": "p. 1037 (on Forrester 1961)",
+    "quote": "linked by information feedback loops involving delays and non-linear relationships"
    }
   ]
  },
@@ -241,6 +248,11 @@
    {
     "source": "kim-1994-systems-archetypes",
     "locator": "whole volume"
+   },
+   {
+    "source": "branz-2021-system-archetypes",
+    "locator": "p. 1",
+    "quote": "System archetypes are visual descriptions of generic, recurring system structures in the form of Causal Loop Diagrams"
    }
   ]
  },
@@ -262,6 +274,11 @@
     "source": "meadows-2008-thinking-in-systems",
     "locator": "ch. 2, A Brief Visit to the Systems Zoo",
     "quote": "Neither renewable nor nonrenewable limits to growth allow a physical stock to grow forever"
+   },
+   {
+    "source": "branz-2021-system-archetypes",
+    "locator": "archetype #5",
+    "quote": "archetype illustrates a reinforcing growth loop: as more effort is applied, performance improves"
    }
   ]
  },
@@ -302,6 +319,11 @@
    {
     "source": "kim-1994-systems-archetypes",
     "locator": "whole volume"
+   },
+   {
+    "source": "branz-2021-system-archetypes",
+    "locator": "archetype #2",
+    "quote": "archetype describes attempts to address a problem through a short-term fix"
    }
   ]
  },
@@ -315,6 +337,11 @@
    "c20"
   ],
   "refs": [
+   {
+    "source": "sterman-2002-esd-system-dynamics",
+    "locator": "p. 3",
+    "quote": "policy resistance, the tendency for interventions to be defeated by the response of the system to the intervention itself"
+   },
    {
     "source": "sterman-2000-business-dynamics",
     "locator": "ch. 1"
@@ -338,6 +365,11 @@
    {
     "source": "forrester-1971-counterintuitive",
     "locator": "whole article"
+   },
+   {
+    "source": "sterman-2002-esd-system-dynamics",
+    "locator": "p. 5",
+    "quote": "the often counterintuitive behavior of complex systems that emerges from the interactions of the agents over time"
    }
   ]
  },
@@ -370,7 +402,8 @@
   "refs": [
    {
     "source": "meadows-1999-leverage-points",
-    "locator": "whole paper"
+    "locator": "whole essay",
+    "quote": "Leverage points are points of power"
    },
    {
     "source": "meadows-2008-thinking-in-systems",
@@ -600,7 +633,8 @@
   "refs": [
    {
     "source": "angles-2017-graph-query",
-    "locator": "§2, data models"
+    "locator": "§2, data models",
+    "quote": "property graphs, where nodes and edges can further have attributes"
    }
   ]
  },
