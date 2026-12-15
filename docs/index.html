@@ -95,6 +95,13 @@ th button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}th button:fo
   <div class="scroll"><table id="stable" class="stack"></table></div>
 </div></section>
 
+
+<section class="band"><div class="wrap">
+  <h2>How this map was built</h2>
+  <p class="lede">Built in one session by Luis Aaron Avilés working with Claude as an AI agent: the human set the scope and supplied the sources, the agent researched, modelled, coded and verified. Full write-up in <code>docs/how-it-was-built.md</code>.</p>
+  <div class="cols" id="process"></div>
+</div></section>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
 {
@@ -118,7 +125,9 @@ const srcLabel = s => (s.kind === "academic"
   ? s.authors.split(",")[0].trim().split(" ").pop() + (s.authors.includes(",") ? " et al." : "")
   : s.publisher.split(" (")[0].split(" &")[0]) + " '" + s.date.slice(2,4);
 function sourceGraph(){
-  const orgIds = new Set(Object.keys(ORGS).filter(o => (citedBy[o]?.size||0) >= 2 || pubOf[o]));
+  // An organisation earns a square only if other sources cite it: at least two sources,
+  // or at least one when it also published a document in the map (then the square links the two).
+  const orgIds = new Set(Object.keys(ORGS).filter(o => (citedBy[o]?.size||0) >= 2 || (pubOf[o] && (citedBy[o]?.size||0) >= 1)));
   const nodes = [...DATA.sources.map(s => ({id:s.id, label:srcLabel(s), type:"doc", kind:s.kind})),
     ...[...orgIds].map(o => ({id:"o:"+o, label:ORGS[o].name, type:"org", org:o}))];
   const links = [];
@@ -319,7 +328,7 @@ function citePanel(id){
 function sourcesOverview(){
   const top = Object.entries(citedBy).sort((a,b) => b[1].size - a[1].size).slice(0,8);
   const nv = Object.values(STATS).reduce((a,s) => a + s.verified, 0), nc = Object.values(STATS).reduce((a,s) => a + s.claims, 0);
-  return `<h2>How to read the source map</h2><p>Coloured circles are the documents behind the map, sized by how many claims they back. Grey squares are organisations those documents cite; when you highlight a kind of source, the squares that stay lit are the organisations it cites, not documents of that kind. A <span style="color:var(--lav)">dotted line</span> joins a document to its publisher; a <span style="color:var(--sky)">blue line</span> means it cites that organisation, thicker for more citations.</p>
+  return `<h2>How to read the source map</h2><p>Coloured circles are the documents behind the map, sized by how many claims they back. Grey squares are organisations those documents cite; when you highlight a kind of source, the squares that stay lit are the organisations it cites, not documents of that kind. A <span style="color:var(--lav)">dotted line</span> joins a document to its publisher, shown only when other sources cite that publisher; a <span style="color:var(--sky)">blue line</span> means it cites that organisation, thicker for more citations.</p>
   <p>Watch for organisations many sources lean on: two sources that agree only because both repeat the same analyst are not independent evidence. The HBM bottleneck (K1) is an example: The Substrate cites SemiAnalysis seven times.</p>
   <div class="stat" style="margin:14px 0"><div class="big">${nv}/${nc}</div><span>claims whose quote was found in the PDF</span></div>
   <h3>Most-cited organisations</h3>${top.map(([o,s]) => `<div class="ev"><a href="#" data-org="${esc(o)}">${esc(ORGS[o].name)}</a> <small>${s.size} sources</small></div>`).join("")}`;
@@ -393,6 +402,15 @@ document.getElementById("bottom").innerHTML = `
   <p class="lede" style="margin-top:16px">Data as of ${esc(G.meta.as_of)}. <span class="ok">High</span> confidence = institutional report or official data; <span style="color:var(--sky)">medium</span> = specialist analysis; <span class="pend">low</span> = estimate or industry rumour. Arrows marked as contested have evidence on both sides.</p></div>
 `;
 
+
+const STEPS = [
+  ["Frame","A voice conversation set the question and three rules: public evidence only, a shareable repository, and a learning project."],
+  ["Model","Web research fed a small ontology (actors, technologies, policies, causal variables). Every edge needs evidence; a validator checks loop signs and caught a mislabelled loop."],
+  ["Back up","Every source is saved as a PDF with a pinned hash. Two downloads turned out to be dead pages and were replaced."],
+  ["Verify","Every claim carries a verbatim quote, checked against the PDF with its page number. This caught claims attributed to the wrong source."],
+  ["Map sources","Each text is scanned for the organisations it cites, revealing evidence that looked independent but was not."],
+  ["Revise","Journalism and academic papers changed the model: the substitution spiral is now supported, revenue erosion is contested."]];
+document.getElementById("process").innerHTML = STEPS.map(([t,d],i) => `<div class="stat"><div class="big">${i+1}</div><h3 style="margin-top:6px">${t}</h3><p style="font-size:15px">${d}</p></div>`).join("");
 const COLS = [["title","Source"],["publisher","Publisher"],["kind","Kind"],["date","Date"],["claims","Claims"],["verified","Verified"],["cites","Cites"],["cited","Cited by"],["pdf","PDF"]];
 let sortKey = "claims", sortDir = -1;
 function table(){

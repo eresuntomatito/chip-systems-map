@@ -9,6 +9,7 @@ It is also a learning project on three fronts:
 | [`learn/01-systems-thinking.md`](learn/01-systems-thinking.md) | Causal loops, R/B, delays, archetypes, theory of constraints, leverage points |
 | [`learn/02-knowledge-graphs.md`](learn/02-knowledge-graphs.md) | RDF vs. property graphs, ontology, provenance, centrality, Cypher and SPARQL |
 | [`learn/03-agentic-systems.md`](learn/03-agentic-systems.md) | KG + LLM, GraphRAG, the graph as an agent's memory and contract |
+| [`docs/how-it-was-built.md`](docs/how-it-was-built.md) | The architecture, tools and seven-stage process behind this repository, built by a human and an AI agent working together |
 
 ## What's inside
 
@@ -26,6 +27,7 @@ EVIDENCE_GAPS.md       generated list of weak, unverified or non-independent evi
 viz/index.html         interactive visualization (D3.js), a single file
 exports/               the graph as Turtle (RDF), Cypher (Neo4j) and CSV, plus sources.sqlite
 docs/ontology.md       node types, relations and validator rules
+docs/how-it-was-built.md  architecture, tools and the process followed
 ```
 
 ## Usage
