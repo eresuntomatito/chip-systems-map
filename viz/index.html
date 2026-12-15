@@ -52,12 +52,12 @@ pre{background:#071a2e;border:1px solid var(--line);border-radius:8px;padding:10
 .stat span{color:var(--mute);font-size:14px}
 svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .node text{fill:var(--ink);font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-.node circle{cursor:pointer;stroke:var(--bg);stroke-width:2}
+.node circle,.node rect{cursor:pointer;stroke:var(--bg);stroke-width:2}
 .node.choke circle{stroke:var(--pink);stroke-width:3}
 .link{fill:none;stroke-width:1.6;cursor:pointer}
 .dim{opacity:.12}
-.hit circle{stroke:var(--pink)!important;stroke-width:4!important}
-.sel circle{stroke:#fff!important;stroke-width:4!important}
+.hit circle,.hit rect{stroke:var(--pink)!important;stroke-width:4!important}
+.sel circle,.sel rect{stroke:#fff!important;stroke-width:4!important}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}th button:focus-visible{outline:2px solid var(--pink)}td.num{text-align:right}
 .scroll{overflow-x:auto}.q{font-style:italic;color:#d6e8f8}
@@ -111,10 +111,12 @@ const FLOW = ["supplies","produces","enables","input_to","funds"];
 const COL = {zeiss:0,wafers:1,west_capital:5,servers:5,third_gov:6,minerals:0,eda:0,cn_mineral_controls:0, asml:1,equip_us_jp:1,nl_gov:1,match_act:1, euv:2,duv:2,nvidia:2,huawei:2,big_fund:2,cn_gov:2, tsmc:3,smic:3,hbm_makers:3,cxmt:3,chips_act:3,us_gov:3, logic:4,hbm:4,cowos:4,us_controls:4, accelerators:5,ascend:5, hyperscalers:6,remote:6,cn_labs:6};
 const CN = new Set(["CN"]);
 const STATS = DATA.stats, ORGS = DATA.orgs;
-const KIND_COLOR = {report:"var(--mint)", analysis:"var(--sky)", news:"var(--rose)", academic:"var(--lav)"};
+const KIND_COLOR = {report:"var(--mint)", analysis:"var(--sky)", news:"#ff8a65", academic:"#b388ff"};
 const citedBy = {}; DATA.cites.forEach(c => { (citedBy[c.to] ??= new Set()).add(c.from); });
 const pubOf = {}; DATA.sources.forEach(s => { if (s.org) (pubOf[s.org] ??= []).push(s.id); });
-const srcLabel = s => s.publisher.split(" (")[0].split(" &")[0] + " '" + s.date.slice(2,4);
+const srcLabel = s => (s.kind === "academic"
+  ? s.authors.split(",")[0].trim().split(" ").pop() + (s.authors.includes(",") ? " et al." : "")
+  : s.publisher.split(" (")[0].split(" &")[0]) + " '" + s.date.slice(2,4);
 function sourceGraph(){
   const orgIds = new Set(Object.keys(ORGS).filter(o => (citedBy[o]?.size||0) >= 2 || pubOf[o]));
   const nodes = [...DATA.sources.map(s => ({id:s.id, label:srcLabel(s), type:"doc", kind:s.kind})),
@@ -173,7 +175,8 @@ function draw(){
     .on("click", (e,n) => { e.stopPropagation(); select({node:n.id}); })
     .call(d3.drag().on("start",(e,d)=>{ if(!e.active) sim.alphaTarget(.2).restart(); d.fx=d.x; d.fy=d.y; })
       .on("drag",(e,d)=>{ d.fx=e.x; d.fy=e.y; }).on("end",(e,d)=>{ if(!e.active) sim.alphaTarget(0); }));
-  ng.append("circle").attr("r", r).attr("fill", n => n.type === "doc" ? KIND_COLOR[n.kind] || "var(--var)" : n.type === "org" ? "#5f7f9f" : COLOR[n.type]);
+  ng.filter(n => n.type !== "org").append("circle").attr("r", r).attr("fill", n => n.type === "doc" ? KIND_COLOR[n.kind] || "var(--var)" : COLOR[n.type]);
+  ng.filter(n => n.type === "org").append("rect").attr("x", n => -r(n)).attr("y", n => -r(n)).attr("width", n => 2*r(n)).attr("height", n => 2*r(n)).attr("rx", 2).attr("fill", "#5f7f9f");
   ng.append("text").attr("x", n => r(n) + 5).attr("y", 4).text(n => short(n.label));
   ng.append("title").text(n => n.label);
 
@@ -316,7 +319,7 @@ function citePanel(id){
 function sourcesOverview(){
   const top = Object.entries(citedBy).sort((a,b) => b[1].size - a[1].size).slice(0,8);
   const nv = Object.values(STATS).reduce((a,s) => a + s.verified, 0), nc = Object.values(STATS).reduce((a,s) => a + s.claims, 0);
-  return `<h2>How to read the source map</h2><p>Coloured circles are the documents behind the map, sized by how many claims they back. Grey circles are organisations those documents cite. A <span style="color:var(--lav)">dotted line</span> joins a document to its publisher; a <span style="color:var(--sky)">blue line</span> means it cites that organisation, thicker for more citations.</p>
+  return `<h2>How to read the source map</h2><p>Coloured circles are the documents behind the map, sized by how many claims they back. Grey squares are organisations those documents cite; when you highlight a kind of source, the squares that stay lit are the organisations it cites, not documents of that kind. A <span style="color:var(--lav)">dotted line</span> joins a document to its publisher; a <span style="color:var(--sky)">blue line</span> means it cites that organisation, thicker for more citations.</p>
   <p>Watch for organisations many sources lean on: two sources that agree only because both repeat the same analyst are not independent evidence. The HBM bottleneck (K1) is an example: The Substrate cites SemiAnalysis seven times.</p>
   <div class="stat" style="margin:14px 0"><div class="big">${nv}/${nc}</div><span>claims whose quote was found in the PDF</span></div>
   <h3>Most-cited organisations</h3>${top.map(([o,s]) => `<div class="ev"><a href="#" data-org="${esc(o)}">${esc(ORGS[o].name)}</a> <small>${s.size} sources</small></div>`).join("")}`;
@@ -366,7 +369,7 @@ function setView(v){
   chips(); legend(); draw(); render();
 }
 function legend(){
-  if (view === "sources") { document.getElementById("legend").innerHTML = Object.entries(KIND_COLOR).map(([k,c]) => `<span><i style="background:${c}"></i>${k[0].toUpperCase()+k.slice(1)}</span>`).join("") + `<span><i style="background:#5f7f9f"></i>Cited organisation</span><span style="color:var(--lav)">· · · published by</span><span style="color:var(--sky)">── cites</span><span>- - mentions</span>`; return; }
+  if (view === "sources") { document.getElementById("legend").innerHTML = Object.entries(KIND_COLOR).map(([k,c]) => `<span><i style="background:${c}"></i>${k[0].toUpperCase()+k.slice(1)}</span>`).join("") + `<span><i style="background:#5f7f9f;border-radius:2px"></i>Organisation cited (square)</span><span style="color:var(--lav)">· · · published by</span><span style="color:var(--sky)">── cites</span><span>- - mentions</span>`; return; }
   const types = view==="structure" ? ["company","technology","resource","policy","government"] : ["variable"];
   document.getElementById("legend").innerHTML = types.map(t => `<span><i style="background:${COLOR[t]}"></i>${TYPE_ES[t]}</span>`).join("")
    + (view==="structure"
