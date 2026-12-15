@@ -5,6 +5,8 @@ exports to RDF/Turtle, Cypher and CSV, and builds the visualization.
 Usage:  python3 scripts/build.py          (standard library only)
 """
 import csv, hashlib, json, sys
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import provenance as P
 from collections import defaultdict, deque
 from pathlib import Path
 
@@ -134,7 +136,8 @@ def check_pdfs(sources):
 
     how = {"direct-pdf": "Direct PDF download",
            "pdf-from-landing-page": "Open the page and download the PDF it links to",
-           "print-to-pdf": "Open the page and Print → Save as PDF"}
+           "print-to-pdf": "Open the page and Print → Save as PDF",
+           "user-provided": "Your own copy (subscription or library)"}
     lines = ["# Sources to download", "",
              "Save each file in `sources/pdf/` with the exact name shown, then re-run",
              "`python3 scripts/build.py`. The script records a SHA-256 hash of each PDF in",
@@ -213,8 +216,8 @@ def export_csv(g, m):
 
 
 # ---------------------------------------------------------------- visualization
-def build_viz(g, sources, m, manifest):
-    payload = json.dumps({"graph": g, "sources": sources, "metrics": m, "pdfs": sorted(manifest)},
+def build_viz(g, sources, m, manifest, prov):
+    payload = json.dumps({"graph": g, "sources": sources, "metrics": m, "pdfs": sorted(manifest), **prov},
                          ensure_ascii=False).replace("</", "<\\/")
     body = (VIZ / "template.html").read_text(encoding="utf-8").replace("/*__DATA__*/null", payload)
     (VIZ / "content.html").write_text(body, encoding="utf-8")   # body without <html>, for publishing as an artifact
@@ -230,9 +233,27 @@ def main():
     validate(g, sources)
     m = metrics(g)
     manifest = check_pdfs(sources)
+
+    # provenance: verify quotes, map citations, write database and gap report
+    texts = P.load_texts(sources, warnings)
+    status = P.verify(g, texts)
+    cites, links = P.citations(sources, texts)
+    stats = P.source_stats(g, sources, cites, links, set(manifest))
+    for s in sources:
+        s["org"] = P.publisher_of(s)
     EXPORTS.mkdir(exist_ok=True)
+    P.write_sqlite(EXPORTS / "sources.sqlite", g, sources, cites, links, stats)
+    P.write_gaps(ROOT / "EVIDENCE_GAPS.md", g, sources, stats, cites)
+    P.write_gitignore(sources)
+    for kind in ("nodes", "edges", "causal", "constraints"):
+        for o in g[kind]:
+            for e in o.get("evidence", []):
+                if e.get("status") == "not-found":
+                    warnings.append(f"{o['id']}: quote not found in {e['source']}: \"{e['quote'][:60]}\"")
+    orgs = {k: {"name": v[0], "kind": v[1]} for k, v in P.ORGS.items()}
+
     export_turtle(g, sources); export_cypher(g); export_csv(g, m)
-    build_viz(g, sources, m, manifest)
+    build_viz(g, sources, m, manifest, {"cites": cites, "links": links, "stats": stats, "orgs": orgs})
 
     for w in warnings: print("warning:", w)
     for e in errors: print("ERROR:", e)
@@ -241,6 +262,8 @@ def main():
     print("Loops:", ", ".join(f"{l['id']}={l['computed_type']}" for l in g["loops"]))
     print("Highest betweenness:", ", ".join(f"{k} ({v['betweenness']})" for k, v in top))
     print(f"PDFs present: {len(manifest)}/{len(sources)}  → see SOURCES_TO_DOWNLOAD.md")
+    print("Evidence:", ", ".join(f"{v} {k}" for k, v in sorted(status.items())), " → see EVIDENCE_GAPS.md")
+    print(f"Citation network: {len(cites)} source→organisation links, {len(links)} source→source links → exports/sources.sqlite")
     sys.exit(1 if errors else 0)
 
 

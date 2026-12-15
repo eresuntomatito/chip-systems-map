@@ -30,6 +30,9 @@ cm:match_act a cm:Policy ; rdfs:label "MATCH Act (proposed)" .
 cm:big_fund a cm:Policy ; rdfs:label "Big Fund III (CNY 344 bn)" .
 cm:cn_mineral_controls a cm:Policy ; rdfs:label "Chinese mineral controls" .
 cm:chips_act a cm:Policy ; rdfs:label "CHIPS Act (US)" .
+cm:zeiss a cm:Company ; rdfs:label "Zeiss (EUV optics)" ; cm:chokepoint true .
+cm:wafers a cm:Resource ; rdfs:label "Silicon wafers (Shin-Etsu, SUMCO, GlobalWafers)" ; cm:chokepoint true .
+cm:west_capital a cm:Company ; rdfs:label "US investors (banks, funds, pensions)" .
 cm:v_ai_demand a cm:Variable ; rdfs:label "Demand for AI compute" .
 cm:v_west_compute a cm:Variable ; rdfs:label "AI compute available (West)" .
 cm:v_capability a cm:Variable ; rdfs:label "AI model capability" .
@@ -67,7 +70,7 @@ cm:src_digitimes_2026_cowos_cagr a cm:Source ; dct:title "CoWoS capacity emerges
 cm:src_taipeitimes_2026_match_act a cm:Source ; dct:title "Dutch government to resist US plans to further restrict ASML sales to China (MATCH Act)" ; dct:publisher "Taipei Times (Bloomberg)" ; dct:date "2026-11-27" ; cm:url <https://taipeitimes.com/News/biz/archives/2026/11/27/2003868456> .
 cm:src_rusi_2026_asml a cm:Source ; dct:title "Why the Netherlands Must Hold the Line on ASML" ; dct:publisher "RUSI" ; dct:date "2026" ; cm:url <https://www.rusi.org/explore-our-research/publications/commentary/why-netherlands-must-hold-line-asml> .
 cm:src_register_2023_dutch_duv a cm:Source ; dct:title "Netherlands joins US blockade of Chinese chip industry (DUV controls)" ; dct:publisher "The Register" ; dct:date "2023-03-10" ; cm:url <https://www.theregister.com/on-prem/2023/03/10/netherlands-joins-us-blockade-of-chinese-chip-industry/576876> .
-cm:src_reuters_2024_big_fund_iii a cm:Source ; dct:title "China sets up third fund with $47.5 billion to boost semiconductor sector" ; dct:publisher "Reuters (via AOL)" ; dct:date "2024-05-27" ; cm:url <https://www.aol.com/china-sets-third-fund-47-031106496.html> .
+cm:src_fortune_2024_big_fund_iii a cm:Source ; dct:title "China is doubling down on its 'Big Fund' to develop semiconductors despite US controls" ; dct:publisher "Fortune (Bloomberg)" ; dct:date "2024-05-28" ; cm:url <https://fortune.com/asia/2024/05/28/more-confident-china-doubling-down-big-fund-iii-semiconductors-development-us-controls/> .
 cm:src_toms_2025_big_fund_spending a cm:Source ; dct:title "China starts Big Fund III spending: $47 billion for ecosystem and fab tools" ; dct:publisher "Tom's Hardware (citing Nikkei)" ; dct:date "2025-01" ; cm:url <https://www.tomshardware.com/tech-industry/china-starts-big-fund-iii-spending-usd47-billion-for-ecosystem-and-fab-tools> .
 cm:src_techcrunch_2026_remote_access_rule a cm:Source ; dct:title "US tightens AI chip export controls to deter Chinese companies from accessing compute remotely" ; dct:publisher "TechCrunch" ; dct:date "2026-11-16" ; cm:url <https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/> .
 cm:src_cnbc_2026_nvidia_halts_china a cm:Source ; dct:title "Nvidia halts China shipments of AI chips that comply with U.S. export rules, sources say" ; dct:publisher "CNBC (Reuters)" ; dct:date "2026-12-15" ; cm:url <https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html> .
@@ -79,6 +82,8 @@ cm:src_csis_2025_deepseek_deep_dive a cm:Source ; dct:title "DeepSeek: A Deep Di
 cm:src_benzinga_2026_asml_match a cm:Source ; dct:title "ASML caught in US-China chip battle as Netherlands vows to resist proposed export curbs" ; dct:publisher "Benzinga (via Webull)" ; dct:date "2026-12" ; cm:url <https://www.webull.com/news/15994842051535872> .
 cm:src_wccftech_cowos_price a cm:Source ; dct:title "TSMC CoWoS price hike of up to 20% discussed" ; dct:publisher "Wccftech" ; dct:date "2026" ; cm:url <https://wccftech.com/tsmc-cowos-price-hike-20-percent-ai-gpu-asic-demand/amp/> .
 cm:src_farrell_newman_2019 a cm:Source ; dct:title "Weaponized Interdependence: How Global Economic Networks Shape State Coercion" ; dct:publisher "International Security 44(1)" ; dct:date "2019" ; cm:url <https://doi.org/10.1162/isec_a_00351> .
+cm:src_nyt_2026_china_loophole_nvidia a cm:Source ; dct:title "How China Exploited a Loophole to Gain Access to Nvidia Chips and American Money" ; dct:publisher "The New York Times" ; dct:date "2026-12-07" ; cm:url <https://www.nytimes.com/2026/12/07/technology/> .
+cm:src_newyorker_2026_computer_chips a cm:Source ; dct:title "Computer Chips Are the Most Magnificent Things Humanity Has Ever Made" ; dct:publisher "The New Yorker" ; dct:date "2026-10-19" ; cm:url <https://www.newyorker.com/magazine/2026/10/26/> .
 
 cm:minerals cm:supplies cm:equip_us_jp .
 cm:e1 a cm:Claim ; cm:subject cm:minerals ; cm:predicate cm:supplies ; cm:object cm:equip_us_jp ;
@@ -115,7 +120,7 @@ cm:e11 a cm:Claim ; cm:subject cm:nvidia ; cm:predicate cm:designs_for ; cm:obje
     cm:supportedBy cm:src_digitimes_2026_cowos_cagr .
 cm:tsmc cm:produces cm:logic .
 cm:e12 a cm:Claim ; cm:subject cm:tsmc ; cm:predicate cm:produces ; cm:object cm:logic ;
-    cm:supportedBy cm:src_sia_bcg_2024_emerging_resilience .
+    cm:supportedBy cm:src_sia_bcg_2021_uncertain_era .
 cm:tsmc cm:produces cm:cowos .
 cm:e13 a cm:Claim ; cm:subject cm:tsmc ; cm:predicate cm:produces ; cm:object cm:cowos ;
     cm:supportedBy cm:src_futurum_advanced_packaging .
@@ -136,10 +141,12 @@ cm:e18 a cm:Claim ; cm:subject cm:accelerators ; cm:predicate cm:supplies ; cm:o
     cm:supportedBy cm:src_rand_2025_smarter_controls .
 cm:accelerators cm:supplies cm:remote .
 cm:e19 a cm:Claim ; cm:subject cm:accelerators ; cm:predicate cm:supplies ; cm:object cm:remote ;
-    cm:supportedBy cm:src_crs_r48642_export_controls .
+    cm:supportedBy cm:src_crs_r48642_export_controls ;
+    cm:supportedBy cm:src_nyt_2026_china_loophole_nvidia .
 cm:remote cm:supplies cm:cn_labs .
 cm:e20 a cm:Claim ; cm:subject cm:remote ; cm:predicate cm:supplies ; cm:object cm:cn_labs ;
-    cm:supportedBy cm:src_techcrunch_2026_remote_access_rule .
+    cm:supportedBy cm:src_techcrunch_2026_remote_access_rule ;
+    cm:supportedBy cm:src_nyt_2026_china_loophole_nvidia .
 cm:accelerators cm:supplies cm:cn_labs .
 cm:e21 a cm:Claim ; cm:subject cm:accelerators ; cm:predicate cm:supplies ; cm:object cm:cn_labs ;
     cm:supportedBy cm:src_cnbc_2026_nvidia_halts_china .
@@ -164,7 +171,8 @@ cm:e27 a cm:Claim ; cm:subject cm:us_gov ; cm:predicate cm:enacts ; cm:object cm
     cm:supportedBy cm:src_crs_r48642_export_controls .
 cm:us_controls cm:restricts cm:asml .
 cm:e28 a cm:Claim ; cm:subject cm:us_controls ; cm:predicate cm:restricts ; cm:object cm:asml ;
-    cm:supportedBy cm:src_register_2023_dutch_duv .
+    cm:supportedBy cm:src_register_2023_dutch_duv ;
+    cm:supportedBy cm:src_newyorker_2026_computer_chips .
 cm:us_controls cm:restricts cm:smic .
 cm:e29 a cm:Claim ; cm:subject cm:us_controls ; cm:predicate cm:restricts ; cm:object cm:smic ;
     cm:supportedBy cm:src_crs_r48642_export_controls .
@@ -179,19 +187,19 @@ cm:e32 a cm:Claim ; cm:subject cm:us_controls ; cm:predicate cm:restricts ; cm:o
     cm:supportedBy cm:src_techcrunch_2026_remote_access_rule .
 cm:nl_gov cm:licenses cm:asml .
 cm:e33 a cm:Claim ; cm:subject cm:nl_gov ; cm:predicate cm:licenses ; cm:object cm:asml ;
-    cm:supportedBy cm:src_taipeitimes_2026_match_act .
+    cm:supportedBy cm:src_register_2023_dutch_duv .
 cm:match_act cm:pressures cm:nl_gov .
 cm:e34 a cm:Claim ; cm:subject cm:match_act ; cm:predicate cm:pressures ; cm:object cm:nl_gov ;
     cm:supportedBy cm:src_taipeitimes_2026_match_act .
 cm:cn_gov cm:funds cm:big_fund .
 cm:e35 a cm:Claim ; cm:subject cm:cn_gov ; cm:predicate cm:funds ; cm:object cm:big_fund ;
-    cm:supportedBy cm:src_reuters_2024_big_fund_iii .
+    cm:supportedBy cm:src_fortune_2024_big_fund_iii .
 cm:big_fund cm:funds cm:smic .
 cm:e36 a cm:Claim ; cm:subject cm:big_fund ; cm:predicate cm:funds ; cm:object cm:smic ;
-    cm:supportedBy cm:src_reuters_2024_big_fund_iii .
+    cm:supportedBy cm:src_fortune_2024_big_fund_iii .
 cm:big_fund cm:funds cm:cxmt .
 cm:e37 a cm:Claim ; cm:subject cm:big_fund ; cm:predicate cm:funds ; cm:object cm:cxmt ;
-    cm:supportedBy cm:src_reuters_2024_big_fund_iii .
+    cm:supportedBy cm:src_fortune_2024_big_fund_iii .
 cm:cn_gov cm:enacts cm:cn_mineral_controls .
 cm:e38 a cm:Claim ; cm:subject cm:cn_gov ; cm:predicate cm:enacts ; cm:object cm:cn_mineral_controls ;
     cm:supportedBy cm:src_spglobal_2026_minerals_pause .
@@ -204,6 +212,18 @@ cm:e40 a cm:Claim ; cm:subject cm:us_gov ; cm:predicate cm:enacts ; cm:object cm
 cm:chips_act cm:funds cm:tsmc .
 cm:e41 a cm:Claim ; cm:subject cm:chips_act ; cm:predicate cm:funds ; cm:object cm:tsmc ;
     cm:supportedBy cm:src_sia_bcg_2024_emerging_resilience .
+cm:zeiss cm:supplies cm:asml .
+cm:e42 a cm:Claim ; cm:subject cm:zeiss ; cm:predicate cm:supplies ; cm:object cm:asml ;
+    cm:supportedBy cm:src_newyorker_2026_computer_chips .
+cm:wafers cm:supplies cm:tsmc .
+cm:e43 a cm:Claim ; cm:subject cm:wafers ; cm:predicate cm:supplies ; cm:object cm:tsmc ;
+    cm:supportedBy cm:src_newyorker_2026_computer_chips .
+cm:wafers cm:supplies cm:smic .
+cm:e44 a cm:Claim ; cm:subject cm:wafers ; cm:predicate cm:supplies ; cm:object cm:smic ;
+    cm:supportedBy cm:src_cset_2021_supply_chain .
+cm:west_capital cm:funds cm:remote .
+cm:e45 a cm:Claim ; cm:subject cm:west_capital ; cm:predicate cm:funds ; cm:object cm:remote ;
+    cm:supportedBy cm:src_nyt_2026_china_loophole_nvidia .
 cm:v_ai_demand cm:increases cm:v_vendor_revenue .
 cm:c1 a cm:Claim ; cm:subject cm:v_ai_demand ; cm:predicate cm:increases ; cm:object cm:v_vendor_revenue ;
     cm:supportedBy cm:src_toms_2023_tsmc_cowos_shortage .
@@ -233,13 +253,13 @@ cm:c9 a cm:Claim ; cm:subject cm:v_price ; cm:predicate cm:decreases ; cm:object
     cm:supportedBy cm:src_futurum_advanced_packaging .
 cm:v_price cm:increases cm:v_vendor_revenue .
 cm:c10 a cm:Claim ; cm:subject cm:v_price ; cm:predicate cm:increases ; cm:object cm:v_vendor_revenue ;
-    cm:supportedBy cm:src_futurum_advanced_packaging .
+    cm:supportedBy cm:src_wccftech_cowos_price .
 cm:v_control_strength cm:decreases cm:v_cn_compute .
 cm:c11 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:decreases ; cm:object cm:v_cn_compute ;
     cm:supportedBy cm:src_washtimes_2026_uscc .
 cm:v_control_strength cm:increases cm:v_cn_substitution .
 cm:c12 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:increases ; cm:object cm:v_cn_substitution ;
-    cm:supportedBy cm:src_reuters_2024_big_fund_iii ;
+    cm:supportedBy cm:src_toms_2025_big_fund_spending ;
     cm:supportedBy cm:src_benzinga_2026_asml_match .
 cm:v_cn_substitution cm:increases cm:v_cn_capability .
 cm:c13 a cm:Claim ; cm:subject cm:v_cn_substitution ; cm:predicate cm:increases ; cm:object cm:v_cn_capability ;
@@ -264,16 +284,19 @@ cm:c19 a cm:Claim ; cm:subject cm:v_west_china_rev ; cm:predicate cm:decreases ;
     cm:supportedBy cm:src_benzinga_2026_asml_match .
 cm:v_control_strength cm:increases cm:v_workarounds .
 cm:c20 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:increases ; cm:object cm:v_workarounds ;
-    cm:supportedBy cm:src_crs_r48642_export_controls .
+    cm:supportedBy cm:src_crs_r48642_export_controls ;
+    cm:supportedBy cm:src_nyt_2026_china_loophole_nvidia .
 cm:v_workarounds cm:increases cm:v_cn_compute .
 cm:c21 a cm:Claim ; cm:subject cm:v_workarounds ; cm:predicate cm:increases ; cm:object cm:v_cn_compute ;
-    cm:supportedBy cm:src_csis_2025_deepseek_deep_dive .
+    cm:supportedBy cm:src_csis_2025_deepseek_deep_dive ;
+    cm:supportedBy cm:src_nyt_2026_china_loophole_nvidia .
 cm:v_cn_compute cm:increases cm:v_gap .
 cm:c22 a cm:Claim ; cm:subject cm:v_cn_compute ; cm:predicate cm:increases ; cm:object cm:v_gap ;
     cm:supportedBy cm:src_techcrunch_2026_remote_access_rule .
 cm:v_gap cm:increases cm:v_control_strength .
 cm:c23 a cm:Claim ; cm:subject cm:v_gap ; cm:predicate cm:increases ; cm:object cm:v_control_strength ;
-    cm:supportedBy cm:src_techcrunch_2026_remote_access_rule .
+    cm:supportedBy cm:src_techcrunch_2026_remote_access_rule ;
+    cm:supportedBy cm:src_nyt_2026_china_loophole_nvidia .
 cm:v_control_strength cm:increases cm:v_cn_retaliation .
 cm:c24 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:increases ; cm:object cm:v_cn_retaliation ;
     cm:supportedBy cm:src_carnegie_2025_rocks_vs_chips ;
@@ -288,6 +311,10 @@ cm:c26 a cm:Claim ; cm:subject cm:v_cn_compute ; cm:predicate cm:decreases ; cm:
 cm:v_efficiency cm:increases cm:v_capability .
 cm:c27 a cm:Claim ; cm:subject cm:v_efficiency ; cm:predicate cm:increases ; cm:object cm:v_capability ;
     cm:supportedBy cm:src_rand_2025_rise_of_deepseek .
+cm:v_workarounds cm:increases cm:v_vendor_revenue .
+cm:c28 a cm:Claim ; cm:subject cm:v_workarounds ; cm:predicate cm:increases ; cm:object cm:v_vendor_revenue ;
+    cm:supportedBy cm:src_nyt_2026_china_loophole_nvidia ;
+    cm:supportedBy cm:src_nyt_2026_china_loophole_nvidia .
 cm:loop_R1 a cm:FeedbackLoop ; rdfs:label "AI demand flywheel" ; cm:loopType "R" ;
     cm:hasLink cm:c1 ;
     cm:hasLink cm:c2 ;

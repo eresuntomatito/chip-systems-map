@@ -1,5 +1,5 @@
 <title>Chip and AI systems map</title>
-<meta name="claude:search" content="Interactive systems map of the global semiconductor supply chain for AI: actors, bottlenecks, export controls and feedback loops. Explored as a knowledge graph: every node and arrow shows its evidence, source and the equivalent Cypher and SPARQL query. Deep blue background with sky, mint and pink nodes.">
+<meta name="claude:search" content="Interactive systems map of the global semiconductor supply chain for AI: actors, bottlenecks, export controls and feedback loops, plus a citation map and sortable database of its sources. Every node and arrow shows its evidence, verbatim quote, page and the equivalent Cypher and SPARQL query. Deep blue background with sky, mint and pink nodes.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -57,16 +57,21 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .dim{opacity:.12}
 .hit circle{stroke:var(--pink)!important;stroke-width:4!important}
 .sel circle{stroke:#fff!important;stroke-width:4!important}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}th button:focus-visible{outline:2px solid var(--pink)}td.num{text-align:right}
+.scroll{overflow-x:auto}.q{font-style:italic;color:#d6e8f8}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}#panel{border-left:0;border-top:1px solid var(--line);height:auto;min-height:0}#graph{height:62vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <header class="band"><div class="wrap">
   <h1>AI runs on half a dozen bottlenecks</h1>
-  <p class="lede">EUV, advanced logic, HBM, CoWoS packaging and critical minerals: a few actors control each step, and governments use them as leverage. Explore who depends on whom, which loops drive the system and which source backs every claim.</p>
+  <p class="lede">EUV, advanced logic, HBM, CoWoS packaging and critical minerals: a few actors control each step, and governments use them as leverage. Explore who depends on whom, which loops drive the system, and which source, quote and page backs every claim.</p>
   <div class="bar" role="toolbar" aria-label="View">
     <button id="v-structure" aria-pressed="true">Structure</button>
     <button id="v-causal" aria-pressed="false">Causal loops</button>
+    <button id="v-sources" aria-pressed="false">Sources</button>
     <div class="grow"><input id="q" type="search" placeholder="Search for an actor or technology…" aria-label="Search"></div>
   </div>
   <div class="chips" id="chips"></div>
@@ -83,6 +88,12 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 
 <section class="band"><div class="wrap cols" id="bottom"></div></section>
 
+<section class="band"><div class="wrap">
+  <h2>Source database</h2>
+  <p class="lede">Every document behind the map. Sort by any column; open a source to see the claims it backs, the quote and page for each, and whom it cites.</p>
+  <div class="scroll"><table id="stable" class="stack"></table></div>
+</div></section>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
 {
@@ -96,8 +107,27 @@ const COLOR = {company:"var(--sky)", technology:"var(--mint)", resource:"var(--l
 const TYPE_ES = {company:"Company", technology:"Technology / capability", resource:"Resource", policy:"Policy", government:"Government", variable:"Causal variable"};
 const REL_ES = {supplies:"supplies", produces:"produces", enables:"enables", input_to:"is an input to", designs_for:"designs for (fab)", restricts:"restricts", enacts:"enacts", funds:"funds", licenses:"licenses", pressures:"pressures"};
 const FLOW = ["supplies","produces","enables","input_to","funds"];
-const COL = {minerals:0,eda:0,cn_mineral_controls:0, asml:1,equip_us_jp:1,nl_gov:1,match_act:1, euv:2,duv:2,nvidia:2,huawei:2,big_fund:2,cn_gov:2, tsmc:3,smic:3,hbm_makers:3,cxmt:3,chips_act:3,us_gov:3, logic:4,hbm:4,cowos:4,us_controls:4, accelerators:5,ascend:5, hyperscalers:6,remote:6,cn_labs:6};
+const COL = {zeiss:0,wafers:1,west_capital:5,minerals:0,eda:0,cn_mineral_controls:0, asml:1,equip_us_jp:1,nl_gov:1,match_act:1, euv:2,duv:2,nvidia:2,huawei:2,big_fund:2,cn_gov:2, tsmc:3,smic:3,hbm_makers:3,cxmt:3,chips_act:3,us_gov:3, logic:4,hbm:4,cowos:4,us_controls:4, accelerators:5,ascend:5, hyperscalers:6,remote:6,cn_labs:6};
 const CN = new Set(["CN"]);
+const STATS = DATA.stats, ORGS = DATA.orgs;
+const KIND_COLOR = {report:"var(--mint)", analysis:"var(--sky)", news:"var(--rose)", academic:"var(--lav)"};
+const citedBy = {}; DATA.cites.forEach(c => { (citedBy[c.to] ??= new Set()).add(c.from); });
+const pubOf = {}; DATA.sources.forEach(s => { if (s.org) (pubOf[s.org] ??= []).push(s.id); });
+const srcLabel = s => s.publisher.split(" (")[0].split(" &")[0] + " '" + s.date.slice(2,4);
+function sourceGraph(){
+  const orgIds = new Set(Object.keys(ORGS).filter(o => (citedBy[o]?.size||0) >= 2 || pubOf[o]));
+  const nodes = [...DATA.sources.map(s => ({id:s.id, label:srcLabel(s), type:"doc", kind:s.kind})),
+    ...[...orgIds].map(o => ({id:"o:"+o, label:ORGS[o].name, type:"org", org:o}))];
+  const links = [];
+  DATA.sources.forEach(s => { if (s.org && orgIds.has(s.org)) links.push({id:"p:"+s.id, from:s.id, to:"o:"+s.org, kind:"p", rel:"published"}); });
+  DATA.cites.forEach((c,i) => { if (orgIds.has(c.to)) links.push({id:"x"+i, from:c.from, to:"o:"+c.to, kind:"p", rel:c.kind, n:c.count, cite:c}); });
+  DATA.links.forEach((l,i) => links.push({id:"y"+i, from:l.from, to:l.to, kind:"p", rel:"links"}));
+  return {nodes, links};
+}
+const SG = sourceGraph();
+const STATUS = {verified:["ok","✓ verified"], "no-text":["pend","PDF pending"], "no-quote":["pend","no quote yet"], "not-found":["pend","quote not found"]};
+const targetName = o => o.label || o.name || short(NODE[o.from].label) + " → " + short(NODE[o.to].label);
+const quoteHTML = e => `<small>${e.quote ? `<span class="q">“${esc(e.quote)}”</span>` : ""}${e.page ? ` · p. ${e.page}` : ""} · <span class="${STATUS[e.status]?.[0]||""}">${STATUS[e.status]?.[1]||""}</span></small>`;
 
 let view = "structure", selected = null, active = null; // active = highlighted loop or constraint
 const svg = d3.select("#svg"), root = svg.append("g");
@@ -107,12 +137,14 @@ svg.call(zoom);
 let sim;
 
 function linksFor(v){
+  if (v === "sources") return SG.links;
   return v === "structure"
     ? G.edges.map(e => ({...e, kind:"s"}))
     : G.causal.map(e => ({...e, kind:"c"}));
 }
-function nodesFor(v){ return G.nodes.filter(n => v === "structure" ? n.type !== "variable" : n.type === "variable"); }
+function nodesFor(v){ if (v === "sources") return SG.nodes; return G.nodes.filter(n => v === "structure" ? n.type !== "variable" : n.type === "variable"); }
 function linkColor(l){
+  if (l.kind === "p") return l.rel === "cites" ? "var(--sky)" : l.rel === "published" ? "var(--lav)" : "#5f7f9f";
   if (l.kind === "c") return l.polarity === "+" ? "var(--sky)" : "var(--pink)";
   return ["restricts","pressures"].includes(l.rel) ? "var(--pink)" : FLOW.includes(l.rel) ? "var(--sky)" : "#5f7f9f";
 }
@@ -124,33 +156,35 @@ function draw(){
   const nodes = nodesFor(view).map(n => ({...n}));
   const links = linksFor(view).map(l => ({...l, source:l.from, target:l.to}));
   const deg = {}; links.forEach(l => { deg[l.from] = (deg[l.from]||0)+1; deg[l.to] = (deg[l.to]||0)+1; });
-  const r = n => view === "structure" ? 7 + Math.sqrt((M[n.id]?.betweenness||0)*900) : 9 + (deg[n.id]||0)*1.2;
+  const r = n => view === "sources" ? (n.type === "doc" ? 6 + Math.sqrt(STATS[n.id].claims) * 3.2 : 5 + (citedBy[n.org]?.size || 0) * 1.6) : view === "structure" ? 7 + Math.sqrt((M[n.id]?.betweenness||0)*900) : 9 + (deg[n.id]||0)*1.2;
 
   const lg = root.append("g").selectAll("g").data(links).join("g").attr("class","lk");
   const path = lg.append("path").attr("class","link").attr("stroke", linkColor).attr("marker-end", marker)
-    .attr("stroke-dasharray", l => (l.kind==="c" && l.polarity==="-") || l.rel==="restricts" ? "5 4" : l.rel==="funds" ? "2 3" : null)
-    .attr("stroke-width", l => l.contested ? 1.2 : 1.6);
+    .attr("stroke-dasharray", l => l.rel==="published" ? "2 3" : l.rel==="mentions" ? "4 4" : (l.kind==="c" && l.polarity==="-") || l.rel==="restricts" ? "5 4" : l.rel==="funds" ? "2 3" : null)
+    .attr("stroke-width", l => l.rel==="cites" ? 1 + Math.min(3, Math.log2(1 + l.n)) : l.contested ? 1.2 : 1.6);
   const hitpath = lg.append("path").attr("stroke","transparent").attr("stroke-width",14).attr("fill","none").style("cursor","pointer")
     .on("click", (e,l) => { e.stopPropagation(); select({edge:l.id}); });
   const pol = view === "causal" ? lg.append("text").attr("fill", linkColor).attr("font-size",15).attr("font-weight",700).attr("text-anchor","middle").text(l => l.polarity === "+" ? "+" : "−") : null;
-  const dl = view === "causal" ? lg.filter(l => l.delay).append("text").attr("fill","var(--mute)").attr("font-size",11).attr("text-anchor","middle").text("‖ retraso") : null;
+  const dl = view === "causal" ? lg.filter(l => l.delay).append("text").attr("fill","var(--mute)").attr("font-size",11).attr("text-anchor","middle").text("‖ delay") : null;
 
   const ng = root.append("g").selectAll("g").data(nodes).join("g")
     .attr("class", n => "node" + (n.chokepoint ? " choke" : ""))
     .on("click", (e,n) => { e.stopPropagation(); select({node:n.id}); })
     .call(d3.drag().on("start",(e,d)=>{ if(!e.active) sim.alphaTarget(.2).restart(); d.fx=d.x; d.fy=d.y; })
       .on("drag",(e,d)=>{ d.fx=e.x; d.fy=e.y; }).on("end",(e,d)=>{ if(!e.active) sim.alphaTarget(0); }));
-  ng.append("circle").attr("r", r).attr("fill", n => COLOR[n.type]);
+  ng.append("circle").attr("r", r).attr("fill", n => n.type === "doc" ? KIND_COLOR[n.kind] || "var(--var)" : n.type === "org" ? "#5f7f9f" : COLOR[n.type]);
   ng.append("text").attr("x", n => r(n) + 5).attr("y", 4).text(n => short(n.label));
   ng.append("title").text(n => n.label);
 
   sim = d3.forceSimulation(nodes)
-    .force("link", d3.forceLink(links).id(d => d.id).distance(view==="structure"?70:140).strength(.35))
-    .force("charge", d3.forceManyBody().strength(view==="structure"?-320:-900))
+    .force("link", d3.forceLink(links).id(d => d.id).distance(view==="structure"?70:view==="sources"?80:140).strength(.35))
+    .force("charge", d3.forceManyBody().strength(view==="structure"?-320:view==="sources"?-240:-900))
     .force("collide", d3.forceCollide().radius(n => r(n) + 26));
   if (view === "structure") {
     sim.force("x", d3.forceX(n => 60 + (COL[n.id] ?? 3) / 6 * (W - 200)).strength(.55))
        .force("y", d3.forceY(n => n.type==="policy"||n.type==="government" ? H*(n.region==="CN"?.9:.1) : CN.has(n.region) ? H*.72 : n.region ? H*.32 : H*.5).strength(.25));
+  } else if (view === "sources") {
+    sim.force("center", d3.forceCenter(W/2, H/2)).force("x", d3.forceX(n => n.type === "org" ? W*.68 : W*.32).strength(.07)).force("y", d3.forceY(H/2).strength(.06));
   } else {
     sim.force("center", d3.forceCenter(W/2, H/2)).force("x", d3.forceX(W/2).strength(.04)).force("y", d3.forceY(H/2).strength(.06));
   }
@@ -183,12 +217,14 @@ function highlight(){
   ng.classed("dim", false).classed("hit", false).classed("sel", false); lg.classed("dim", false);
   const q = document.getElementById("q").value.trim().toLowerCase();
   let keepN = null, keepE = null, hit = new Set();
-  if (active?.loop) { keepE = new Set(active.loop.edges); keepN = new Set(); G.causal.filter(c => keepE.has(c.id)).forEach(c => { keepN.add(c.from); keepN.add(c.to); }); }
+  if (active?.kind) { keepN = new Set(SG.nodes.filter(n => n.kind === active.kind).map(n => n.id)); SG.links.forEach(l => { if (keepN.has(l.from) && l.rel !== "links") keepN.add(l.to); }); }
+  else if (active?.loop) { keepE = new Set(active.loop.edges); keepN = new Set(); G.causal.filter(c => keepE.has(c.id)).forEach(c => { keepN.add(c.from); keepN.add(c.to); }); }
   else if (active?.constraint) { keepN = new Set(active.constraint.nodes); hit.add(active.constraint.binding); }
   else if (selected?.node && active?.removal) { hit = new Set(M[selected.node]?.downstream || []); keepN = new Set([selected.node, ...hit]); }
   else if (selected?.node) { keepN = new Set([selected.node]); keepE = new Set(); linksFor(view).forEach(l => { if (l.from===selected.node||l.to===selected.node){ keepE.add(l.id); keepN.add(l.from); keepN.add(l.to);} }); }
   else if (selected?.edge) { const l = linksFor(view).find(x => x.id===selected.edge); if (l){ keepE = new Set([l.id]); keepN = new Set([l.from,l.to]); } }
-  if (q) { keepN = new Set(G.nodes.filter(n => n.label.toLowerCase().includes(q) || n.id.includes(q)).map(n => n.id)); keepE = new Set(); }
+  if (q) { const pool = view === "sources" ? SG.nodes.map(n => ({id:n.id, label:n.label + " " + (SRC[n.id]?.title || "")})) : G.nodes;
+    keepN = new Set(pool.filter(n => n.label.toLowerCase().includes(q) || n.id.includes(q)).map(n => n.id)); keepE = new Set(); }
   if (keepN) ng.classed("dim", n => !keepN.has(n.id));
   if (keepN || keepE) lg.classed("dim", l => keepE ? !keepE.has(l.id) : !(keepN.has(l.from) && keepN.has(l.to)));
   ng.classed("hit", n => hit.has(n.id));
@@ -200,7 +236,7 @@ function evHTML(list){
   if (!list?.length) return `<p class="lede">No evidence of its own: it rests on its relationships.</p>`;
   return list.map(e => { const s = SRC[e.source] || {};
     const pdf = PDFS.has(e.source) ? ` · <a href="../sources/pdf/${esc(e.source)}.pdf">PDF</a>` : ` · <span class="pend">PDF pending</span>`;
-    return `<div class="ev conf-${esc(e.confidence)}">${esc(e.claim)}<small>${esc(s.publisher)}, ${esc(s.date)} · ${esc(e.confidence)} confidence · <a href="${esc(s.url)}">source</a>${pdf}</small></div>`; }).join("");
+    return `<div class="ev conf-${esc(e.confidence)}">${esc(e.claim)}${quoteHTML(e)}<small><a href="#" data-src="${esc(e.source)}">${esc(s.publisher)}</a>, ${esc(s.date)} · ${esc(e.confidence)} confidence · <a href="${esc(s.url)}">source</a>${pdf}</small></div>`; }).join("");
 }
 function q(title, code){ return `<div class="qhead"><h3>${esc(title)}</h3><button data-copy>Copy</button></div><pre>${esc(code)}</pre>`; }
 
@@ -249,20 +285,66 @@ function overview(){
   <h3>Highest betweenness</h3>${top.map(([id,m]) => `<div class="ev"><a href="#" data-node="${esc(id)}">${esc(short(NODE[id].label))}</a> <small>${m.betweenness.toFixed(2)} · ${m.downstream.length} downstream nodes</small></div>`).join("")}`;
 }
 
+function sourcePanel(id){
+  const s = SRC[id], st = STATS[id], claims = [];
+  for (const kind of ["nodes","edges","causal","constraints"]) for (const o of G[kind]) for (const e of (o.evidence||[])) if (e.source === id) claims.push({o, kind, e});
+  const cs = DATA.cites.filter(c => c.from === id).sort((a,b) => (b.kind==="cites") - (a.kind==="cites") || b.count - a.count);
+  return `<span class="tag">${esc(s.kind)}</span><span class="tag">${s.share==="public" ? "Shareable" : "Private copy"}</span>${PDFS.has(id) ? `<span class="tag">PDF in repo</span>` : `<span class="tag hot">PDF pending</span>`}
+  <h2>${esc(s.title)}</h2><p class="lede">${esc(s.publisher)} · ${esc(s.authors)} · ${esc(s.date)} · <a href="${esc(s.url)}">open original</a></p>
+  <div class="cols" style="gap:12px;margin:14px 0"><div class="stat"><div class="big">${st.claims}</div><span>claims backed</span></div><div class="stat"><div class="big">${st.verified}</div><span>quotes verified</span></div><div class="stat"><div class="big">${st.cited_by.length}</div><span>sources cite it</span></div></div>
+  <h3>Claims it backs</h3>${claims.map(c => `<div class="ev conf-${esc(c.e.confidence)}"><a href="#" data-goto="${esc(c.o.id)}" data-kind="${c.kind}">${esc(targetName(c.o))}</a>: ${esc(c.e.claim)}${quoteHTML(c.e)}</div>`).join("") || `<p class="lede">None yet.</p>`}
+  <h3>Whom it cites</h3>${cs.map(c => `<div class="ev"><a href="#" data-org="${esc(c.to)}">${esc(ORGS[c.to].name)}</a> <small>${c.kind} · ${c.count}×</small><small>${esc(c.example)}</small></div>`).join("") || `<p class="lede">No organisations detected.</p>`}
+  ${st.cited_by.length ? `<h3>Cited by</h3>${st.cited_by.map(b => `<div class="ev"><a href="#" data-src="${esc(b)}">${esc(SRC[b].title)}</a></div>`).join("")}` : ""}
+  ${q("SQL (exports/sources.sqlite)", `SELECT o.name, c.kind, c.n\nFROM citations c JOIN orgs o ON o.id = c.org_id\nWHERE c.source_id = '${id}'\nORDER BY c.n DESC;`)}`;
+}
+function orgPanel(o){
+  const docs = pubOf[o] || [];
+  return `<span class="tag">${esc(ORGS[o].kind)}</span><h2>${esc(ORGS[o].name)}</h2>
+  ${docs.length ? `<h3>Its documents in the map</h3>${docs.map(d => `<div class="ev"><a href="#" data-src="${esc(d)}">${esc(SRC[d].title)}</a> <small>${STATS[d].claims} claims</small></div>`).join("")}` : `<p class="lede">Not a registered source: it enters the map only through what other sources cite.</p>`}
+  <h3>Cited or mentioned by ${citedBy[o]?.size || 0} source(s)</h3>${DATA.cites.filter(c => c.to === o).sort((a,b) => b.count - a.count).map(c => `<div class="ev"><a href="#" data-src="${esc(c.from)}">${esc(SRC[c.from].title)}</a> <small>${c.kind} · ${c.count}×</small></div>`).join("")}
+  ${q("SQL: who relies on this organisation?", `SELECT s.title, c.kind, c.n\nFROM citations c JOIN sources s ON s.id = c.source_id\nWHERE c.org_id = '${o}'\nORDER BY c.n DESC;`)}`;
+}
+function citePanel(id){
+  const l = SG.links.find(x => x.id === id); if (!l) return sourcesOverview();
+  const s = SRC[l.from];
+  if (l.rel === "published") return `<h2>${esc(s.title)}</h2><p>Published by <b>${esc(ORGS[s.org].name)}</b>.</p>`;
+  if (l.rel === "links") return `<h2>${esc(s.title)}</h2><p>Links directly to <b>${esc(SRC[l.to].title)}</b>.</p>`;
+  return `<span class="tag">${l.rel === "cites" ? "Cites" : "Mentions"}</span><h2>${esc(srcLabel(s))} → ${esc(ORGS[l.cite.to].name)}</h2><p>${l.cite.count} occurrence(s) in the text. Example:</p><div class="ev"><small>${esc(l.cite.example)}</small></div>
+  <p class="lede">"Cites" means the name appears next to attribution words such as <i>according to</i>, <i>estimates</i> or <i>reported</i>; otherwise it counts as a mention.</p>`;
+}
+function sourcesOverview(){
+  const top = Object.entries(citedBy).sort((a,b) => b[1].size - a[1].size).slice(0,8);
+  const nv = Object.values(STATS).reduce((a,s) => a + s.verified, 0), nc = Object.values(STATS).reduce((a,s) => a + s.claims, 0);
+  return `<h2>How to read the source map</h2><p>Coloured circles are the documents behind the map, sized by how many claims they back. Grey circles are organisations those documents cite. A <span style="color:var(--lav)">dotted line</span> joins a document to its publisher; a <span style="color:var(--sky)">blue line</span> means it cites that organisation, thicker for more citations.</p>
+  <p>Watch for organisations many sources lean on: two sources that agree only because both repeat the same analyst are not independent evidence. The HBM bottleneck (K1) is an example: The Substrate cites SemiAnalysis seven times.</p>
+  <div class="stat" style="margin:14px 0"><div class="big">${nv}/${nc}</div><span>claims whose quote was found in the PDF</span></div>
+  <h3>Most-cited organisations</h3>${top.map(([o,s]) => `<div class="ev"><a href="#" data-org="${esc(o)}">${esc(ORGS[o].name)}</a> <small>${s.size} sources</small></div>`).join("")}`;
+}
+
 function select(sel){
   if (!sel && active?.loop) return;   // clicking the background keeps the chosen loop
   selected = sel; active = null; render();
 }
 function render(){
   const p = document.getElementById("panel");
-  p.innerHTML = active?.loop ? loopPanel(active.loop) : active?.constraint ? constraintPanel(active.constraint)
+  p.innerHTML = view === "sources"
+    ? (selected?.node ? (selected.node.startsWith("o:") ? orgPanel(selected.node.slice(2)) : sourcePanel(selected.node)) : selected?.edge ? citePanel(selected.edge) : sourcesOverview())
+    : active?.loop ? loopPanel(active.loop) : active?.constraint ? constraintPanel(active.constraint)
     : selected?.node ? nodePanel(selected.node) : selected?.edge ? edgePanel(selected.edge) : overview();
   p.scrollTop = 0;
-  document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === (active?.loop?.id || active?.constraint?.id)));
+  document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === (active?.loop?.id || active?.constraint?.id || active?.kind)));
   highlight();
 }
 document.getElementById("panel").addEventListener("click", e => {
-  const t = e.target.closest("[data-node],[data-edge],#removal,[data-copy]"); if (!t) return; e.preventDefault();
+  const t = e.target.closest("[data-node],[data-edge],[data-src],[data-org],[data-goto],#removal,[data-copy]"); if (!t) return; e.preventDefault();
+  if (t.dataset.src) { if (view !== "sources") setView("sources"); select({node:t.dataset.src}); return; }
+  if (t.dataset.org) { if (view !== "sources") setView("sources"); select({node:"o:" + t.dataset.org}); return; }
+  if (t.dataset.goto) { const id = t.dataset.goto, k = t.dataset.kind;
+    if (k === "constraints") { setView("structure"); active = {constraint:G.constraints.find(c => c.id === id)}; render(); }
+    else if (k === "causal") { setView("causal"); select({edge:id}); }
+    else if (k === "edges") { setView("structure"); select({edge:id}); }
+    else { setView(NODE[id].type === "variable" ? "causal" : "structure"); select({node:id}); }
+    return; }
   if (t.dataset.node) { if (view!=="structure") setView("structure"); select({node:t.dataset.node}); }
   else if (t.dataset.edge) { const isC = t.dataset.edge.startsWith("c"); if ((view==="causal")!==isC) setView(isC?"causal":"structure"); active=null; select({edge:t.dataset.edge}); }
   else if (t.id==="removal") { active = active?.removal ? null : {removal:true}; render(); }
@@ -270,18 +352,20 @@ document.getElementById("panel").addEventListener("click", e => {
 });
 
 function chips(){
-  const items = view==="causal" ? G.loops.map(l => ({k:l.id, t:`${l.id} · ${l.name}`, a:{loop:l}})) : G.constraints.map(k => ({k:k.id, t:`${k.id} · ${k.name}`, a:{constraint:k}}));
+  const items = view==="sources" ? [["report","Reports"],["analysis","Analysis"],["news","News"],["academic","Academic"]].map(([k,t]) => ({k, t, a:{kind:k}})) : view==="causal" ? G.loops.map(l => ({k:l.id, t:`${l.id} · ${l.name}`, a:{loop:l}})) : G.constraints.map(k => ({k:k.id, t:`${k.id} · ${k.name}`, a:{constraint:k}}));
   const el = document.getElementById("chips");
-  el.innerHTML = `<span class="lede" style="font-size:14px;margin-right:4px">${view==="causal"?"Loops:":"Constraints:"}</span>` + items.map(i => `<button data-k="${esc(i.k)}" aria-pressed="false">${esc(i.t)}</button>`).join("");
-  el.querySelectorAll("button").forEach((b,i) => b.onclick = () => { const on = (active?.loop?.id||active?.constraint?.id)===items[i].k; active = on ? null : items[i].a; selected = null; render(); });
+  el.innerHTML = `<span class="lede" style="font-size:14px;margin-right:4px">${view==="sources"?"Highlight:":view==="causal"?"Loops:":"Constraints:"}</span>` + items.map(i => `<button data-k="${esc(i.k)}" aria-pressed="false">${esc(i.t)}</button>`).join("");
+  el.querySelectorAll("button").forEach((b,i) => b.onclick = () => { const on = (active?.loop?.id||active?.constraint?.id||active?.kind)===items[i].k; active = on ? null : items[i].a; selected = null; render(); });
 }
 function setView(v){
   view = v; active = null; selected = null;
   document.getElementById("v-structure").setAttribute("aria-pressed", v==="structure");
   document.getElementById("v-causal").setAttribute("aria-pressed", v==="causal");
+  document.getElementById("v-sources").setAttribute("aria-pressed", v==="sources");
   chips(); legend(); draw(); render();
 }
 function legend(){
+  if (view === "sources") { document.getElementById("legend").innerHTML = Object.entries(KIND_COLOR).map(([k,c]) => `<span><i style="background:${c}"></i>${k[0].toUpperCase()+k.slice(1)}</span>`).join("") + `<span><i style="background:#5f7f9f"></i>Cited organisation</span><span style="color:var(--lav)">· · · published by</span><span style="color:var(--sky)">── cites</span><span>- - mentions</span>`; return; }
   const types = view==="structure" ? ["company","technology","resource","policy","government"] : ["variable"];
   document.getElementById("legend").innerHTML = types.map(t => `<span><i style="background:${COLOR[t]}"></i>${TYPE_ES[t]}</span>`).join("")
    + (view==="structure"
@@ -290,6 +374,7 @@ function legend(){
 }
 document.getElementById("v-structure").onclick = () => setView("structure");
 document.getElementById("v-causal").onclick = () => setView("causal");
+document.getElementById("v-sources").onclick = () => setView("sources");
 document.getElementById("q").addEventListener("input", highlight);
 
 /* ---------- bottom band ---------- */
@@ -299,12 +384,29 @@ document.getElementById("bottom").innerHTML = `
   <div class="stat"><div class="big">${G.nodes.filter(n=>n.type!=="variable").length}</div><span>actors, technologies and policies</span></div>
   <div class="stat"><div class="big">${G.loops.length}</div><span>feedback loops</span></div>
   <div class="stat"><div class="big">${nEv}</div><span>sourced claims</span></div>
-  <div class="stat"><div class="big">${PDFS.size}/${DATA.sources.length}</div><span>sources with a PDF in the repo</span></div></div>
+  <div class="stat"><div class="big">${PDFS.size}/${DATA.sources.length}</div><span>sources with a PDF in the repo</span></div>
+  <div class="stat"><div class="big">${Object.values(STATS).reduce((a,x) => a + x.verified, 0)}</div><span>quotes verified against the PDF</span></div></div>
   <p class="lede" style="margin-top:16px">Data as of ${esc(G.meta.as_of)}. <span class="ok">High</span> confidence = institutional report or official data; <span style="color:var(--sky)">medium</span> = specialist analysis; <span class="pend">low</span> = estimate or industry rumour. Arrows marked as contested have evidence on both sides.</p></div>
- <div><h2>Sources</h2>${DATA.sources.map(s => `<p class="src"><span class="st ${PDFS.has(s.id)?"ok":"pend"}">${PDFS.has(s.id)?"PDF":"···"}</span><b>${esc(s.publisher)}</b> (${esc(s.date)}). <a href="${esc(s.url)}">${esc(s.title)}</a></p>`).join("")}</div>`;
+`;
+
+const COLS = [["title","Source"],["publisher","Publisher"],["kind","Kind"],["date","Date"],["claims","Claims"],["verified","Verified"],["cites","Cites"],["cited","Cited by"],["pdf","PDF"]];
+let sortKey = "claims", sortDir = -1;
+function table(){
+  const rows = DATA.sources.map(s => ({id:s.id, title:s.title, publisher:s.publisher, kind:s.kind, date:s.date, claims:STATS[s.id].claims, verified:STATS[s.id].verified, cites:STATS[s.id].cites, cited:STATS[s.id].cited_by.length, pdf:PDFS.has(s.id) ? "yes" : "pending"}))
+    .sort((a,b) => (a[sortKey] > b[sortKey] ? 1 : a[sortKey] < b[sortKey] ? -1 : 0) * sortDir);
+  document.getElementById("stable").innerHTML = `<thead><tr>${COLS.map(([k,t]) => `<th><button data-sort="${k}">${t}${k===sortKey ? (sortDir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("")}</tr></thead><tbody>${rows.map(x => `<tr><td><a href="#" data-src="${esc(x.id)}">${esc(x.title)}</a></td><td>${esc(x.publisher)}</td><td>${esc(x.kind)}</td><td>${esc(x.date)}</td><td class="num">${x.claims}</td><td class="num">${x.verified}</td><td class="num">${x.cites}</td><td class="num">${x.cited}</td><td class="${x.pdf==="yes" ? "ok" : "pend"}">${x.pdf}</td></tr>`).join("")}</tbody>`;
+}
+document.getElementById("stable").addEventListener("click", e => {
+  const b = e.target.closest("[data-sort]");
+  if (b) { const k = b.dataset.sort; sortDir = k === sortKey ? -sortDir : (["title","publisher","kind"].includes(k) ? 1 : -1); sortKey = k; table(); return; }
+  const a = e.target.closest("[data-src]");
+  if (a) { e.preventDefault(); setView("sources"); select({node:a.dataset.src}); document.getElementById("graph").scrollIntoView({behavior:"smooth"}); }
+});
+table();
 
 new ResizeObserver(() => { clearTimeout(window.__rz); window.__rz = setTimeout(draw, 150); }).observe(document.getElementById("graph"));
 setView("structure");
 select({node:"cowos"});
 }
 </script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>

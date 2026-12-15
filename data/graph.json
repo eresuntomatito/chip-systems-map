@@ -6,285 +6,1915 @@
   "scope": "Global semiconductor supply chain for AI: inputs, equipment, design, fabrication, memory, packaging, compute and policy.",
   "license": "CC BY 4.0 (data and text). Cited sources belong to their authors."
  },
-
  "nodes": [
-  {"id": "minerals", "label": "Critical minerals (gallium, germanium, rare earths)", "type": "resource", "region": "CN",
-   "desc": "Inputs to compound semiconductors, optics and equipment. China dominates refining and production.", "chokepoint": true,
+  {
+   "id": "minerals",
+   "label": "Critical minerals (gallium, germanium, rare earths)",
+   "type": "resource",
+   "region": "CN",
+   "desc": "Inputs to compound semiconductors, optics and equipment. China dominates refining and production.",
+   "chokepoint": true,
    "evidence": [
-    {"source": "toms-2025-gallium-share", "claim": "Citing USGS data, China produced about 99% of the world's gallium in 2024.", "confidence": "high"},
-    {"source": "carnegie-2025-rocks-vs-chips", "claim": "China supplies more than 50% of US demand for 24 critical minerals.", "confidence": "high"}]},
-
-  {"id": "eda", "label": "EDA software (Synopsys, Cadence)", "type": "company", "region": "US",
-   "desc": "Electronic design automation tools, without which no modern chip can be designed. Heavily concentrated in the US.", "chokepoint": true,
-   "evidence": [{"source": "cset-2021-supply-chain", "claim": "EDA is one of the segments where the US and its allies hold the strongest advantage.", "confidence": "high"}]},
-
-  {"id": "asml", "label": "ASML", "type": "company", "region": "NL",
-   "desc": "The only commercial maker of EUV lithography; also the leader in immersion DUV.", "chokepoint": true,
+    {
+     "source": "toms-2025-gallium-share",
+     "claim": "Citing USGS data, China produced about 99% of the world's gallium in 2024.",
+     "quote": "China accounted for 99% of global gallium supply in 2024, according to USGS figures",
+     "confidence": "high"
+    },
+    {
+     "source": "carnegie-2025-rocks-vs-chips",
+     "claim": "China supplies more than 50% of US demand for 24 critical minerals.",
+     "quote": "The PRC supplies more than 50 percent of U.S. demand for twenty-four",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "eda",
+   "label": "EDA software (Synopsys, Cadence)",
+   "type": "company",
+   "region": "US",
+   "desc": "Electronic design automation tools, without which no modern chip can be designed. Heavily concentrated in the US.",
+   "chokepoint": true,
    "evidence": [
-    {"source": "benzinga-2026-asml-match", "claim": "ASML is the world's only commercial maker of EUV machines and does not sell them to China.", "confidence": "high"},
-    {"source": "taipeitimes-2026-match-act", "claim": "China is expected to account for about a fifth of ASML's revenue this year.", "confidence": "medium"}]},
-
-  {"id": "equip_us_jp", "label": "US & Japanese equipment (AMAT, Lam, KLA, TEL)", "type": "company", "region": "US/JP",
-   "desc": "Deposition, etch, inspection and metrology. Together with ASML, the core of fab equipment.", "chokepoint": false,
-   "evidence": [{"source": "cset-2021-supply-chain", "claim": "Semiconductor manufacturing equipment is concentrated in the US, the Netherlands and Japan.", "confidence": "high"}]},
-
-  {"id": "euv", "label": "EUV lithography", "type": "technology",
-   "desc": "Needed to produce the most advanced logic nodes economically.", "chokepoint": true,
-   "evidence": [{"source": "comsoc-2026-huawei-barriers", "claim": "Without EUV, Chinese fabrication faces limits on density, performance, yield and cost.", "confidence": "medium"}]},
-
-  {"id": "duv", "label": "Immersion DUV lithography", "type": "technology",
-   "desc": "The previous generation; with multi-patterning it reaches 7nm at lower yield and higher cost.", "chokepoint": false,
-   "evidence": [{"source": "register-2023-dutch-duv", "claim": "In 2023 the Netherlands restricted exports of the most advanced immersion DUV systems.", "confidence": "high"}]},
-
-  {"id": "nvidia", "label": "Nvidia", "type": "company", "region": "US",
-   "desc": "Dominant designer of AI accelerators (GPUs) and of the CUDA ecosystem. Fabless: depends on TSMC.", "chokepoint": false,
-   "evidence": [{"source": "futurum-advanced-packaging", "claim": "Nearly all flagship accelerators from Nvidia, AMD and Broadcom rely on TSMC packaging.", "confidence": "high"}]},
-
-  {"id": "hyperscalers", "label": "Hyperscalers & frontier AI labs", "type": "company", "region": "US",
-   "desc": "Google, Microsoft, Amazon, Meta, OpenAI, Anthropic and others. They buy compute and design their own chips (TPU, etc.).", "chokepoint": false,
-   "evidence": [{"source": "rand-2025-smarter-controls", "claim": "More compute allows more experiments and deployment at scale.", "confidence": "medium"}]},
-
-  {"id": "tsmc", "label": "TSMC", "type": "company", "region": "TW",
-   "desc": "Leading foundry for advanced logic and CoWoS packaging.", "chokepoint": true,
-   "evidence": [{"source": "sia-bcg-2024-emerging-resilience", "claim": "Advanced logic manufacturing remains geographically concentrated in Taiwan.", "confidence": "high"}]},
-
-  {"id": "logic", "label": "Advanced logic fabrication (≤7nm)", "type": "technology",
-   "desc": "The capacity to produce the compute dies inside accelerators.", "chokepoint": true,
-   "evidence": [{"source": "sia-bcg-2021-uncertain-era", "claim": "In more than 50 points of the supply chain one region holds over 65% share; manufacturing is the main resilience focal point.", "confidence": "high"}]},
-
-  {"id": "hbm_makers", "label": "SK hynix, Samsung, Micron", "type": "company", "region": "KR/US",
-   "desc": "Producers of HBM memory, a critical input to every accelerator.", "chokepoint": true,
-   "evidence": [{"source": "semianalysis-ascend-ramp", "claim": "Chinese firms stockpiled HBM from Samsung before controls tightened.", "confidence": "medium"}]},
-
-  {"id": "hbm", "label": "HBM memory", "type": "technology",
-   "desc": "High-bandwidth memory stacked next to the compute die.", "chokepoint": true,
-   "evidence": [{"source": "substrate-2026-china-compute", "claim": "Each Ascend 910C needs two dies and eight HBM stacks.", "confidence": "medium"}]},
-
-  {"id": "cowos", "label": "Advanced packaging (CoWoS)", "type": "technology",
-   "desc": "Integrates the logic die and HBM on an interposer. Without it, the chip does not ship.", "chokepoint": true,
+    {
+     "source": "cset-2021-supply-chain",
+     "claim": "US-headquartered firms hold about 96% of the EDA market (2019 data).",
+     "quote": "EDA 1.5% 96%",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "asml",
+   "label": "ASML",
+   "type": "company",
+   "region": "NL",
+   "desc": "The only commercial maker of EUV lithography; also the leader in immersion DUV.",
+   "chokepoint": true,
    "evidence": [
-    {"source": "toms-2023-tsmc-cowos-shortage", "claim": "TSMC acknowledged its CoWoS capacity was the biggest bottleneck for compute GPUs.", "confidence": "high"},
-    {"source": "futurum-advanced-packaging", "claim": "TSMC's advanced packaging may remain a bottleneck through 2028.", "confidence": "medium"}]},
-
-  {"id": "accelerators", "label": "AI accelerators (Western)", "type": "technology",
-   "desc": "Finished GPUs and ASICs: the product that turns into compute.", "chokepoint": false, "evidence": []},
-
-  {"id": "huawei", "label": "Huawei (Ascend)", "type": "company", "region": "CN",
-   "desc": "China's national champion in AI accelerator design (Ascend) and large-scale systems.", "chokepoint": false,
-   "evidence": [{"source": "washtimes-2026-uscc", "claim": "AI chips produced in China are mainly Huawei's Ascend and Cambricon's Siyuan.", "confidence": "medium"}]},
-
-  {"id": "smic", "label": "SMIC", "type": "company", "region": "CN",
-   "desc": "China's largest foundry. Produces 7nm-class chips with DUV, at limited yields.", "chokepoint": false,
-   "evidence": [{"source": "semianalysis-ascend-ramp", "claim": "Conservative estimate of SMIC advanced capacity: 45k wafers/month by end-2025, 60k in 2026, 80k in 2027.", "confidence": "medium"}]},
-
-  {"id": "cxmt", "label": "CXMT", "type": "company", "region": "CN",
-   "desc": "China's main DRAM maker and domestic HBM producer.", "chokepoint": false,
-   "evidence": [{"source": "comsoc-2026-huawei-barriers", "claim": "CXMT is China's main HBM producer; independently verified volumes and yields are limited.", "confidence": "medium"}]},
-
-  {"id": "ascend", "label": "Ascend accelerators", "type": "technology", "region": "CN",
-   "desc": "China's finished product. Output = the minimum of available logic dies and HBM.", "chokepoint": false,
-   "evidence": [{"source": "substrate-2026-china-compute", "claim": "Ascend output is the smaller of what HBM stacks and available dies allow; HBM is very likely the bottleneck.", "confidence": "medium"}]},
-
-  {"id": "cn_labs", "label": "Chinese AI labs (DeepSeek, Alibaba…)", "type": "company", "region": "CN",
-   "desc": "Model developers relying on domestic, imported or remote compute.", "chokepoint": false,
-   "evidence": [{"source": "csis-2025-deepseek-deep-dive", "claim": "DeepSeek trained on H800s, a cut-down H100 designed to comply with the 2022 controls.", "confidence": "high"}]},
-
-  {"id": "remote", "label": "Third-country data centers (remote access)", "type": "company",
-   "desc": "A route to restricted compute without importing chips into China.", "chokepoint": false,
-   "evidence": [{"source": "crs-r48642-export-controls", "claim": "After reports of access to Blackwell chips via Southeast Asian data centers, BIS announced remote-access controls in Nov 2026.", "confidence": "high"}]},
-
-  {"id": "us_gov", "label": "US government (Commerce/BIS)", "type": "government", "region": "US",
-   "desc": "Designs and enforces export controls on chips, equipment and compute.", "chokepoint": false, "evidence": []},
-
-  {"id": "nl_gov", "label": "Dutch government", "type": "government", "region": "NL",
-   "desc": "Controls ASML's export licences; torn between aligning with the US and protecting its champion.", "chokepoint": false,
-   "evidence": [{"source": "taipeitimes-2026-match-act", "claim": "The Dutch government opposes the extraterritorial scope of the MATCH Act.", "confidence": "high"}]},
-
-  {"id": "cn_gov", "label": "Chinese government", "type": "government", "region": "CN",
-   "desc": "Funds self-sufficiency (Big Fund) and uses controls on minerals and technologies.", "chokepoint": false, "evidence": []},
-
-  {"id": "us_controls", "label": "US export controls (2022→2026)", "type": "policy", "region": "US",
-   "desc": "Oct 2022, Oct 2023, Dec 2024 (incl. HBM), Nov 2026 (remote access). Restrict chips, equipment and services.", "chokepoint": false,
+    {
+     "source": "benzinga-2026-asml-match",
+     "claim": "ASML is the world's only commercial maker of EUV machines and does not sell them to China.",
+     "quote": "ASML is the world's only commercial manufacturer of extreme ultraviolet (EUV) lithography machines",
+     "confidence": "high"
+    },
+    {
+     "source": "taipeitimes-2026-match-act",
+     "claim": "China is expected to account for about a fifth of ASML's revenue this year.",
+     "quote": "is expected to account for about a fifth of revenue this year",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "equip_us_jp",
+   "label": "US & Japanese equipment (AMAT, Lam, KLA, TEL)",
+   "type": "company",
+   "region": "US/JP",
+   "desc": "Deposition, etch, inspection and metrology. Together with ASML, the core of fab equipment.",
+   "chokepoint": false,
    "evidence": [
-    {"source": "crs-r48642-export-controls", "claim": "Official timeline of BIS rules and 2026 changes (AI Diffusion Rule rescinded, H200 licences).", "confidence": "high"},
-    {"source": "techcrunch-2026-remote-access-rule", "claim": "Interim rule: licence required for chips in data centers that provide compute to Chinese companies.", "confidence": "high"}]},
-
-  {"id": "match_act", "label": "MATCH Act (proposed)", "type": "policy", "region": "US",
-   "desc": "Bill that would require allies to match US controls on equipment.", "chokepoint": false,
-   "evidence": [{"source": "taipeitimes-2026-match-act", "claim": "The MATCH Act would force the Netherlands and other allies to tighten controls on ASML equipment.", "confidence": "high"}]},
-
-  {"id": "big_fund", "label": "Big Fund III (CNY 344 bn)", "type": "policy", "region": "CN",
-   "desc": "State fund of ~USD 47.5 bn for self-sufficiency: equipment, materials, fabrication and HBM.", "chokepoint": false,
+    {
+     "source": "cset-2021-supply-chain",
+     "claim": "Semiconductor manufacturing equipment is concentrated in the US, the Netherlands and Japan.",
+     "quote": "The United States, Japan, and the Netherlands dominate the production of SME",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "euv",
+   "label": "EUV lithography",
+   "type": "technology",
+   "desc": "Needed to produce the most advanced logic nodes economically.",
+   "chokepoint": true,
    "evidence": [
-    {"source": "reuters-2024-big-fund-iii", "claim": "China set up the third Big Fund with registered capital of 344 billion yuan.", "confidence": "high"},
-    {"source": "toms-2025-big-fund-spending", "claim": "Big Fund III is aimed primarily at chipmaking equipment developers.", "confidence": "medium"}]},
-
-  {"id": "cn_mineral_controls", "label": "Chinese mineral controls", "type": "policy", "region": "CN",
-   "desc": "Gallium and germanium (2023), antimony (2024), rare earths (2025). Ban on exports to the US suspended until Jan 2027.", "chokepoint": false,
-   "evidence": [{"source": "spglobal-2026-minerals-pause", "claim": "China extended the suspension of gallium, germanium and antimony restrictions to the US until 27 Jan 2027.", "confidence": "high"}]},
-
-  {"id": "chips_act", "label": "CHIPS Act (US)", "type": "policy", "region": "US",
-   "desc": "Incentives to bring fabrication to the US.", "chokepoint": false,
-   "evidence": [{"source": "sia-bcg-2024-emerging-resilience", "claim": "Investments incentivised by the CHIPS Act are diversifying the supply chain geographically.", "confidence": "high"}]},
-
-  {"id": "v_ai_demand", "label": "Demand for AI compute", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_west_compute", "label": "AI compute available (West)", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_capability", "label": "AI model capability", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_vendor_revenue", "label": "Supplier revenue (Nvidia, TSMC, HBM)", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_capacity_invest", "label": "Capacity investment (CoWoS, HBM, fabs)", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_shortage", "label": "Bottleneck shortage", "type": "variable", "desc": "Gap between demand and CoWoS/HBM capacity.", "evidence": []},
-  {"id": "v_price", "label": "Capacity price and allocation", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_cn_compute", "label": "AI compute available to China", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_threat", "label": "Perceived threat in the US", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_control_strength", "label": "Export control severity", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_cn_substitution", "label": "Chinese domestic substitution effort", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_cn_capability", "label": "Chinese domestic capability (SMIC, CXMT, tools)", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_west_china_rev", "label": "Western revenue from China", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_west_rnd", "label": "Western incumbents' R&D", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_workarounds", "label": "Workarounds (smuggling, remote access, 'compliant' chips)", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_cn_retaliation", "label": "Chinese retaliation (minerals, technologies)", "type": "variable", "desc": "Causal variable.", "evidence": []},
-  {"id": "v_efficiency", "label": "Algorithmic efficiency", "type": "variable", "desc": "Compute needed for a given level of capability.", "evidence": []},
-  {"id": "v_gap", "label": "Gap between US goal and actual Chinese compute", "type": "variable", "desc": "Discrepancy variable in a goal-seeking loop.", "evidence": []}
+    {
+     "source": "comsoc-2026-huawei-barriers",
+     "claim": "Without EUV, Chinese fabrication faces limits on density, performance, yield and cost.",
+     "quote": "SMIC's multi-patterning yield penalties without ASML EUV tools",
+     "confidence": "medium"
+    },
+    {
+     "source": "newyorker-2026-computer-chips",
+     "claim": "ASML says rivals could not build an EUV machine even with the blueprints: the know-how is tacit.",
+     "quote": "There simply is no 'file' of our machines",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "duv",
+   "label": "Immersion DUV lithography",
+   "type": "technology",
+   "desc": "The previous generation; with multi-patterning it reaches 7nm at lower yield and higher cost.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "register-2023-dutch-duv",
+     "claim": "In 2023 the Netherlands restricted exports of the most advanced immersion DUV systems.",
+     "quote": "ASML will need to apply for export licenses for shipment of the most advanced immersion DUV systems",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "nvidia",
+   "label": "Nvidia",
+   "type": "company",
+   "region": "US",
+   "desc": "Dominant designer of AI accelerators (GPUs) and of the CUDA ecosystem. Fabless: depends on TSMC.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "futurum-advanced-packaging",
+     "claim": "Nearly all flagship accelerators from Nvidia, AMD and Broadcom rely on TSMC packaging.",
+     "quote": "Nearly all flagship AI accelerators from NVIDIA, AMD, and Broadcom rely on TSMC packaging",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "hyperscalers",
+   "label": "Hyperscalers & frontier AI labs",
+   "type": "company",
+   "region": "US",
+   "desc": "Google, Microsoft, Amazon, Meta, OpenAI, Anthropic and others. They buy compute and design their own chips (TPU, etc.).",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "rand-2025-smarter-controls",
+     "claim": "More compute allows more experiments and deployment at scale.",
+     "quote": "access to compute allows companies to use and try many different mixtures before landing on a final formula",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "tsmc",
+   "label": "TSMC",
+   "type": "company",
+   "region": "TW",
+   "desc": "Leading foundry for advanced logic and CoWoS packaging.",
+   "chokepoint": true,
+   "evidence": [
+    {
+     "source": "sia-bcg-2021-uncertain-era",
+     "claim": "All of the world's sub-10 nm manufacturing capacity is in South Korea (8%) and Taiwan (92%).",
+     "quote": "currently located in South Korea (8%) and Taiwan",
+     "confidence": "high"
+    },
+    {
+     "source": "newyorker-2026-computer-chips",
+     "claim": "Bloomberg Economics estimates the first year of a war over Taiwan could cost the world economy $10.6 trillion.",
+     "quote": "the first year of a war over Taiwan could cost the world economy $10.6 trillion",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "logic",
+   "label": "Advanced logic fabrication (≤7nm)",
+   "type": "technology",
+   "desc": "The capacity to produce the compute dies inside accelerators.",
+   "chokepoint": true,
+   "evidence": [
+    {
+     "source": "sia-bcg-2021-uncertain-era",
+     "claim": "In more than 50 points of the supply chain one region holds over 65% share; manufacturing is the main resilience focal point.",
+     "quote": "more than 50 points across the supply chain",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "hbm_makers",
+   "label": "SK hynix, Samsung, Micron",
+   "type": "company",
+   "region": "KR/US",
+   "desc": "Producers of HBM memory, a critical input to every accelerator.",
+   "chokepoint": true,
+   "evidence": [
+    {
+     "source": "semianalysis-ascend-ramp",
+     "claim": "Samsung sold HBM to Chinese customers, which was funnelled to Huawei.",
+     "quote": "Samsung, due to their failures in entering the accelerator supply chain for Western chips, sold their product to Chinese customers",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "hbm",
+   "label": "HBM memory",
+   "type": "technology",
+   "desc": "High-bandwidth memory stacked next to the compute die.",
+   "chokepoint": true,
+   "evidence": [
+    {
+     "source": "substrate-2026-china-compute",
+     "claim": "Each Ascend 910C needs two dies and eight HBM stacks.",
+     "quote": "Each Ascend 910C requires two GPU dies, and eight HBM stacks",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "cowos",
+   "label": "Advanced packaging (CoWoS)",
+   "type": "technology",
+   "desc": "Integrates the logic die and HBM on an interposer. Without it, the chip does not ship.",
+   "chokepoint": true,
+   "evidence": [
+    {
+     "source": "toms-2023-tsmc-cowos-shortage",
+     "claim": "TSMC acknowledged its CoWoS capacity was the biggest bottleneck for compute GPUs.",
+     "quote": "applications is caused by constraints of its chip-on-wafer-on-substrate",
+     "confidence": "high"
+    },
+    {
+     "source": "futurum-advanced-packaging",
+     "claim": "TSMC's advanced packaging may remain a bottleneck through 2028.",
+     "quote": "remains a potential bottleneck potentially through 2028",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "accelerators",
+   "label": "AI accelerators (Western)",
+   "type": "technology",
+   "desc": "Finished GPUs and ASICs: the product that turns into compute.",
+   "chokepoint": false,
+   "evidence": []
+  },
+  {
+   "id": "huawei",
+   "label": "Huawei (Ascend)",
+   "type": "company",
+   "region": "CN",
+   "desc": "China's national champion in AI accelerator design (Ascend) and large-scale systems.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "washtimes-2026-uscc",
+     "claim": "AI chips produced in China are mainly Huawei's Ascend and Cambricon's Siyuan.",
+     "quote": "Current AI semiconductors produced in China are Huawei Technologies' Ascend series and Cambricon's Siyuan chips",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "smic",
+   "label": "SMIC",
+   "type": "company",
+   "region": "CN",
+   "desc": "China's largest foundry. Produces 7nm-class chips with DUV, at limited yields.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "semianalysis-ascend-ramp",
+     "claim": "Conservative estimate of SMIC advanced capacity: 45k wafers/month by end-2025, 60k in 2026, 80k in 2027.",
+     "quote": "45k wspm by end of 2025, increasing to 60k wspm in 2026 and 80k wspm in 2027",
+     "confidence": "medium"
+    },
+    {
+     "source": "newyorker-2026-computer-chips",
+     "claim": "China cannot yet match the lithographic capacity of even ASML's older machines.",
+     "quote": "it cannot yet match the lithographic capacity of even ASML's older technologies",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "cxmt",
+   "label": "CXMT",
+   "type": "company",
+   "region": "CN",
+   "desc": "China's main DRAM maker and domestic HBM producer.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "comsoc-2026-huawei-barriers",
+     "claim": "CXMT is China's main HBM producer; independently verified volumes and yields are limited.",
+     "quote": "independently verified production volumes, yields and performance specifications remain limited",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "ascend",
+   "label": "Ascend accelerators",
+   "type": "technology",
+   "region": "CN",
+   "desc": "China's finished product. Output = the minimum of available logic dies and HBM.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "substrate-2026-china-compute",
+     "claim": "Ascend output is the smaller of what HBM stacks and available dies allow; HBM is very likely the bottleneck.",
+     "quote": "The number of Ascend 910Cs produced is then whichever is smaller",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "cn_labs",
+   "label": "Chinese AI labs (DeepSeek, Alibaba…)",
+   "type": "company",
+   "region": "CN",
+   "desc": "Model developers relying on domestic, imported or remote compute.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "csis-2025-deepseek-deep-dive",
+     "claim": "DeepSeek trained on H800s, a cut-down H100 designed to comply with the 2022 controls.",
+     "quote": "",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "remote",
+   "label": "Third-country data centers (remote access)",
+   "type": "company",
+   "desc": "A route to restricted compute without importing chips into China.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "crs-r48642-export-controls",
+     "claim": "After reports of access to Blackwell chips via Southeast Asian data centers, BIS announced remote-access controls in Nov 2026.",
+     "quote": "accessing Nvidia's Blackwell chips through AI data centers run by Megaspeed and other firms in Southeast Asia",
+     "confidence": "high"
+    },
+    {
+     "source": "nyt-2026-china-loophole-nvidia",
+     "claim": "At least 29 of 85 large data centers in Malaysia, Singapore, Indonesia and Thailand were built by firms with Chinese ownership or Chinese customers.",
+     "quote": "At least 29 out of 85 large-scale data centers",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "us_gov",
+   "label": "US government (Commerce/BIS)",
+   "type": "government",
+   "region": "US",
+   "desc": "Designs and enforces export controls on chips, equipment and compute.",
+   "chokepoint": false,
+   "evidence": []
+  },
+  {
+   "id": "nl_gov",
+   "label": "Dutch government",
+   "type": "government",
+   "region": "NL",
+   "desc": "Controls ASML's export licences; torn between aligning with the US and protecting its champion.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "taipeitimes-2026-match-act",
+     "claim": "The Dutch government opposes the extraterritorial scope of the MATCH Act.",
+     "quote": "The Dutch government is opposed to the extraterritorial scope of the bill",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "cn_gov",
+   "label": "Chinese government",
+   "type": "government",
+   "region": "CN",
+   "desc": "Funds self-sufficiency (Big Fund) and uses controls on minerals and technologies.",
+   "chokepoint": false,
+   "evidence": []
+  },
+  {
+   "id": "us_controls",
+   "label": "US export controls (2022→2026)",
+   "type": "policy",
+   "region": "US",
+   "desc": "Oct 2022, Oct 2023, Dec 2024 (incl. HBM), Nov 2026 (remote access). Restrict chips, equipment and services.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "crs-r48642-export-controls",
+     "claim": "CRS documents successive tightening, e.g. 42 PRC entities added to the Entity List in March 2025.",
+     "quote": "Trump Administration actions tightening controls included adding 42 PRC entities to the EL in March 2025",
+     "confidence": "high"
+    },
+    {
+     "source": "techcrunch-2026-remote-access-rule",
+     "claim": "Interim rule: licence required for chips in data centers that provide compute to Chinese companies.",
+     "quote": "require companies to get licenses to export, reexport, or transfer AI chips and servers to data centers anywhere in the world",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "match_act",
+   "label": "MATCH Act (proposed)",
+   "type": "policy",
+   "region": "US",
+   "desc": "Bill that would require allies to match US controls on equipment.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "taipeitimes-2026-match-act",
+     "claim": "The MATCH Act would force the Netherlands and other allies to tighten controls on ASML equipment.",
+     "quote": "force the Netherlands and other",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "big_fund",
+   "label": "Big Fund III (CNY 344 bn)",
+   "type": "policy",
+   "region": "CN",
+   "desc": "State fund of ~USD 47.5 bn for self-sufficiency: equipment, materials, fabrication and HBM.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "toms-2025-big-fund-spending",
+     "claim": "Big Fund III has capital of ¥344 billion (~$47 billion).",
+     "quote": "the massive capital of ¥344",
+     "confidence": "high"
+    },
+    {
+     "source": "toms-2025-big-fund-spending",
+     "claim": "Big Fund III is aimed primarily at chipmaking equipment developers.",
+     "quote": "primarily meant to support developers and makers of chip production equipment",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "cn_mineral_controls",
+   "label": "Chinese mineral controls",
+   "type": "policy",
+   "region": "CN",
+   "desc": "Gallium and germanium (2023), antimony (2024), rare earths (2025). Ban on exports to the US suspended until Jan 2027.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "spglobal-2026-minerals-pause",
+     "claim": "China extended the suspension of gallium, germanium and antimony restrictions to the US until 27 Jan 2027.",
+     "quote": "China extended its suspension of export restrictions on gallium, germanium and antimony to the US",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "chips_act",
+   "label": "CHIPS Act (US)",
+   "type": "policy",
+   "region": "US",
+   "desc": "Incentives to bring fabrication to the US.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "sia-bcg-2024-emerging-resilience",
+     "claim": "The CHIPS Act provided $39 billion in grants and loans for semiconductor manufacturing.",
+     "quote": "$39 billion in grants and loans for semiconductor manufacturing",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "zeiss",
+   "label": "Zeiss (EUV optics)",
+   "type": "company",
+   "region": "DE",
+   "desc": "German optics maker whose mirrors are inside every ASML EUV machine: a chokepoint within a chokepoint.",
+   "chokepoint": true,
+   "evidence": [
+    {
+     "source": "newyorker-2026-computer-chips",
+     "claim": "ASML developed EUV together with Zeiss, which supplies its mirrors.",
+     "quote": "ASML collaborated with the storied German lens crafter Zeiss",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "wafers",
+   "label": "Silicon wafers (Shin-Etsu, SUMCO, GlobalWafers)",
+   "type": "resource",
+   "region": "JP/TW",
+   "desc": "Ultra-pure silicon wafers, the substrate of every chip. Dominated by a few Japanese and Taiwanese firms.",
+   "chokepoint": true,
+   "evidence": [
+    {
+     "source": "cset-2021-supply-chain",
+     "claim": "Japanese firms hold about 56% of the wafer market (2019 data).",
+     "quote": "Wafers 2.5% 0% 10% 56%",
+     "confidence": "high"
+    },
+    {
+     "source": "newyorker-2026-computer-chips",
+     "claim": "Wafer production is entrusted largely to one firm in Taiwan and two in Japan; most steps are monopolies or duopolies.",
+     "quote": "Most of the steps along this chain are controlled by monopolies or duopolies",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "west_capital",
+   "label": "US investors (banks, funds, pensions)",
+   "type": "company",
+   "region": "US",
+   "desc": "Wall Street banks, hedge funds and pension funds financing Southeast Asian data centers with Chinese ties.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "nyt-2026-china-loophole-nvidia",
+     "claim": "US financial firms put nearly $7.5 billion into China-linked data-center companies in Southeast Asia.",
+     "quote": "Wall Street banks, Connecticut hedge funds and state pension administrators had poured nearly $7.5 billion",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "v_ai_demand",
+   "label": "Demand for AI compute",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_west_compute",
+   "label": "AI compute available (West)",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_capability",
+   "label": "AI model capability",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_vendor_revenue",
+   "label": "Supplier revenue (Nvidia, TSMC, HBM)",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_capacity_invest",
+   "label": "Capacity investment (CoWoS, HBM, fabs)",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_shortage",
+   "label": "Bottleneck shortage",
+   "type": "variable",
+   "desc": "Gap between demand and CoWoS/HBM capacity.",
+   "evidence": []
+  },
+  {
+   "id": "v_price",
+   "label": "Capacity price and allocation",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_cn_compute",
+   "label": "AI compute available to China",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_threat",
+   "label": "Perceived threat in the US",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_control_strength",
+   "label": "Export control severity",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_cn_substitution",
+   "label": "Chinese domestic substitution effort",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_cn_capability",
+   "label": "Chinese domestic capability (SMIC, CXMT, tools)",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_west_china_rev",
+   "label": "Western revenue from China",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_west_rnd",
+   "label": "Western incumbents' R&D",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_workarounds",
+   "label": "Workarounds (smuggling, remote access, 'compliant' chips)",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_cn_retaliation",
+   "label": "Chinese retaliation (minerals, technologies)",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "evidence": []
+  },
+  {
+   "id": "v_efficiency",
+   "label": "Algorithmic efficiency",
+   "type": "variable",
+   "desc": "Compute needed for a given level of capability.",
+   "evidence": []
+  },
+  {
+   "id": "v_gap",
+   "label": "Gap between US goal and actual Chinese compute",
+   "type": "variable",
+   "desc": "Discrepancy variable in a goal-seeking loop.",
+   "evidence": []
+  }
  ],
-
  "edges": [
-  {"id": "e1", "from": "minerals", "to": "equip_us_jp", "rel": "supplies", "desc": "Materials for equipment, optics and compound semiconductors.",
-   "evidence": [{"source": "carnegie-2025-rocks-vs-chips", "claim": "Western dependence on Chinese minerals.", "confidence": "high"}]},
-  {"id": "e2", "from": "minerals", "to": "asml", "rel": "supplies", "desc": "ASML's supplier base depends on Chinese critical minerals.",
-   "evidence": [{"source": "rusi-2026-asml", "claim": "China's sanction on a key ASML supplier exposed its dependence on Chinese critical minerals.", "confidence": "medium"}]},
-  {"id": "e3", "from": "asml", "to": "euv", "rel": "produces", "evidence": [{"source": "benzinga-2026-asml-match", "claim": "Only commercial EUV maker.", "confidence": "high"}]},
-  {"id": "e4", "from": "asml", "to": "duv", "rel": "produces", "evidence": [{"source": "register-2023-dutch-duv", "claim": "ASML makes the immersion DUV systems subject to licensing.", "confidence": "high"}]},
-  {"id": "e5", "from": "euv", "to": "tsmc", "rel": "enables", "evidence": [{"source": "cset-2021-supply-chain", "claim": "Advanced lithography is an indispensable input to leading foundries.", "confidence": "high"}]},
-  {"id": "e6", "from": "equip_us_jp", "to": "tsmc", "rel": "supplies", "evidence": [{"source": "cset-2021-supply-chain", "claim": "US and Japanese tools are inputs to every advanced fab.", "confidence": "high"}]},
-  {"id": "e7", "from": "duv", "to": "smic", "rel": "enables", "desc": "SMIC reaches 7nm-class with DUV and multi-patterning, without EUV.",
-   "evidence": [{"source": "comsoc-2026-huawei-barriers", "claim": "SMIC operates without EUV, which hurts density, yield and cost.", "confidence": "medium"}]},
-  {"id": "e8", "from": "equip_us_jp", "to": "smic", "rel": "supplies", "desc": "Supply restricted since 2022.",
-   "evidence": [{"source": "crs-r48642-export-controls", "claim": "Controls limit sales of advanced tools to Chinese fabs.", "confidence": "high"}]},
-  {"id": "e9", "from": "eda", "to": "nvidia", "rel": "enables", "evidence": [{"source": "cset-2021-supply-chain", "claim": "Chip design depends on EDA software.", "confidence": "high"}]},
-  {"id": "e10", "from": "eda", "to": "huawei", "rel": "enables", "desc": "Access restricted; China invests in its own EDA.",
-   "evidence": [{"source": "crs-r48642-export-controls", "claim": "Controls also cover design software and technologies.", "confidence": "medium"}]},
-  {"id": "e11", "from": "nvidia", "to": "tsmc", "rel": "designs_for", "desc": "Nvidia designs; TSMC fabricates and packages.",
-   "evidence": [{"source": "digitimes-2026-cowos-cagr", "claim": "Nvidia has reserved most of TSMC's leading-edge capacity, especially CoWoS.", "confidence": "medium"}]},
-  {"id": "e12", "from": "tsmc", "to": "logic", "rel": "produces", "evidence": [{"source": "sia-bcg-2024-emerging-resilience", "claim": "TSMC concentrates advanced logic.", "confidence": "high"}]},
-  {"id": "e13", "from": "tsmc", "to": "cowos", "rel": "produces", "evidence": [{"source": "futurum-advanced-packaging", "claim": "TSMC's CoWoS leadership.", "confidence": "high"}]},
-  {"id": "e14", "from": "hbm_makers", "to": "hbm", "rel": "produces", "evidence": [{"source": "semianalysis-cowos", "claim": "HBM is co-packaged with logic in CoWoS.", "confidence": "high"}]},
-  {"id": "e15", "from": "logic", "to": "cowos", "rel": "input_to", "evidence": [{"source": "semianalysis-cowos", "claim": "CoWoS puts 5nm ASICs and HBM together.", "confidence": "high"}]},
-  {"id": "e16", "from": "hbm", "to": "cowos", "rel": "input_to", "evidence": [{"source": "semianalysis-cowos", "claim": "CoWoS is the primary method to co-package HBM and logic.", "confidence": "high"}]},
-  {"id": "e17", "from": "cowos", "to": "accelerators", "rel": "produces", "evidence": [{"source": "toms-2023-tsmc-cowos-shortage", "claim": "The GPU shortage was due to packaging, not design.", "confidence": "high"}]},
-  {"id": "e18", "from": "accelerators", "to": "hyperscalers", "rel": "supplies", "evidence": [{"source": "rand-2025-smarter-controls", "claim": "Labs with more chips run more experiments.", "confidence": "medium"}]},
-  {"id": "e19", "from": "accelerators", "to": "remote", "rel": "supplies", "evidence": [{"source": "crs-r48642-export-controls", "claim": "Western chips in data centers outside the US.", "confidence": "high"}]},
-  {"id": "e20", "from": "remote", "to": "cn_labs", "rel": "supplies", "desc": "Compute rented remotely.",
-   "evidence": [{"source": "techcrunch-2026-remote-access-rule", "claim": "The rule aims to stop Chinese companies from accessing restricted compute remotely.", "confidence": "high"}]},
-  {"id": "e21", "from": "accelerators", "to": "cn_labs", "rel": "supplies", "desc": "'Compliant' chips (H20, licensed H200); paused according to Dec 2026 reports.",
-   "evidence": [{"source": "cnbc-2026-nvidia-halts-china", "claim": "Nvidia suspended China shipments of chips that comply with US rules, sources say.", "confidence": "medium"}]},
-  {"id": "e22", "from": "huawei", "to": "smic", "rel": "designs_for", "evidence": [{"source": "semianalysis-ascend-ramp", "claim": "Huawei had Ascend dies made at TSMC while SMIC ramped, then moved to SMIC.", "confidence": "medium"}]},
-  {"id": "e23", "from": "smic", "to": "ascend", "rel": "produces", "evidence": [{"source": "semianalysis-ascend-ramp", "claim": "SMIC is no longer the bottleneck for Ascend dies.", "confidence": "medium"}]},
-  {"id": "e24", "from": "cxmt", "to": "ascend", "rel": "input_to", "desc": "Domestic HBM: the binding constraint.",
+  {
+   "id": "e1",
+   "from": "minerals",
+   "to": "equip_us_jp",
+   "rel": "supplies",
+   "desc": "Materials for equipment, optics and compound semiconductors.",
    "evidence": [
-    {"source": "semianalysis-ascend-ramp", "claim": "We believe HBM production is the bottleneck.", "confidence": "medium"},
-    {"source": "comsoc-2026-huawei-barriers", "claim": "Epoch AI estimates domestic HBM covers only a fraction of planned 2026 output.", "confidence": "medium"}]},
-  {"id": "e25", "from": "hbm_makers", "to": "ascend", "rel": "input_to", "desc": "Foreign HBM stockpiled before the Dec 2024 controls.",
-   "evidence": [{"source": "semianalysis-ascend-ramp", "claim": "China stockpiled foreign HBM stacks, enough for part of Ascend production.", "confidence": "medium"}]},
-  {"id": "e26", "from": "ascend", "to": "cn_labs", "rel": "supplies", "evidence": [{"source": "substrate-2026-china-compute", "claim": "SMIC-made Ascends could be ~25% of China's compute acquisition in 2026 (estimate).", "confidence": "low"}]},
-  {"id": "e27", "from": "us_gov", "to": "us_controls", "rel": "enacts", "evidence": [{"source": "crs-r48642-export-controls", "claim": "BIS issues the rules.", "confidence": "high"}]},
-  {"id": "e28", "from": "us_controls", "to": "asml", "rel": "restricts", "evidence": [{"source": "register-2023-dutch-duv", "claim": "The Netherlands aligned with the US on DUV.", "confidence": "high"}]},
-  {"id": "e29", "from": "us_controls", "to": "smic", "rel": "restricts", "evidence": [{"source": "crs-r48642-export-controls", "claim": "Restrictions on advanced Chinese fabs.", "confidence": "high"}]},
-  {"id": "e30", "from": "us_controls", "to": "nvidia", "rel": "restricts", "evidence": [{"source": "csis-2025-deepseek-deep-dive", "claim": "The H800 was designed to comply with the Oct 2022 controls.", "confidence": "high"}]},
-  {"id": "e31", "from": "us_controls", "to": "hbm_makers", "rel": "restricts", "desc": "Dec 2024: controls on HBM.",
-   "evidence": [{"source": "crs-r48642-export-controls", "claim": "The Dec 2024 controls include HBM.", "confidence": "high"}]},
-  {"id": "e32", "from": "us_controls", "to": "remote", "rel": "restricts", "evidence": [{"source": "techcrunch-2026-remote-access-rule", "claim": "Licences for data centers providing compute to China.", "confidence": "high"}]},
-  {"id": "e33", "from": "nl_gov", "to": "asml", "rel": "licenses", "evidence": [{"source": "taipeitimes-2026-match-act", "claim": "The Hague decides ASML's licences.", "confidence": "high"}]},
-  {"id": "e34", "from": "match_act", "to": "nl_gov", "rel": "pressures", "evidence": [{"source": "taipeitimes-2026-match-act", "claim": "Would force allies to tighten their controls.", "confidence": "high"}]},
-  {"id": "e35", "from": "cn_gov", "to": "big_fund", "rel": "funds", "evidence": [{"source": "reuters-2024-big-fund-iii", "claim": "Led by the Ministry of Finance.", "confidence": "high"}]},
-  {"id": "e36", "from": "big_fund", "to": "smic", "rel": "funds", "evidence": [{"source": "reuters-2024-big-fund-iii", "claim": "The Big Fund has financed SMIC, Hua Hong and YMTC.", "confidence": "high"}]},
-  {"id": "e37", "from": "big_fund", "to": "cxmt", "rel": "funds", "desc": "HBM is a stated priority of the fund.",
-   "evidence": [{"source": "reuters-2024-big-fund-iii", "claim": "Investment in fabrication and the domestic supply chain.", "confidence": "medium"}]},
-  {"id": "e38", "from": "cn_gov", "to": "cn_mineral_controls", "rel": "enacts", "evidence": [{"source": "spglobal-2026-minerals-pause", "claim": "China's critical-mineral control regime.", "confidence": "high"}]},
-  {"id": "e39", "from": "cn_mineral_controls", "to": "minerals", "rel": "restricts", "evidence": [{"source": "ui-2025-mineral-export-restrictions", "claim": "First wave (2023-24) of controls on gallium, germanium, graphite and antimony.", "confidence": "high"}]},
-  {"id": "e40", "from": "us_gov", "to": "chips_act", "rel": "enacts", "evidence": [{"source": "sia-bcg-2024-emerging-resilience", "claim": "US industrial policy.", "confidence": "high"}]},
-  {"id": "e41", "from": "chips_act", "to": "tsmc", "rel": "funds", "desc": "TSMC fabs in Arizona, among other projects.",
-   "evidence": [{"source": "sia-bcg-2024-emerging-resilience", "claim": "Over 100 announced projects spread geographically.", "confidence": "medium"}]}
+    {
+     "source": "carnegie-2025-rocks-vs-chips",
+     "claim": "Western manufacturers scrambled to diversify supplies after Chinese mineral restrictions.",
+     "quote": "Western manufacturers were in \"disbelief\" as they scrambled to diversify supplies",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "from": "minerals",
+   "to": "asml",
+   "rel": "supplies",
+   "desc": "ASML's supplier base depends on Chinese critical minerals.",
+   "evidence": [
+    {
+     "source": "rusi-2026-asml",
+     "claim": "China's sanction on a key ASML supplier exposed its dependence on Chinese critical minerals.",
+     "quote": "is a clear example of its dependency on Chinese critical mineral supply chains",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "from": "asml",
+   "to": "euv",
+   "rel": "produces",
+   "evidence": [
+    {
+     "source": "benzinga-2026-asml-match",
+     "claim": "Only commercial EUV maker.",
+     "quote": "ASML is the world's only commercial manufacturer of extreme ultraviolet (EUV) lithography machines",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "from": "asml",
+   "to": "duv",
+   "rel": "produces",
+   "evidence": [
+    {
+     "source": "register-2023-dutch-duv",
+     "claim": "ASML makes the immersion DUV systems subject to licensing.",
+     "quote": "ASML will need to apply for export licenses for shipment of the most advanced immersion DUV systems",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "euv",
+   "to": "tsmc",
+   "rel": "enables",
+   "evidence": [
+    {
+     "source": "cset-2021-supply-chain",
+     "claim": "ASML exclusively produces EUV scanners, the most advanced lithography equipment.",
+     "quote": "One Dutch firm, ASML, exclusively produces EUV scanners, the most advanced photolithography equipment",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e6",
+   "from": "equip_us_jp",
+   "to": "tsmc",
+   "rel": "supplies",
+   "evidence": [
+    {
+     "source": "cset-2021-supply-chain",
+     "claim": "Leading-edge etch tools for <10 nm nodes come from US, Japanese and British firms.",
+     "quote": "are produced by leading U.S., Japanese, and British firms",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e7",
+   "from": "duv",
+   "to": "smic",
+   "rel": "enables",
+   "desc": "SMIC reaches 7nm-class with DUV and multi-patterning, without EUV.",
+   "evidence": [
+    {
+     "source": "comsoc-2026-huawei-barriers",
+     "claim": "SMIC operates without EUV, which hurts density, yield and cost.",
+     "quote": "SMIC's multi-patterning yield penalties without ASML EUV tools",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e8",
+   "from": "equip_us_jp",
+   "to": "smic",
+   "rel": "supplies",
+   "desc": "Supply restricted since 2022.",
+   "evidence": [
+    {
+     "source": "crs-r48642-export-controls",
+     "claim": "BIS further restricted equipment (SME) exports to 16 PRC entities.",
+     "quote": "further restricted SME exports to 16 PRC entities",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e9",
+   "from": "eda",
+   "to": "nvidia",
+   "rel": "enables",
+   "evidence": [
+    {
+     "source": "cset-2021-supply-chain",
+     "claim": "Chip design depends on EDA software.",
+     "quote": "design software (called electronic design automation",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e10",
+   "from": "eda",
+   "to": "huawei",
+   "rel": "enables",
+   "desc": "Access restricted; China invests in its own EDA.",
+   "evidence": [
+    {
+     "source": "crs-r48642-export-controls",
+     "claim": "CRS lists EDA hardware and software tools among the technologies in scope.",
+     "quote": "electronic design automation (EDA) hardware and software tools",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e11",
+   "from": "nvidia",
+   "to": "tsmc",
+   "rel": "designs_for",
+   "desc": "Nvidia designs; TSMC fabricates and packages.",
+   "evidence": [
+    {
+     "source": "digitimes-2026-cowos-cagr",
+     "claim": "Nvidia has reserved most of TSMC's leading-edge capacity, especially CoWoS.",
+     "quote": "has already reserved most of TSMC's",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e12",
+   "from": "tsmc",
+   "to": "logic",
+   "rel": "produces",
+   "evidence": [
+    {
+     "source": "sia-bcg-2021-uncertain-era",
+     "claim": "Sub-10 nm capacity sits in Taiwan (92%) and South Korea (8%).",
+     "quote": "currently located in South Korea (8%) and Taiwan",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e13",
+   "from": "tsmc",
+   "to": "cowos",
+   "rel": "produces",
+   "evidence": [
+    {
+     "source": "futurum-advanced-packaging",
+     "claim": "TSMC's CoWoS leadership.",
+     "quote": "platform setting the industry benchmark",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e14",
+   "from": "hbm_makers",
+   "to": "hbm",
+   "rel": "produces",
+   "evidence": [
+    {
+     "source": "semianalysis-cowos",
+     "claim": "HBM is co-packaged with logic in CoWoS.",
+     "quote": "the usual configuration is logic and HBM stacks",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e15",
+   "from": "logic",
+   "to": "cowos",
+   "rel": "input_to",
+   "evidence": [
+    {
+     "source": "semianalysis-cowos",
+     "claim": "CoWoS puts 5nm ASICs and HBM together.",
+     "quote": "the primary limiting factor is the CoWoS advanced packaging to put the 5nm ASICs and HBM together",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e16",
+   "from": "hbm",
+   "to": "cowos",
+   "rel": "input_to",
+   "evidence": [
+    {
+     "source": "semianalysis-cowos",
+     "claim": "CoWoS is the primary method to co-package HBM and logic.",
+     "quote": "it is the primary method to co-package HBM and logic",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e17",
+   "from": "cowos",
+   "to": "accelerators",
+   "rel": "produces",
+   "evidence": [
+    {
+     "source": "toms-2023-tsmc-cowos-shortage",
+     "claim": "TSMC's chairman said the GPU shortage is caused by constraints in its CoWoS capacity.",
+     "quote": "applications is caused by constraints of its chip-on-wafer-on-substrate",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e18",
+   "from": "accelerators",
+   "to": "hyperscalers",
+   "rel": "supplies",
+   "evidence": [
+    {
+     "source": "rand-2025-smarter-controls",
+     "claim": "Labs with more chips run more experiments.",
+     "quote": "American companies can run far more experiments than their competitors",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e19",
+   "from": "accelerators",
+   "to": "remote",
+   "rel": "supplies",
+   "evidence": [
+    {
+     "source": "crs-r48642-export-controls",
+     "claim": "H200 licence terms barred PRC customers from moving chips to third-country data centers.",
+     "quote": "to support PRC-tied third-country data centers",
+     "confidence": "high"
+    },
+    {
+     "source": "nyt-2026-china-loophole-nvidia",
+     "claim": "By last summer, sales billed to Singapore were nearly a quarter of Nvidia's quarterly revenue.",
+     "quote": "sales billed to Singapore accounted for nearly a quarter of Nvidia's quarterly revenue",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e20",
+   "from": "remote",
+   "to": "cn_labs",
+   "rel": "supplies",
+   "desc": "Compute rented remotely.",
+   "evidence": [
+    {
+     "source": "techcrunch-2026-remote-access-rule",
+     "claim": "The rule aims to stop Chinese companies from accessing restricted compute remotely.",
+     "quote": "from getting past U.S. export controls by remotely accessing AI infrastructure located in other countries",
+     "confidence": "high"
+    },
+    {
+     "source": "nyt-2026-china-loophole-nvidia",
+     "claim": "Chinese companies use an estimated 60% of Southeast Asia's computing power (Center for Technology and Statecraft).",
+     "quote": "Chinese companies now use an estimated 60 percent of all the computing power",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e21",
+   "from": "accelerators",
+   "to": "cn_labs",
+   "rel": "supplies",
+   "desc": "'Compliant' chips (H20, licensed H200); paused according to Dec 2026 reports.",
+   "evidence": [
+    {
+     "source": "cnbc-2026-nvidia-halts-china",
+     "claim": "Nvidia suspended China shipments of chips that comply with US rules, sources say.",
+     "quote": "Nvidia has told Chinese customers it is suspending shipments of several AI chips that comply with US export controls",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e22",
+   "from": "huawei",
+   "to": "smic",
+   "rel": "designs_for",
+   "evidence": [
+    {
+     "source": "semianalysis-ascend-ramp",
+     "claim": "Huawei had Ascend dies made at TSMC while SMIC ramped, then moved to SMIC.",
+     "quote": "But Huawei got Ascend die fabricated at TSMC while SMIC ramped",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e23",
+   "from": "smic",
+   "to": "ascend",
+   "rel": "produces",
+   "evidence": [
+    {
+     "source": "semianalysis-ascend-ramp",
+     "claim": "SMIC is no longer the bottleneck for Ascend dies.",
+     "quote": "SMIC will no longer be the bottleneck for Ascend production",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e24",
+   "from": "cxmt",
+   "to": "ascend",
+   "rel": "input_to",
+   "desc": "Domestic HBM: the binding constraint.",
+   "evidence": [
+    {
+     "source": "semianalysis-ascend-ramp",
+     "claim": "We believe HBM production is the bottleneck.",
+     "quote": "We believe HBM production is the bottleneck",
+     "confidence": "medium"
+    },
+    {
+     "source": "comsoc-2026-huawei-barriers",
+     "claim": "Epoch AI estimates domestic HBM covers only a fraction of planned 2026 output.",
+     "quote": "domestic HBM supply will support only a fraction of Huawei's planned 2026 accelerator output",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e25",
+   "from": "hbm_makers",
+   "to": "ascend",
+   "rel": "input_to",
+   "desc": "Foreign HBM stockpiled before the Dec 2024 controls.",
+   "evidence": [
+    {
+     "source": "semianalysis-ascend-ramp",
+     "claim": "China stockpiled foreign HBM stacks, enough for part of Ascend production.",
+     "quote": "China has procured 13M HBM stacks which is sufficient for 1.6M Ascend 910C packages",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e26",
+   "from": "ascend",
+   "to": "cn_labs",
+   "rel": "supplies",
+   "evidence": [
+    {
+     "source": "substrate-2026-china-compute",
+     "claim": "SMIC-made Ascends could be ~25% of China's compute acquisition in 2026 (estimate).",
+     "quote": "make up about 25% of China's compute acquisition in 2026",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "e27",
+   "from": "us_gov",
+   "to": "us_controls",
+   "rel": "enacts",
+   "evidence": [
+    {
+     "source": "crs-r48642-export-controls",
+     "claim": "BIS issues the rules.",
+     "quote": "Trump Administration actions tightening controls included",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e28",
+   "from": "us_controls",
+   "to": "asml",
+   "rel": "restricts",
+   "evidence": [
+    {
+     "source": "register-2023-dutch-duv",
+     "claim": "The Netherlands aligned with the US on DUV.",
+     "quote": "The Dutch government has formally joined US efforts to deny China access to equipment",
+     "confidence": "high"
+    },
+    {
+     "source": "newyorker-2026-computer-chips",
+     "claim": "The US has barred ASML's flagship (EUV) from China and wants ASML to stop exporting older machines too.",
+     "quote": "The Trump Administration has expressed a strong preference for ASML to stop doing even this much",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e29",
+   "from": "us_controls",
+   "to": "smic",
+   "rel": "restricts",
+   "evidence": [
+    {
+     "source": "crs-r48642-export-controls",
+     "claim": "BIS restricted equipment exports to 16 PRC entities.",
+     "quote": "further restricted SME exports to 16 PRC entities",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e30",
+   "from": "us_controls",
+   "to": "nvidia",
+   "rel": "restricts",
+   "evidence": [
+    {
+     "source": "csis-2025-deepseek-deep-dive",
+     "claim": "The H800 was designed to comply with the Oct 2022 controls.",
+     "quote": "",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e31",
+   "from": "us_controls",
+   "to": "hbm_makers",
+   "rel": "restricts",
+   "desc": "Dec 2024: controls on HBM.",
+   "evidence": [
+    {
+     "source": "crs-r48642-export-controls",
+     "claim": "BIS added China-wide controls on advanced packaging equipment and HBM.",
+     "quote": "BIS added China-wide controls for advanced packaging SME, high-bandwidth memory (HBM)",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e32",
+   "from": "us_controls",
+   "to": "remote",
+   "rel": "restricts",
+   "evidence": [
+    {
+     "source": "techcrunch-2026-remote-access-rule",
+     "claim": "Licences for data centers providing compute to China.",
+     "quote": "require companies to get licenses to export, reexport, or transfer AI chips and servers to data centers anywhere in the world",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e33",
+   "from": "nl_gov",
+   "to": "asml",
+   "rel": "licenses",
+   "evidence": [
+    {
+     "source": "register-2023-dutch-duv",
+     "claim": "ASML must apply to the Dutch government for export licences.",
+     "quote": "ASML will need to apply for export licenses",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e34",
+   "from": "match_act",
+   "to": "nl_gov",
+   "rel": "pressures",
+   "evidence": [
+    {
+     "source": "taipeitimes-2026-match-act",
+     "claim": "Would force allies to tighten their controls.",
+     "quote": "force the Netherlands and other",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e35",
+   "from": "cn_gov",
+   "to": "big_fund",
+   "rel": "funds",
+   "evidence": [
+    {
+     "source": "fortune-2024-big-fund-iii",
+     "claim": "Led by the Ministry of Finance.",
+     "quote": "",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e36",
+   "from": "big_fund",
+   "to": "smic",
+   "rel": "funds",
+   "evidence": [
+    {
+     "source": "fortune-2024-big-fund-iii",
+     "claim": "The Big Fund has financed SMIC, Hua Hong and YMTC.",
+     "quote": "",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e37",
+   "from": "big_fund",
+   "to": "cxmt",
+   "rel": "funds",
+   "desc": "HBM is a stated priority of the fund.",
+   "evidence": [
+    {
+     "source": "fortune-2024-big-fund-iii",
+     "claim": "Investment in fabrication and the domestic supply chain.",
+     "quote": "",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e38",
+   "from": "cn_gov",
+   "to": "cn_mineral_controls",
+   "rel": "enacts",
+   "evidence": [
+    {
+     "source": "spglobal-2026-minerals-pause",
+     "claim": "China's critical-mineral control regime.",
+     "quote": "Measures part of broader critical mineral export regime",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e39",
+   "from": "cn_mineral_controls",
+   "to": "minerals",
+   "rel": "restricts",
+   "evidence": [
+    {
+     "source": "ui-2025-mineral-export-restrictions",
+     "claim": "First wave (2023-24) of controls on gallium, germanium, graphite and antimony.",
+     "quote": "covering gallium, germanium, graphite and antimony",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e40",
+   "from": "us_gov",
+   "to": "chips_act",
+   "rel": "enacts",
+   "evidence": [
+    {
+     "source": "sia-bcg-2024-emerging-resilience",
+     "claim": "US industrial policy: $39 billion in CHIPS grants and loans.",
+     "quote": "$39 billion in grants and loans for semiconductor manufacturing",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e41",
+   "from": "chips_act",
+   "to": "tsmc",
+   "rel": "funds",
+   "desc": "TSMC fabs in Arizona, among other projects.",
+   "evidence": [
+    {
+     "source": "sia-bcg-2024-emerging-resilience",
+     "claim": "Over 100 announced projects spread geographically.",
+     "quote": "over 100 new semiconductor manufacturing",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e42",
+   "from": "zeiss",
+   "to": "asml",
+   "rel": "supplies",
+   "desc": "EUV mirrors and optics.",
+   "evidence": [
+    {
+     "source": "newyorker-2026-computer-chips",
+     "claim": "Zeiss mirrors collect and direct the EUV light.",
+     "quote": "These supernovas emit EUV that must be collected by Zeiss's mirrors",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e43",
+   "from": "wafers",
+   "to": "tsmc",
+   "rel": "supplies",
+   "evidence": [
+    {
+     "source": "newyorker-2026-computer-chips",
+     "claim": "Wafers come largely from one firm in Taiwan and two in Japan.",
+     "quote": "is entrusted largely to one firm in Taiwan and two in Japan",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e44",
+   "from": "wafers",
+   "to": "smic",
+   "rel": "supplies",
+   "evidence": [
+    {
+     "source": "cset-2021-supply-chain",
+     "claim": "Japan dominates wafer supply (56% share).",
+     "quote": "Wafers 2.5% 0% 10% 56%",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "e45",
+   "from": "west_capital",
+   "to": "remote",
+   "rel": "funds",
+   "desc": "Legal investment in a business model built around export controls.",
+   "evidence": [
+    {
+     "source": "nyt-2026-china-loophole-nvidia",
+     "claim": "Nearly half of the China-linked data-center projects received US investment.",
+     "quote": "Nearly half of the data center projects with Chinese ties have received U.S. investment",
+     "confidence": "high"
+    }
+   ]
+  }
  ],
-
  "causal": [
-  {"id": "c1", "from": "v_ai_demand", "to": "v_vendor_revenue", "polarity": "+", "evidence": [{"source": "toms-2023-tsmc-cowos-shortage", "claim": "CoWoS demand tripled year on year.", "confidence": "high"}]},
-  {"id": "c2", "from": "v_vendor_revenue", "to": "v_capacity_invest", "polarity": "+", "evidence": [{"source": "digitimes-2026-cowos-cagr", "claim": "TSMC's advanced packaging grows at ~80% CAGR.", "confidence": "medium"}]},
-  {"id": "c3", "from": "v_capacity_invest", "to": "v_west_compute", "polarity": "+", "delay": true, "evidence": [{"source": "wccftech-cowos-price", "claim": "A new packaging facility takes ~3 years to reach full load.", "confidence": "low"}]},
-  {"id": "c4", "from": "v_west_compute", "to": "v_capability", "polarity": "+", "evidence": [{"source": "rand-2025-rise-of-deepseek", "claim": "Performance effect: more compute turns efficiency gains into more capable models.", "confidence": "medium"}]},
-  {"id": "c5", "from": "v_capability", "to": "v_ai_demand", "polarity": "+", "evidence": [{"source": "rand-2025-smarter-controls", "claim": "Reasoning models raise demand for deployment compute.", "confidence": "medium"}]},
-
-  {"id": "c6", "from": "v_ai_demand", "to": "v_shortage", "polarity": "+", "evidence": [{"source": "toms-2023-tsmc-cowos-shortage", "claim": "Unexpected demand created a shortage.", "confidence": "high"}]},
-  {"id": "c7", "from": "v_capacity_invest", "to": "v_shortage", "polarity": "-", "delay": true, "evidence": [{"source": "toms-2023-tsmc-cowos-shortage", "claim": "Capacity expansion would ease the bottleneck in ~1.5 years.", "confidence": "high"}]},
-  {"id": "c8", "from": "v_shortage", "to": "v_price", "polarity": "+", "evidence": [{"source": "wccftech-cowos-price", "claim": "A CoWoS price increase of up to 20% is being discussed.", "confidence": "low"}]},
-  {"id": "c9", "from": "v_price", "to": "v_ai_demand", "polarity": "-", "evidence": [{"source": "futurum-advanced-packaging", "claim": "Packaging cost limits who can scale.", "confidence": "low"}]},
-  {"id": "c10", "from": "v_price", "to": "v_vendor_revenue", "polarity": "+", "evidence": [{"source": "futurum-advanced-packaging", "claim": "Scarcity gives TSMC pricing power.", "confidence": "medium"}]},
-
-  {"id": "c11", "from": "v_control_strength", "to": "v_cn_compute", "polarity": "-", "evidence": [{"source": "washtimes-2026-uscc", "claim": "The congressional commission concludes the controls impose real costs on China.", "confidence": "medium"}]},
-  {"id": "c12", "from": "v_control_strength", "to": "v_cn_substitution", "polarity": "+", "evidence": [
-   {"source": "reuters-2024-big-fund-iii", "claim": "Big Fund III is framed as a response to the restrictions.", "confidence": "high"},
-   {"source": "benzinga-2026-asml-match", "claim": "ASML's CEO warns that going too far would accelerate China's capabilities.", "confidence": "medium"}]},
-  {"id": "c13", "from": "v_cn_substitution", "to": "v_cn_capability", "polarity": "+", "delay": true, "evidence": [{"source": "semianalysis-ascend-ramp", "claim": "SMIC expands advanced capacity year after year.", "confidence": "medium"}]},
-  {"id": "c14", "from": "v_cn_capability", "to": "v_cn_compute", "polarity": "+", "evidence": [{"source": "substrate-2026-china-compute", "claim": "Domestic production is a growing source of compute.", "confidence": "medium"}]},
-  {"id": "c15", "from": "v_cn_capability", "to": "v_threat", "polarity": "+", "evidence": [{"source": "rand-2025-smarter-controls", "claim": "Chinese progress prompts calls to strengthen controls.", "confidence": "medium"}]},
-  {"id": "c16", "from": "v_threat", "to": "v_control_strength", "polarity": "+", "evidence": [{"source": "crs-r48642-export-controls", "claim": "Successive tightening from 2022 to 2026.", "confidence": "high"}]},
-
-  {"id": "c17", "from": "v_control_strength", "to": "v_west_china_rev", "polarity": "-", "evidence": [{"source": "brookings-2025-deepseek-limits", "claim": "Broad controls reduce US companies' global sales.", "confidence": "medium"}]},
-  {"id": "c18", "from": "v_west_china_rev", "to": "v_west_rnd", "polarity": "+", "evidence": [{"source": "rusi-2026-asml", "claim": "ASML spent €4.7 bn on R&D in 2025; China is one of its largest markets.", "confidence": "medium"}]},
-  {"id": "c19", "from": "v_west_china_rev", "to": "v_cn_substitution", "polarity": "-", "desc": "Every lost sale is a market that passes to Chinese suppliers.", "contested": true,
-   "evidence": [{"source": "benzinga-2026-asml-match", "claim": "Excessive restrictions could create the very competitor they aim to prevent.", "confidence": "low"}]},
-
-  {"id": "c20", "from": "v_control_strength", "to": "v_workarounds", "polarity": "+", "evidence": [{"source": "crs-r48642-export-controls", "claim": "Reports of chip access via Southeast Asian data centers.", "confidence": "high"}]},
-  {"id": "c21", "from": "v_workarounds", "to": "v_cn_compute", "polarity": "+", "evidence": [{"source": "csis-2025-deepseek-deep-dive", "claim": "The H800 filled a gap for ~12 months before it was closed.", "confidence": "high"}]},
-  {"id": "c22", "from": "v_cn_compute", "to": "v_gap", "polarity": "+", "evidence": [{"source": "techcrunch-2026-remote-access-rule", "claim": "The rule is framed as closing workaround routes.", "confidence": "high"}]},
-  {"id": "c23", "from": "v_gap", "to": "v_control_strength", "polarity": "+", "evidence": [{"source": "techcrunch-2026-remote-access-rule", "claim": "'A logical extension of existing controls'.", "confidence": "high"}]},
-
-  {"id": "c24", "from": "v_control_strength", "to": "v_cn_retaliation", "polarity": "+", "evidence": [
-   {"source": "carnegie-2025-rocks-vs-chips", "claim": "China announced mineral controls one day after new US controls.", "confidence": "high"},
-   {"source": "ui-2025-mineral-export-restrictions", "claim": "The first wave was primarily a response to US technology restrictions.", "confidence": "high"}]},
-  {"id": "c25", "from": "v_cn_retaliation", "to": "v_threat", "polarity": "+", "evidence": [{"source": "washtimes-2026-uscc", "claim": "Chinese mineral controls give Beijing ways to disrupt global chip and server production.", "confidence": "medium"}]},
-
-  {"id": "c26", "from": "v_cn_compute", "to": "v_efficiency", "polarity": "-", "contested": true,
+  {
+   "id": "c1",
+   "from": "v_ai_demand",
+   "to": "v_vendor_revenue",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "toms-2023-tsmc-cowos-shortage",
+     "claim": "CoWoS demand tripled year on year.",
+     "quote": "tripling year-over-year",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "from": "v_vendor_revenue",
+   "to": "v_capacity_invest",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "digitimes-2026-cowos-cagr",
+     "claim": "TSMC's advanced packaging grows at ~80% CAGR.",
+     "quote": "advanced packaging grows at 80% CAGR",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "from": "v_capacity_invest",
+   "to": "v_west_compute",
+   "polarity": "+",
+   "delay": true,
+   "evidence": [
+    {
+     "source": "wccftech-cowos-price",
+     "claim": "A new packaging facility takes ~3 years to reach full load.",
+     "quote": "takes roughly three years to reach full load",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "from": "v_west_compute",
+   "to": "v_capability",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "rand-2025-rise-of-deepseek",
+     "claim": "Performance effect: more compute turns efficiency gains into more capable models.",
+     "quote": "allow other companies to build more powerful systems on larger compute clusters",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "from": "v_capability",
+   "to": "v_ai_demand",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "rand-2025-smarter-controls",
+     "claim": "Reasoning models raise demand for deployment compute.",
+     "quote": "the growing importance of scaling AI deployment compute, as seen with reasoning models",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "from": "v_ai_demand",
+   "to": "v_shortage",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "toms-2023-tsmc-cowos-shortage",
+     "claim": "Unexpected demand created a shortage.",
+     "quote": "demand for CoWoS surged unexpectedly earlier this year",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "from": "v_capacity_invest",
+   "to": "v_shortage",
+   "polarity": "-",
+   "delay": true,
+   "evidence": [
+    {
+     "source": "toms-2023-tsmc-cowos-shortage",
+     "claim": "Capacity expansion would ease the bottleneck in ~1.5 years.",
+     "quote": "it should be alleviated in one and a half years",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "from": "v_shortage",
+   "to": "v_price",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "wccftech-cowos-price",
+     "claim": "A CoWoS price increase of up to 20% is being discussed.",
+     "quote": "a hike of up to 20 percent being discussed",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "from": "v_price",
+   "to": "v_ai_demand",
+   "polarity": "-",
+   "evidence": [
+    {
+     "source": "futurum-advanced-packaging",
+     "claim": "Modeller's inference (standard price–demand effect); no source states it directly yet.",
+     "quote": "",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "from": "v_price",
+   "to": "v_vendor_revenue",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "wccftech-cowos-price",
+     "claim": "Tight CoWoS supply reportedly lets TSMC discuss a price increase of up to 20%.",
+     "quote": "a hike of up to 20 percent being discussed",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "from": "v_control_strength",
+   "to": "v_cn_compute",
+   "polarity": "-",
+   "evidence": [
+    {
+     "source": "washtimes-2026-uscc",
+     "claim": "The congressional commission concludes the controls impose real costs on China.",
+     "quote": "export controls appear to be imposing real costs on China",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "from": "v_control_strength",
+   "to": "v_cn_substitution",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "toms-2025-big-fund-spending",
+     "claim": "Big Fund III comes after US sanctions hit China's chip sector.",
+     "quote": "affected by U.S. sanctions targeting China's semiconductor sector",
+     "confidence": "medium"
+    },
+    {
+     "source": "benzinga-2026-asml-match",
+     "claim": "ASML's CEO warns that going too far would accelerate China's capabilities.",
+     "quote": "going too far could accelerate China's efforts to develop its own chipmaking capabilities",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "from": "v_cn_substitution",
+   "to": "v_cn_capability",
+   "polarity": "+",
+   "delay": true,
+   "evidence": [
+    {
+     "source": "semianalysis-ascend-ramp",
+     "claim": "SMIC expands advanced capacity year after year.",
+     "quote": "they will have sufficiently ramped capacity by end of year",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "from": "v_cn_capability",
+   "to": "v_cn_compute",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "substrate-2026-china-compute",
+     "claim": "Domestic production is a growing source of compute.",
+     "quote": "domestic production, proxy fabrication, and smuggling",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "from": "v_cn_capability",
+   "to": "v_threat",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "rand-2025-smarter-controls",
+     "claim": "DeepSeek's progress prompted RAND to call for smarter export controls.",
+     "quote": "DeepSeek's Lesson: America Needs Smarter Export Controls",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "from": "v_threat",
+   "to": "v_control_strength",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "crs-r48642-export-controls",
+     "claim": "Successive tightening from 2022 to 2026.",
+     "quote": "Trump Administration actions tightening controls included",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "from": "v_control_strength",
+   "to": "v_west_china_rev",
+   "polarity": "-",
+   "evidence": [
+    {
+     "source": "brookings-2025-deepseek-limits",
+     "claim": "Broad controls reduce US companies' global sales.",
+     "quote": "Overly broad export controls on advanced computing chips can harm U.S.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "from": "v_west_china_rev",
+   "to": "v_west_rnd",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "rusi-2026-asml",
+     "claim": "ASML spent €4.7 bn on R&D in 2025; China is one of its largest markets.",
+     "quote": "spent an impressive €4.7 billion on R&D",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "from": "v_west_china_rev",
+   "to": "v_cn_substitution",
+   "polarity": "-",
+   "desc": "Every lost sale is a market that passes to Chinese suppliers.",
+   "contested": true,
+   "evidence": [
+    {
+     "source": "benzinga-2026-asml-match",
+     "claim": "Excessive restrictions could create the very competitor they aim to prevent.",
+     "quote": "potentially creating the stronger competitor export controls are meant to prevent",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "from": "v_control_strength",
+   "to": "v_workarounds",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "crs-r48642-export-controls",
+     "claim": "Reports of chip access via Southeast Asian data centers.",
+     "quote": "accessing Nvidia's Blackwell chips through AI data centers run by Megaspeed and other firms in Southeast Asia",
+     "confidence": "high"
+    },
+    {
+     "source": "nyt-2026-china-loophole-nvidia",
+     "claim": "In trying to hamper Beijing, the restrictions turned parts of Southeast Asia into a computing hub for China's biggest tech firms.",
+     "quote": "the restrictions transformed parts of Southeast Asia into a giant computing hub",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "from": "v_workarounds",
+   "to": "v_cn_compute",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "csis-2025-deepseek-deep-dive",
+     "claim": "The H800 filled a gap for ~12 months before it was closed.",
+     "quote": "",
+     "confidence": "high"
+    },
+    {
+     "source": "nyt-2026-china-loophole-nvidia",
+     "claim": "Chinese firms sidestep US rules by harnessing computing power remotely to train their models.",
+     "quote": "sidestep U.S. regulations by remotely harnessing computing power from afar",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "from": "v_cn_compute",
+   "to": "v_gap",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "techcrunch-2026-remote-access-rule",
+     "claim": "The rule is framed as closing workaround routes.",
+     "quote": "from getting past U.S. export controls by remotely accessing",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "from": "v_gap",
+   "to": "v_control_strength",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "techcrunch-2026-remote-access-rule",
+     "claim": "'A logical extension of existing controls'.",
+     "quote": "This new control is a logical extension of existing controls",
+     "confidence": "high"
+    },
+    {
+     "source": "nyt-2026-china-loophole-nvidia",
+     "claim": "The administration outlined plans to close the loophole, with the rule taking full effect in February.",
+     "quote": "outlined plans to close the loophole",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "from": "v_control_strength",
+   "to": "v_cn_retaliation",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "carnegie-2025-rocks-vs-chips",
+     "claim": "China announced mineral controls one day after new US controls.",
+     "quote": "China was retaliating against U.S. semiconductor chip and manufacturing equipment export controls unveiled only the day prior",
+     "confidence": "high"
+    },
+    {
+     "source": "ui-2025-mineral-export-restrictions",
+     "claim": "The first wave was primarily a response to US technology restrictions.",
+     "quote": "was primarily a response to US technology restrictions on semiconductors",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "from": "v_cn_retaliation",
+   "to": "v_threat",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "washtimes-2026-uscc",
+     "claim": "Chinese mineral controls give Beijing ways to disrupt global chip and server production.",
+     "quote": "provide China with several means to disrupt global production of semiconductors",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c26",
+   "from": "v_cn_compute",
+   "to": "v_efficiency",
+   "polarity": "-",
+   "contested": true,
    "desc": "Less compute → more pressure for efficiency. Contested: some see a scarcity effect, others a general trend.",
    "evidence": [
-    {"source": "brookings-2025-deepseek-limits", "claim": "Scarcity fosters innovation (for).", "confidence": "medium"},
-    {"source": "rand-2025-smarter-controls", "claim": "Efficiency gains are a natural trend: required compute halves roughly every 8 months (against).", "confidence": "medium"}]},
-  {"id": "c27", "from": "v_efficiency", "to": "v_capability", "polarity": "+", "evidence": [{"source": "rand-2025-rise-of-deepseek", "claim": "Access effect: efficiency spreads capabilities to actors with less compute.", "confidence": "medium"}]}
+    {
+     "source": "brookings-2025-deepseek-limits",
+     "claim": "Scarcity fosters innovation (for).",
+     "quote": "Scarcity fosters innovation",
+     "confidence": "medium"
+    },
+    {
+     "source": "rand-2025-smarter-controls",
+     "claim": "Efficiency gains are a natural trend: required compute halves roughly every 8 months (against).",
+     "quote": "halved the computing power needed to achieve the same performance roughly every eight months",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c27",
+   "from": "v_efficiency",
+   "to": "v_capability",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "rand-2025-rise-of-deepseek",
+     "claim": "Access effect: efficiency spreads capabilities to actors with less compute.",
+     "quote": "allow smaller actors like DeepSeek to access a given capability",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c28",
+   "from": "v_workarounds",
+   "to": "v_vendor_revenue",
+   "polarity": "+",
+   "desc": "Incentive conflict: suppliers and investors earn from the channels that route compute to China.",
+   "evidence": [
+    {
+     "source": "nyt-2026-china-loophole-nvidia",
+     "claim": "Nvidia's sales billed to Singapore grew more than tenfold from 2023 to 2025, about twice as fast as its overall revenue.",
+     "quote": "Nvidia's sales billed to Singapore grew more than tenfold from 2023 to 2025",
+     "confidence": "medium"
+    },
+    {
+     "source": "nyt-2026-china-loophole-nvidia",
+     "claim": "Wall Street and Silicon Valley's commercial interests are increasingly pitted against Washington's security priorities.",
+     "quote": "the commercial interests of Wall Street and Silicon Valley are increasingly pitted against Washington's national security priorities",
+     "confidence": "high"
+    }
+   ]
+  }
  ],
-
  "loops": [
-  {"id": "R1", "type": "R", "name": "AI demand flywheel", "archetype": "Reinforcing growth",
-   "edges": ["c1", "c2", "c3", "c4", "c5"],
-   "story": "More demand brings revenue, which funds capacity, which delivers more compute and more capable models, which create more demand. The delay in building capacity (years) is what drives the shortage cycles."},
-  {"id": "B1", "type": "B", "name": "Packaging bottleneck", "archetype": "Limits to growth",
-   "edges": ["c6", "c8", "c9"],
-   "story": "Demand runs into CoWoS and HBM capacity: shortage raises prices and reallocates capacity, damping effective demand. The R1 flywheel grows until this loop limits it; the lever is capacity (c7), not demand."},
-  {"id": "R2", "type": "R", "name": "Substitution spiral", "archetype": "Escalation / fixes that fail",
-   "edges": ["c12", "c13", "c15", "c16"],
-   "story": "Tougher controls increase China's self-sufficiency effort, which with a delay raises domestic capability, which increases the perceived threat and leads to more controls."},
-  {"id": "R3", "type": "R", "name": "Incumbent revenue erosion", "archetype": "Fixes that fail",
-   "edges": ["c17", "c19", "c13", "c15", "c16"],
-   "story": "Contested. Lost sales in China leave room for local suppliers and reduce revenue for Western R&D (c18). The 'fix' (controls) has side effects that over time erode the advantage it protects."},
-  {"id": "B2", "type": "B", "name": "Closing the gap", "archetype": "Goal seeking",
-   "edges": ["c23", "c11", "c22"],
-   "story": "Goal seeking: when Chinese compute exceeds what the US considers acceptable (the gap), controls are tightened, which reduces that compute and closes the gap. It works with detection and rule-making delays (e.g. H800: ~12 months)."},
-  {"id": "R5", "type": "R", "name": "Cat and mouse", "archetype": "Escalation",
-   "edges": ["c20", "c21", "c22", "c23"],
-   "story": "Every control opens workaround routes ('compliant' chips, smuggling, remote access) that bring compute back to China, widen the gap and trigger new controls. It competes with B2: if leaks grow faster than they are closed, escalation dominates. Examples: H800 (2022→2023) and remote access (Nov 2026)."},
-  {"id": "R4", "type": "R", "name": "Tit for tat: chips vs. minerals", "archetype": "Escalation",
-   "edges": ["c24", "c25", "c16"],
-   "story": "US technology controls provoke Chinese mineral controls, which raise the perceived threat and feed more controls. Temporary suspensions (until Jan 2027) show the loop can also be paused."}
+  {
+   "id": "R1",
+   "type": "R",
+   "name": "AI demand flywheel",
+   "archetype": "Reinforcing growth",
+   "edges": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "story": "More demand brings revenue, which funds capacity, which delivers more compute and more capable models, which create more demand. The delay in building capacity (years) is what drives the shortage cycles."
+  },
+  {
+   "id": "B1",
+   "type": "B",
+   "name": "Packaging bottleneck",
+   "archetype": "Limits to growth",
+   "edges": [
+    "c6",
+    "c8",
+    "c9"
+   ],
+   "story": "Demand runs into CoWoS and HBM capacity: shortage raises prices and reallocates capacity, damping effective demand. The R1 flywheel grows until this loop limits it; the lever is capacity (c7), not demand."
+  },
+  {
+   "id": "R2",
+   "type": "R",
+   "name": "Substitution spiral",
+   "archetype": "Escalation / fixes that fail",
+   "edges": [
+    "c12",
+    "c13",
+    "c15",
+    "c16"
+   ],
+   "story": "Tougher controls increase China's self-sufficiency effort, which with a delay raises domestic capability, which increases the perceived threat and leads to more controls."
+  },
+  {
+   "id": "R3",
+   "type": "R",
+   "name": "Incumbent revenue erosion",
+   "archetype": "Fixes that fail",
+   "edges": [
+    "c17",
+    "c19",
+    "c13",
+    "c15",
+    "c16"
+   ],
+   "story": "Contested. Lost sales in China leave room for local suppliers and reduce revenue for Western R&D (c18). The 'fix' (controls) has side effects that over time erode the advantage it protects."
+  },
+  {
+   "id": "B2",
+   "type": "B",
+   "name": "Closing the gap",
+   "archetype": "Goal seeking",
+   "edges": [
+    "c23",
+    "c11",
+    "c22"
+   ],
+   "story": "Goal seeking: when Chinese compute exceeds what the US considers acceptable (the gap), controls are tightened, which reduces that compute and closes the gap. It works with detection and rule-making delays (e.g. H800: ~12 months)."
+  },
+  {
+   "id": "R5",
+   "type": "R",
+   "name": "Cat and mouse",
+   "archetype": "Escalation",
+   "edges": [
+    "c20",
+    "c21",
+    "c22",
+    "c23"
+   ],
+   "story": "Every control opens workaround routes ('compliant' chips, smuggling, remote access) that bring compute back to China, widen the gap and trigger new controls. It competes with B2: if leaks grow faster than they are closed, escalation dominates. Examples: H800 (2022→2023) and remote access (Nov 2026)."
+  },
+  {
+   "id": "R4",
+   "type": "R",
+   "name": "Tit for tat: chips vs. minerals",
+   "archetype": "Escalation",
+   "edges": [
+    "c24",
+    "c25",
+    "c16"
+   ],
+   "story": "US technology controls provoke Chinese mineral controls, which raise the perceived threat and feed more controls. Temporary suspensions (until Jan 2027) show the loop can also be paused."
+  }
  ],
-
  "constraints": [
-  {"id": "K1", "name": "Ascend output = min(dies, HBM, packaging)", "binding": "hbm",
-   "nodes": ["smic", "cxmt", "hbm_makers", "ascend"],
+  {
+   "id": "K1",
+   "name": "Ascend output = min(dies, HBM, packaging)",
+   "binding": "hbm",
+   "nodes": [
+    "smic",
+    "cxmt",
+    "hbm_makers",
+    "ascend"
+   ],
    "story": "An example of the theory of constraints: raising SMIC capacity does not raise output if HBM is the binding constraint.",
    "evidence": [
-    {"source": "semianalysis-ascend-ramp", "claim": "China can make more Ascend dies, but will not because it lacks enough HBM.", "confidence": "medium"},
-    {"source": "substrate-2026-china-compute", "claim": "Estimates of CXMT HBM output range from ~2 to ~7 million stacks: high uncertainty.", "confidence": "low"}]},
-  {"id": "K2", "name": "Western accelerators limited by CoWoS", "binding": "cowos",
-   "nodes": ["tsmc", "hbm_makers", "cowos", "accelerators"],
+    {
+     "source": "semianalysis-ascend-ramp",
+     "claim": "China can make more Ascend dies, but will not because it lacks enough HBM.",
+     "quote": "but they will not because they do not have enough HBM",
+     "confidence": "medium"
+    },
+    {
+     "source": "substrate-2026-china-compute",
+     "claim": "Estimates of CXMT HBM output range from ~2 to ~7 million stacks: high uncertainty.",
+     "quote": "SemiAnalysis estimates about 2 million stacks",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "K2",
+   "name": "Western accelerators limited by CoWoS",
+   "binding": "cowos",
+   "nodes": [
+    "tsmc",
+    "hbm_makers",
+    "cowos",
+    "accelerators"
+   ],
    "story": "On the Western side the historical constraint was neither design nor wafers, but packaging.",
-   "evidence": [{"source": "toms-2023-tsmc-cowos-shortage", "claim": "The GPU shortage depended mostly on TSMC's CoWoS capacity.", "confidence": "high"}]}
+   "evidence": [
+    {
+     "source": "toms-2023-tsmc-cowos-shortage",
+     "claim": "The GPU shortage depended mostly on TSMC's CoWoS capacity.",
+     "quote": "applications is caused by constraints of its chip-on-wafer-on-substrate",
+     "confidence": "high"
+    }
+   ]
+  }
  ]
 }

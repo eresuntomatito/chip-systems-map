@@ -7,8 +7,12 @@ Main file: `data/graph.json`. Sources: `data/sources.json`. Everything is valida
 ```json
 {"id": "cowos", "label": "Advanced packaging (CoWoS)", "type": "technology",
  "region": "TW", "desc": "…", "chokepoint": true,
- "evidence": [{"source": "<id from sources.json>", "claim": "…", "confidence": "high|medium|low"}]}
+ "evidence": [{"source": "<id from sources.json>", "claim": "…", "quote": "verbatim words from the source", "confidence": "high|medium|low"}]}
 ```
+
+`claim` is our paraphrase; `quote` is a short verbatim passage from the source (under ~25 words). The build
+checks the quote against the PDF text, ignoring spacing, punctuation and case, and adds `status`
+(`verified`, `not-found`, `no-quote`, `no-text`) and `page` in the generated outputs.
 
 | type | What it represents | Examples |
 |---|---|---|
@@ -49,6 +53,22 @@ Main file: `data/graph.json`. Sources: `data/sources.json`. Everything is valida
 ## Loops (`loops`) and constraints (`constraints`)
 
 A loop is an ordered list of causal ids that must close (each link's `to` is the next link's `from`). Its `type` (R/B) must match the sign rule. A constraint names its `binding` resource and the nodes involved.
+
+## Sources (`data/sources.json`)
+
+| field | meaning |
+|---|---|
+| `id` | `publisher-year-topic`; the PDF is `sources/pdf/<id>.pdf` |
+| `kind` | `report`, `analysis`, `news` or `academic` |
+| `share` | `public` (redistributable, committed to git) or `private` (kept local) |
+| `get` | how to obtain it: `direct-pdf`, `pdf-from-landing-page`, `print-to-pdf`, `user-provided` |
+| `org` | optional publisher organisation id (otherwise inferred) |
+
+## Citation network (generated)
+
+`scripts/provenance.py` scans each source's text for known organisations (`ORGS`). A hit next to
+attribution words (*according to*, *estimates*, *reported*…) counts as `cites`, otherwise `mentions`.
+These become the `citations` table and the Sources view. Add an organisation by adding a line to `ORGS`.
 
 ## Validator rules
 

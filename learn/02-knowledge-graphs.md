@@ -70,6 +70,16 @@ SELECT DISTINCT ?title WHERE {
 
 To try them: Neo4j Aura Free or Neo4j Desktop (Cypher); Apache Jena Fuseki, or `rdflib` in Python (SPARQL).
 
+## Provenance and the citation graph
+
+A KG is only as trustworthy as its provenance. This repo uses three layers, loosely following the W3C PROV model (entities, activities, agents):
+
+1. **Claim → quote → page.** Every edge carries a paraphrased claim and a verbatim quote. The build checks the quote against the PDF and records the page, so anyone can audit it in seconds.
+2. **Source → organisation.** A second graph records whom each source cites. This is classic citation analysis (Garfield, 1955), applied to grey literature: think-tank reports and news.
+3. **Independence.** Two agreeing sources are only corroboration if they are independent. When one simply repeats the other, you get *circular reporting*. The map's HBM bottleneck (K1) is a live example: The Substrate's estimate leans on SemiAnalysis, so the two count as roughly one line of evidence, not two.
+
+`EVIDENCE_GAPS.md` turns these checks into a to-do list, and `exports/sources.sqlite` lets you query them with SQL (see `scripts/queries.sql`). Notice that the same facts are now available as a graph (Cypher, SPARQL) and as relational tables (SQL). Choosing between them is a modelling decision: graphs shine at paths and neighbourhoods, tables at aggregation.
+
 ## References
 
 - Hogan, A., et al. (2021). Knowledge Graphs. *ACM Computing Surveys*, 54(4). arXiv:2003.02320.
@@ -78,4 +88,6 @@ To try them: Neo4j Aura Free or Neo4j Desktop (Cypher); Apache Jena Fuseki, or `
 - Angles, R., et al. (2017). Foundations of Modern Query Languages for Graph Databases. *ACM Computing Surveys*, 50(5).
 - Freeman, L. C. (1977). A Set of Measures of Centrality Based on Betweenness. *Sociometry*, 40(1).
 - Brandes, U. (2001). A Faster Algorithm for Betweenness Centrality. *Journal of Mathematical Sociology*, 25(2).
+- W3C (2013). *PROV-O: The PROV Ontology*. W3C Recommendation.
+- Garfield, E. (1955). Citation Indexes for Science. *Science*, 122(3159), 108–111.
 - Barabási, A.-L. (2016). *Network Science*. Cambridge University Press (free at networksciencebook.com).
