@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Valida el grafo, calcula métricas, revisa los PDF de las fuentes,
-exporta a RDF/Turtle, Cypher y CSV, y arma la visualización.
+"""Validates the graph, computes metrics, checks the source PDFs,
+exports to RDF/Turtle, Cypher and CSV, and builds the visualization.
 
-Uso:  python3 scripts/build.py          (solo librería estándar)
+Usage:  python3 scripts/build.py          (standard library only)
 """
 import csv, hashlib, json, sys
 from collections import defaultdict, deque
@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA, EXPORTS, VIZ = ROOT / "data", ROOT / "exports", ROOT / "viz"
 PDF_DIR = ROOT / "sources" / "pdf"
 
-# Relaciones por las que "fluye" algo (material, capacidad, dinero).
-# Se usan para calcular el radio de impacto de quitar un nodo.
+# Relationships through which something "flows" (material, capacity, money).
+# Used to compute the blast radius of removing a node.
 FLOW_RELS = {"supplies", "produces", "enables", "input_to", "funds"}
 
 errors, warnings = [], []
@@ -25,54 +25,54 @@ def load():
     return g, s
 
 
-# ---------------------------------------------------------------- validación
+# ---------------------------------------------------------------- validation
 def validate(g, sources):
     src_ids = {s["id"] for s in sources}
     node_ids = [n["id"] for n in g["nodes"]]
     nodes = set(node_ids)
     if len(nodes) != len(node_ids):
-        errors.append("Hay ids de nodo duplicados")
+        errors.append("Duplicate node ids")
 
     def check_ev(owner, ev, required=True):
         if required and not ev:
-            errors.append(f"{owner}: sin evidencia")
+            errors.append(f"{owner}: no evidence")
         for e in ev:
             if e["source"] not in src_ids:
-                errors.append(f"{owner}: fuente desconocida '{e['source']}'")
+                errors.append(f"{owner}: unknown source '{e['source']}'")
             if e.get("confidence") not in {"high", "medium", "low"}:
-                errors.append(f"{owner}: confianza inválida")
+                errors.append(f"{owner}: invalid confidence")
 
     for n in g["nodes"]:
-        check_ev(f"nodo {n['id']}", n.get("evidence", []), required=False)
+        check_ev(f"node {n['id']}", n.get("evidence", []), required=False)
         if n["type"] not in {"variable", "government"} and not n.get("evidence") and n["id"] != "accelerators":
-            warnings.append(f"nodo {n['id']}: sin evidencia propia")
+            warnings.append(f"node {n['id']}: no evidence of its own")
     for e in g["edges"] + g["causal"]:
         for end in (e["from"], e["to"]):
             if end not in nodes:
-                errors.append(f"{e['id']}: nodo inexistente '{end}'")
-        check_ev(f"relación {e['id']}", e.get("evidence", []))
+                errors.append(f"{e['id']}: unknown node '{end}'")
+        check_ev(f"relationship {e['id']}", e.get("evidence", []))
 
-    # Un ciclo es reforzador (R) si tiene un número par de enlaces negativos,
-    # y de balance (B) si es impar. El validador lo comprueba.
+    # A loop is reinforcing (R) if it has an even number of negative links,
+    # and balancing (B) if odd. The validator checks this.
     causal = {c["id"]: c for c in g["causal"]}
     for loop in g["loops"]:
         chain = [causal.get(i) for i in loop["edges"]]
         if None in chain:
-            errors.append(f"ciclo {loop['id']}: enlace inexistente")
+            errors.append(f"loop {loop['id']}: unknown link")
             continue
         for a, b in zip(chain, chain[1:] + chain[:1]):
             if a["to"] != b["from"]:
-                errors.append(f"ciclo {loop['id']}: {a['id']}→{b['id']} no cierra la cadena")
+                errors.append(f"loop {loop['id']}: {a['id']}→{b['id']} does not close the chain")
         negs = sum(c["polarity"] == "-" for c in chain)
         computed = "R" if negs % 2 == 0 else "B"
         loop["computed_type"] = computed
         if computed != loop["type"]:
-            errors.append(f"ciclo {loop['id']}: declarado {loop['type']} pero la polaridad da {computed} ({negs} negativos)")
+            errors.append(f"loop {loop['id']}: declared {loop['type']} but polarity gives {computed} ({negs} negative)")
 
 
-# ---------------------------------------------------------------- métricas
+# ---------------------------------------------------------------- metrics
 def betweenness(nodes, adj):
-    """Centralidad de intermediación (Brandes 2001), grafo no dirigido."""
+    """Betweenness centrality (Brandes 2001), undirected graph."""
     cb = dict.fromkeys(nodes, 0.0)
     for s in nodes:
         stack, pred = [], defaultdict(list)
@@ -95,7 +95,7 @@ def betweenness(nodes, adj):
                 cb[w] += delta[w]
     n = len(nodes)
     norm = (n - 1) * (n - 2) or 1
-    return {k: round(v / norm, 4) for k, v in cb.items()}  # /2 por no dirigido, *2 por normalizar
+    return {k: round(v / norm, 4) for k, v in cb.items()}  # /2 for undirected, *2 for normalisation
 
 
 def metrics(g):
@@ -117,7 +117,7 @@ def metrics(g):
     return out
 
 
-# ---------------------------------------------------------------- fuentes PDF
+# ---------------------------------------------------------------- source PDFs
 def check_pdfs(sources):
     manifest, missing = {}, []
     for s in sources:
@@ -128,29 +128,29 @@ def check_pdfs(sources):
                                  "bytes": f.stat().st_size}
         else:
             if f.exists():
-                warnings.append(f"{f.name} existe pero no parece un PDF")
+                warnings.append(f"{f.name} exists but does not look like a PDF")
             missing.append(s)
     (ROOT / "sources" / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
 
-    how = {"direct-pdf": "Descarga directa del PDF",
-           "pdf-from-landing-page": "Abrir la página y descargar el PDF que enlaza",
-           "print-to-pdf": "Abrir la página e Imprimir → Guardar como PDF"}
-    lines = ["# Fuentes por descargar", "",
-             "Guarda cada archivo en `sources/pdf/` con el nombre exacto indicado y vuelve a correr",
-             "`python3 scripts/build.py`. El script registra un hash SHA-256 de cada PDF en",
-             "`sources/manifest.json`, así queda fijada la versión que respalda el mapa.", "",
-             f"Faltan **{len(missing)}** de {len(sources)}.", ""]
+    how = {"direct-pdf": "Direct PDF download",
+           "pdf-from-landing-page": "Open the page and download the PDF it links to",
+           "print-to-pdf": "Open the page and Print → Save as PDF"}
+    lines = ["# Sources to download", "",
+             "Save each file in `sources/pdf/` with the exact name shown, then re-run",
+             "`python3 scripts/build.py`. The script records a SHA-256 hash of each PDF in",
+             "`sources/manifest.json`, pinning the exact version that backs the map.", "",
+             f"**{len(missing)}** of {len(sources)} missing.", ""]
     for s in missing:
         link = s.get("pdf_url") or s["url"]
         lines += [f"- [ ] `{s['id']}.pdf` — {s['title']} ({s['publisher']}, {s['date']})",
                   f"  - {how[s['get']]}: {link}"]
         if s.get("note"):
-            lines.append(f"  - Nota: {s['note']}")
+            lines.append(f"  - Note: {s['note']}")
     (ROOT / "SOURCES_TO_DOWNLOAD.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return manifest
 
 
-# ---------------------------------------------------------------- exportes
+# ---------------------------------------------------------------- exports
 def ttl_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"'
 
@@ -167,8 +167,8 @@ def export_turtle(g, sources):
         L.append(f"cm:src_{s['id'].replace('-', '_')} a cm:Source ; dct:title {ttl_str(s['title'])} ; "
                  f"dct:publisher {ttl_str(s['publisher'])} ; dct:date {ttl_str(s['date'])} ; cm:url <{s['url']}> .")
     L.append("")
-    # Cada relación se escribe dos veces: como tripleta directa (fácil de consultar)
-    # y como nodo "Claim" que puede llevar evidencia (relación n-aria / reificación).
+    # Each relationship is written twice: as a direct triple (easy to query)
+    # and as a "Claim" node that can carry evidence (n-ary relation / reification).
     for e in g["edges"] + g["causal"]:
         pred = e.get("rel") or ("increases" if e["polarity"] == "+" else "decreases")
         L.append(f"cm:{e['from']} cm:{pred} cm:{e['to']} .")
@@ -186,7 +186,7 @@ def cy(s):
 
 
 def export_cypher(g):
-    L = ["// Pega esto en Neo4j Browser o Neo4j Aura (gratuito). Crea el grafo completo.", "MATCH (n) DETACH DELETE n;"]
+    L = ["// Paste this into Neo4j Browser or Neo4j Aura (free tier). Creates the full graph.", "MATCH (n) DETACH DELETE n;"]
     for n in g["nodes"]:
         L.append(f"CREATE (:{n['type'].capitalize()} {{id:{cy(n['id'])}, label:{cy(n['label'])}, chokepoint:{str(bool(n.get('chokepoint'))).lower()}}});")
     for e in g["edges"]:
@@ -212,13 +212,13 @@ def export_csv(g, m):
             w.writerow([c["id"], c["from"], c["to"], "causes", c["polarity"], ";".join(x["source"] for x in c["evidence"])])
 
 
-# ---------------------------------------------------------------- visualización
+# ---------------------------------------------------------------- visualization
 def build_viz(g, sources, m, manifest):
     payload = json.dumps({"graph": g, "sources": sources, "metrics": m, "pdfs": sorted(manifest)},
                          ensure_ascii=False).replace("</", "<\\/")
     body = (VIZ / "template.html").read_text(encoding="utf-8").replace("/*__DATA__*/null", payload)
-    (VIZ / "content.html").write_text(body, encoding="utf-8")   # cuerpo sin <html>, para publicar como artefacto
-    page = ('<!doctype html><html lang="es"><head><meta charset="utf-8">'
+    (VIZ / "content.html").write_text(body, encoding="utf-8")   # body without <html>, for publishing as an artifact
+    page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1"></head><body>\n' + body + "\n</body></html>\n")
     (VIZ / "index.html").write_text(page, encoding="utf-8")
     (ROOT / "docs").mkdir(exist_ok=True)
@@ -234,13 +234,13 @@ def main():
     export_turtle(g, sources); export_cypher(g); export_csv(g, m)
     build_viz(g, sources, m, manifest)
 
-    for w in warnings: print("aviso:", w)
+    for w in warnings: print("warning:", w)
     for e in errors: print("ERROR:", e)
     top = sorted(m.items(), key=lambda kv: -kv[1]["betweenness"])[:5]
-    print(f"\n{len(g['nodes'])} nodos · {len(g['edges'])} relaciones · {len(g['causal'])} enlaces causales · {len(g['loops'])} ciclos")
-    print("Ciclos:", ", ".join(f"{l['id']}={l['computed_type']}" for l in g["loops"]))
-    print("Mayor intermediación:", ", ".join(f"{k} ({v['betweenness']})" for k, v in top))
-    print(f"PDF presentes: {len(manifest)}/{len(sources)}  → ver SOURCES_TO_DOWNLOAD.md")
+    print(f"\n{len(g['nodes'])} nodes · {len(g['edges'])} relationships · {len(g['causal'])} causal links · {len(g['loops'])} loops")
+    print("Loops:", ", ".join(f"{l['id']}={l['computed_type']}" for l in g["loops"]))
+    print("Highest betweenness:", ", ".join(f"{k} ({v['betweenness']})" for k, v in top))
+    print(f"PDFs present: {len(manifest)}/{len(sources)}  → see SOURCES_TO_DOWNLOAD.md")
     sys.exit(1 if errors else 0)
 
 

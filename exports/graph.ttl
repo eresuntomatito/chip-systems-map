@@ -2,52 +2,52 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 
-cm:minerals a cm:Resource ; rdfs:label "Minerales críticos (galio, germanio, tierras raras)" ; cm:chokepoint true .
-cm:eda a cm:Company ; rdfs:label "Software EDA (Synopsys, Cadence)" ; cm:chokepoint true .
+cm:minerals a cm:Resource ; rdfs:label "Critical minerals (gallium, germanium, rare earths)" ; cm:chokepoint true .
+cm:eda a cm:Company ; rdfs:label "EDA software (Synopsys, Cadence)" ; cm:chokepoint true .
 cm:asml a cm:Company ; rdfs:label "ASML" ; cm:chokepoint true .
-cm:equip_us_jp a cm:Company ; rdfs:label "Equipos de EE. UU. y Japón (AMAT, Lam, KLA, TEL)" .
-cm:euv a cm:Technology ; rdfs:label "Litografía EUV" ; cm:chokepoint true .
-cm:duv a cm:Technology ; rdfs:label "Litografía DUV de inmersión" .
+cm:equip_us_jp a cm:Company ; rdfs:label "US & Japanese equipment (AMAT, Lam, KLA, TEL)" .
+cm:euv a cm:Technology ; rdfs:label "EUV lithography" ; cm:chokepoint true .
+cm:duv a cm:Technology ; rdfs:label "Immersion DUV lithography" .
 cm:nvidia a cm:Company ; rdfs:label "Nvidia" .
-cm:hyperscalers a cm:Company ; rdfs:label "Hiperescaladores y laboratorios de IA de frontera" .
+cm:hyperscalers a cm:Company ; rdfs:label "Hyperscalers & frontier AI labs" .
 cm:tsmc a cm:Company ; rdfs:label "TSMC" ; cm:chokepoint true .
-cm:logic a cm:Technology ; rdfs:label "Fabricación de lógica avanzada (≤7nm)" ; cm:chokepoint true .
+cm:logic a cm:Technology ; rdfs:label "Advanced logic fabrication (≤7nm)" ; cm:chokepoint true .
 cm:hbm_makers a cm:Company ; rdfs:label "SK hynix, Samsung, Micron" ; cm:chokepoint true .
-cm:hbm a cm:Technology ; rdfs:label "Memoria HBM" ; cm:chokepoint true .
-cm:cowos a cm:Technology ; rdfs:label "Empaquetado avanzado (CoWoS)" ; cm:chokepoint true .
-cm:accelerators a cm:Technology ; rdfs:label "Aceleradores de IA (occidentales)" .
+cm:hbm a cm:Technology ; rdfs:label "HBM memory" ; cm:chokepoint true .
+cm:cowos a cm:Technology ; rdfs:label "Advanced packaging (CoWoS)" ; cm:chokepoint true .
+cm:accelerators a cm:Technology ; rdfs:label "AI accelerators (Western)" .
 cm:huawei a cm:Company ; rdfs:label "Huawei (Ascend)" .
 cm:smic a cm:Company ; rdfs:label "SMIC" .
 cm:cxmt a cm:Company ; rdfs:label "CXMT" .
-cm:ascend a cm:Technology ; rdfs:label "Aceleradores Ascend" .
-cm:cn_labs a cm:Company ; rdfs:label "Laboratorios chinos de IA (DeepSeek, Alibaba…)" .
-cm:remote a cm:Company ; rdfs:label "Centros de datos en terceros países (acceso remoto)" .
-cm:us_gov a cm:Government ; rdfs:label "Gobierno de EE. UU. (Commerce/BIS)" .
-cm:nl_gov a cm:Government ; rdfs:label "Gobierno de Países Bajos" .
-cm:cn_gov a cm:Government ; rdfs:label "Gobierno de China" .
-cm:us_controls a cm:Policy ; rdfs:label "Controles de exportación de EE. UU. (2022→2026)" .
-cm:match_act a cm:Policy ; rdfs:label "MATCH Act (propuesta)" .
-cm:big_fund a cm:Policy ; rdfs:label "Big Fund III (344 mil mill. CNY)" .
-cm:cn_mineral_controls a cm:Policy ; rdfs:label "Controles chinos sobre minerales" .
-cm:chips_act a cm:Policy ; rdfs:label "CHIPS Act (EE. UU.)" .
-cm:v_ai_demand a cm:Variable ; rdfs:label "Demanda de cómputo de IA" .
-cm:v_west_compute a cm:Variable ; rdfs:label "Cómputo de IA disponible (Occidente)" .
-cm:v_capability a cm:Variable ; rdfs:label "Capacidad de modelos de IA" .
-cm:v_vendor_revenue a cm:Variable ; rdfs:label "Ingresos de proveedores (Nvidia, TSMC, HBM)" .
-cm:v_capacity_invest a cm:Variable ; rdfs:label "Inversión en capacidad (CoWoS, HBM, fabs)" .
-cm:v_shortage a cm:Variable ; rdfs:label "Escasez en cuellos de botella" .
-cm:v_price a cm:Variable ; rdfs:label "Precio y asignación de capacidad" .
-cm:v_cn_compute a cm:Variable ; rdfs:label "Cómputo de IA disponible para China" .
-cm:v_threat a cm:Variable ; rdfs:label "Percepción de amenaza en EE. UU." .
-cm:v_control_strength a cm:Variable ; rdfs:label "Severidad de controles de exportación" .
-cm:v_cn_substitution a cm:Variable ; rdfs:label "Esfuerzo chino de sustitución doméstica" .
-cm:v_cn_capability a cm:Variable ; rdfs:label "Capacidad doméstica china (SMIC, CXMT, equipos)" .
-cm:v_west_china_rev a cm:Variable ; rdfs:label "Ingresos occidentales desde China" .
-cm:v_west_rnd a cm:Variable ; rdfs:label "I+D de incumbentes occidentales" .
-cm:v_workarounds a cm:Variable ; rdfs:label "Elusión (contrabando, acceso remoto, chips 'compliant')" .
-cm:v_cn_retaliation a cm:Variable ; rdfs:label "Represalias chinas (minerales, tecnologías)" .
-cm:v_efficiency a cm:Variable ; rdfs:label "Eficiencia algorítmica" .
-cm:v_gap a cm:Variable ; rdfs:label "Brecha entre objetivo de EE. UU. y cómputo chino real" .
+cm:ascend a cm:Technology ; rdfs:label "Ascend accelerators" .
+cm:cn_labs a cm:Company ; rdfs:label "Chinese AI labs (DeepSeek, Alibaba…)" .
+cm:remote a cm:Company ; rdfs:label "Third-country data centers (remote access)" .
+cm:us_gov a cm:Government ; rdfs:label "US government (Commerce/BIS)" .
+cm:nl_gov a cm:Government ; rdfs:label "Dutch government" .
+cm:cn_gov a cm:Government ; rdfs:label "Chinese government" .
+cm:us_controls a cm:Policy ; rdfs:label "US export controls (2022→2026)" .
+cm:match_act a cm:Policy ; rdfs:label "MATCH Act (proposed)" .
+cm:big_fund a cm:Policy ; rdfs:label "Big Fund III (CNY 344 bn)" .
+cm:cn_mineral_controls a cm:Policy ; rdfs:label "Chinese mineral controls" .
+cm:chips_act a cm:Policy ; rdfs:label "CHIPS Act (US)" .
+cm:v_ai_demand a cm:Variable ; rdfs:label "Demand for AI compute" .
+cm:v_west_compute a cm:Variable ; rdfs:label "AI compute available (West)" .
+cm:v_capability a cm:Variable ; rdfs:label "AI model capability" .
+cm:v_vendor_revenue a cm:Variable ; rdfs:label "Supplier revenue (Nvidia, TSMC, HBM)" .
+cm:v_capacity_invest a cm:Variable ; rdfs:label "Capacity investment (CoWoS, HBM, fabs)" .
+cm:v_shortage a cm:Variable ; rdfs:label "Bottleneck shortage" .
+cm:v_price a cm:Variable ; rdfs:label "Capacity price and allocation" .
+cm:v_cn_compute a cm:Variable ; rdfs:label "AI compute available to China" .
+cm:v_threat a cm:Variable ; rdfs:label "Perceived threat in the US" .
+cm:v_control_strength a cm:Variable ; rdfs:label "Export control severity" .
+cm:v_cn_substitution a cm:Variable ; rdfs:label "Chinese domestic substitution effort" .
+cm:v_cn_capability a cm:Variable ; rdfs:label "Chinese domestic capability (SMIC, CXMT, tools)" .
+cm:v_west_china_rev a cm:Variable ; rdfs:label "Western revenue from China" .
+cm:v_west_rnd a cm:Variable ; rdfs:label "Western incumbents' R&D" .
+cm:v_workarounds a cm:Variable ; rdfs:label "Workarounds (smuggling, remote access, 'compliant' chips)" .
+cm:v_cn_retaliation a cm:Variable ; rdfs:label "Chinese retaliation (minerals, technologies)" .
+cm:v_efficiency a cm:Variable ; rdfs:label "Algorithmic efficiency" .
+cm:v_gap a cm:Variable ; rdfs:label "Gap between US goal and actual Chinese compute" .
 
 cm:src_cset_2021_supply_chain a cm:Source ; dct:title "The Semiconductor Supply Chain: Assessing National Competitiveness" ; dct:publisher "CSET, Georgetown University" ; dct:date "2021-01" ; cm:url <https://cset.georgetown.edu/publication/the-semiconductor-supply-chain/> .
 cm:src_sia_bcg_2021_uncertain_era a cm:Source ; dct:title "Strengthening the Global Semiconductor Supply Chain in an Uncertain Era" ; dct:publisher "SIA & BCG" ; dct:date "2021-04" ; cm:url <https://www.semiconductors.org/strengthening-the-global-semiconductor-supply-chain-in-an-uncertain-era> .
@@ -288,37 +288,37 @@ cm:c26 a cm:Claim ; cm:subject cm:v_cn_compute ; cm:predicate cm:decreases ; cm:
 cm:v_efficiency cm:increases cm:v_capability .
 cm:c27 a cm:Claim ; cm:subject cm:v_efficiency ; cm:predicate cm:increases ; cm:object cm:v_capability ;
     cm:supportedBy cm:src_rand_2025_rise_of_deepseek .
-cm:loop_R1 a cm:FeedbackLoop ; rdfs:label "Volante de la demanda de IA" ; cm:loopType "R" ;
+cm:loop_R1 a cm:FeedbackLoop ; rdfs:label "AI demand flywheel" ; cm:loopType "R" ;
     cm:hasLink cm:c1 ;
     cm:hasLink cm:c2 ;
     cm:hasLink cm:c3 ;
     cm:hasLink cm:c4 ;
     cm:hasLink cm:c5 .
-cm:loop_B1 a cm:FeedbackLoop ; rdfs:label "Cuello de botella del empaquetado" ; cm:loopType "B" ;
+cm:loop_B1 a cm:FeedbackLoop ; rdfs:label "Packaging bottleneck" ; cm:loopType "B" ;
     cm:hasLink cm:c6 ;
     cm:hasLink cm:c8 ;
     cm:hasLink cm:c9 .
-cm:loop_R2 a cm:FeedbackLoop ; rdfs:label "Espiral de sustitución" ; cm:loopType "R" ;
+cm:loop_R2 a cm:FeedbackLoop ; rdfs:label "Substitution spiral" ; cm:loopType "R" ;
     cm:hasLink cm:c12 ;
     cm:hasLink cm:c13 ;
     cm:hasLink cm:c15 ;
     cm:hasLink cm:c16 .
-cm:loop_R3 a cm:FeedbackLoop ; rdfs:label "Erosión de ingresos de incumbentes" ; cm:loopType "R" ;
+cm:loop_R3 a cm:FeedbackLoop ; rdfs:label "Incumbent revenue erosion" ; cm:loopType "R" ;
     cm:hasLink cm:c17 ;
     cm:hasLink cm:c19 ;
     cm:hasLink cm:c13 ;
     cm:hasLink cm:c15 ;
     cm:hasLink cm:c16 .
-cm:loop_B2 a cm:FeedbackLoop ; rdfs:label "Cerrar las fugas" ; cm:loopType "B" ;
+cm:loop_B2 a cm:FeedbackLoop ; rdfs:label "Closing the gap" ; cm:loopType "B" ;
     cm:hasLink cm:c23 ;
     cm:hasLink cm:c11 ;
     cm:hasLink cm:c22 .
-cm:loop_R5 a cm:FeedbackLoop ; rdfs:label "Gato y ratón" ; cm:loopType "R" ;
+cm:loop_R5 a cm:FeedbackLoop ; rdfs:label "Cat and mouse" ; cm:loopType "R" ;
     cm:hasLink cm:c20 ;
     cm:hasLink cm:c21 ;
     cm:hasLink cm:c22 ;
     cm:hasLink cm:c23 .
-cm:loop_R4 a cm:FeedbackLoop ; rdfs:label "Ojo por ojo: chips contra minerales" ; cm:loopType "R" ;
+cm:loop_R4 a cm:FeedbackLoop ; rdfs:label "Tit for tat: chips vs. minerals" ; cm:loopType "R" ;
     cm:hasLink cm:c24 ;
     cm:hasLink cm:c25 ;
     cm:hasLink cm:c16 .

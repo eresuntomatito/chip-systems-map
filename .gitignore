@@ -1,5 +1,5 @@
 __pycache__/
 .DS_Store
 viz/content.html
-# Descomenta si publicas el repo y no puedes redistribuir los PDF de prensa:
+# Uncomment if the repo is public and you cannot redistribute the news-article PDFs:
 # sources/pdf/*.pdf

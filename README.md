@@ -1,57 +1,57 @@
-# Cadena global de chips e IA: mapa de sistemas
+# Global chip & AI supply chain: a systems map
 
-Un mapa de sistemas del ecosistema de semiconductores para IA (actores, cuellos de botella, políticas y ciclos de retroalimentación) construido como un **knowledge graph con evidencia**. Cada nodo y cada flecha están respaldados por una fuente pública, con su PDF guardado en el repositorio.
+A systems map of the semiconductor ecosystem behind AI (actors, bottlenecks, policies and feedback loops) built as an **evidence-backed knowledge graph**. Every node and arrow is backed by a public source, with its PDF kept in the repository.
 
-Es también un proyecto de aprendizaje en tres frentes:
+It is also a learning project on three fronts:
 
-| Guía | Tema |
+| Guide | Topic |
 |---|---|
-| [`learn/01-pensamiento-sistemico.md`](learn/01-pensamiento-sistemico.md) | Ciclos causales, R/B, retrasos, arquetipos, teoría de restricciones, puntos de apalancamiento |
-| [`learn/02-knowledge-graphs.md`](learn/02-knowledge-graphs.md) | RDF vs. grafo de propiedades, ontología, procedencia, centralidad, Cypher y SPARQL |
-| [`learn/03-sistemas-agenticos.md`](learn/03-sistemas-agenticos.md) | KG + LLM, GraphRAG, el grafo como memoria y contrato de un agente |
+| [`learn/01-systems-thinking.md`](learn/01-systems-thinking.md) | Causal loops, R/B, delays, archetypes, theory of constraints, leverage points |
+| [`learn/02-knowledge-graphs.md`](learn/02-knowledge-graphs.md) | RDF vs. property graphs, ontology, provenance, centrality, Cypher and SPARQL |
+| [`learn/03-agentic-systems.md`](learn/03-agentic-systems.md) | KG + LLM, GraphRAG, the graph as an agent's memory and contract |
 
-## Qué contiene
+## What's inside
 
 ```
-data/graph.json        nodos, relaciones, enlaces causales, ciclos y restricciones
-data/sources.json      registro de fuentes (30) con URL y forma de obtener el PDF
-sources/pdf/           respaldo en PDF de cada fuente  →  ver SOURCES_TO_DOWNLOAD.md
-scripts/build.py       valida, calcula métricas, exporta y arma la visualización
-viz/index.html         visualización interactiva (D3.js), un solo archivo
-exports/               el mismo grafo en Turtle (RDF), Cypher (Neo4j) y CSV
-docs/ontology.md       tipos de nodo, relaciones y reglas del validador
+data/graph.json        nodes, relationships, causal links, loops and constraints
+data/sources.json      source registry (30) with URLs and how to get each PDF
+sources/pdf/           PDF backup of every source  →  see SOURCES_TO_DOWNLOAD.md
+scripts/build.py       validates, computes metrics, exports and builds the visualization
+viz/index.html         interactive visualization (D3.js), a single file
+exports/               the same graph as Turtle (RDF), Cypher (Neo4j) and CSV
+docs/ontology.md       node types, relations and validator rules
 ```
 
-## Uso
+## Usage
 
 ```bash
-python3 scripts/build.py      # solo librería estándar de Python 3.9+
-open viz/index.html           # o publica docs/ con GitHub Pages
+python3 scripts/build.py      # Python 3.9+ standard library only
+open viz/index.html           # or publish docs/ with GitHub Pages
 ```
 
-El build se detiene con error si una arista no tiene evidencia, si una fuente no está registrada o si un ciclo declarado como reforzador (R) tiene en realidad polaridad de balance (B).
+The build stops with an error if an edge has no evidence, if a source is not registered, or if a loop declared as reinforcing (R) actually has balancing (B) polarity.
 
-## Las vistas
+## Views
 
-- **Estructura:** quién provee, fabrica, financia o restringe a quién. El tamaño del nodo indica su intermediación y el borde rosa, un cuello de botella. "Simular que desaparece" muestra qué nodos pierden insumo aguas abajo.
-- **Ciclos causales:** siete ciclos (R1 volante de la demanda de IA, B1 límite del empaquetado, R2 espiral de sustitución, R3 erosión de ingresos, B2 cerrar las fugas, R5 gato y ratón, R4 chips contra minerales).
-- **Restricciones:** K1, la producción de Ascend limitada por HBM, y K2, los aceleradores occidentales limitados por CoWoS.
+- **Structure:** who supplies, makes, funds or restricts whom. Node size shows betweenness and a pink ring marks a bottleneck. "Simulate its removal" shows which nodes lose supply downstream.
+- **Causal loops:** seven loops (R1 AI demand flywheel, B1 packaging bottleneck, R2 substitution spiral, R3 incumbent revenue erosion, B2 closing the gap, R5 cat and mouse, R4 chips vs. minerals).
+- **Constraints:** K1, Ascend output limited by HBM, and K2, Western accelerators limited by CoWoS.
 
-Cada selección muestra su evidencia y la consulta equivalente en Cypher y SPARQL.
+Every selection shows its evidence and the equivalent Cypher and SPARQL query.
 
-## Respaldo de fuentes
+## Source backups
 
-Cada fuente se guarda como `sources/pdf/<id>.pdf`. Al correr el build se registra su hash SHA-256 en `sources/manifest.json`, de modo que queda fijada la versión exacta que respalda el mapa aunque la página original cambie. La lista de pendientes se regenera en `SOURCES_TO_DOWNLOAD.md`.
+Each source is saved as `sources/pdf/<id>.pdf`. The build records its SHA-256 hash in `sources/manifest.json`, pinning the exact version that backs the map even if the original page changes. The list of missing PDFs is regenerated in `SOURCES_TO_DOWNLOAD.md`.
 
-> Ojo al compartir: los PDF de reportes institucionales (CSET, SIA, CRS, UI) suelen poder redistribuirse; los artículos de prensa guardados con "Imprimir → PDF" son para uso personal. Si el repo será público, considera dejar `sources/pdf/` fuera de git (está comentado en `.gitignore`) y conservar solo `manifest.json` con los hashes.
+> A note on sharing: PDFs of institutional reports (CSET, SIA, CRS, UI) can usually be redistributed; news articles saved with "Print → PDF" are for personal use. If the repo is public, consider keeping `sources/pdf/` out of git (commented out in `.gitignore`) and committing only `manifest.json` with the hashes.
 
-## Confianza y límites
+## Confidence and limits
 
-- **Alta:** reporte institucional o dato oficial. **Media:** análisis especializado. **Baja:** estimación o rumor de industria.
-- Las estimaciones de producción china (Ascend, HBM de CXMT) varían mucho entre fuentes: de ~2 a ~7 millones de pilas HBM para 2026.
-- Las polaridades son cualitativas: el mapa explica estructura, no predice magnitudes.
-- Corte de datos: 15 de diciembre de 2026.
+- **High:** institutional report or official data. **Medium:** specialist analysis. **Low:** estimate or industry rumour.
+- Estimates of Chinese production (Ascend, CXMT HBM) vary widely between sources: from ~2 to ~7 million HBM stacks for 2026.
+- Polarities are qualitative: the map explains structure; it does not predict magnitudes.
+- Data as of 15 December 2026.
 
-## Licencia
+## License
 
-Datos y textos bajo CC BY 4.0; código bajo MIT. Las fuentes citadas pertenecen a sus autores.
+Data and text under CC BY 4.0; code under MIT. Cited sources belong to their authors.

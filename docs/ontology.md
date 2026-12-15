@@ -1,65 +1,65 @@
-# Ontología y formato de datos
+# Ontology and data format
 
-Archivo principal: `data/graph.json`. Fuentes: `data/sources.json`. Todo se valida con `python3 scripts/build.py`.
+Main file: `data/graph.json`. Sources: `data/sources.json`. Everything is validated with `python3 scripts/build.py`.
 
-## Nodos
+## Nodes
 
 ```json
-{"id": "cowos", "label": "Empaquetado avanzado (CoWoS)", "type": "technology",
+{"id": "cowos", "label": "Advanced packaging (CoWoS)", "type": "technology",
  "region": "TW", "desc": "…", "chokepoint": true,
- "evidence": [{"source": "<id de sources.json>", "claim": "…", "confidence": "high|medium|low"}]}
+ "evidence": [{"source": "<id from sources.json>", "claim": "…", "confidence": "high|medium|low"}]}
 ```
 
-| type | Qué representa | Ejemplos |
+| type | What it represents | Examples |
 |---|---|---|
-| `company` | Empresa o grupo de empresas | ASML, TSMC, Huawei |
-| `government` | Gobierno o agencia | Commerce/BIS, gobierno neerlandés |
-| `technology` | Capacidad técnica o producto intermedio | EUV, HBM, CoWoS |
-| `resource` | Recurso natural o material | Galio, germanio |
-| `policy` | Ley, regla o programa | Controles, Big Fund III |
-| `variable` | Cantidad que sube o baja (solo vista causal) | Cómputo disponible para China |
+| `company` | A company or group of companies | ASML, TSMC, Huawei |
+| `government` | A government or agency | Commerce/BIS, Dutch government |
+| `technology` | A technical capability or intermediate product | EUV, HBM, CoWoS |
+| `resource` | A natural resource or material | Gallium, germanium |
+| `policy` | A law, rule or programme | Export controls, Big Fund III |
+| `variable` | A quantity that rises or falls (causal view only) | Compute available to China |
 
-`chokepoint: true` = pocos proveedores, difícil de sustituir y necesario aguas abajo.
+`chokepoint: true` = few suppliers, hard to substitute, and needed downstream.
 
-## Relaciones estructurales (`edges`)
+## Structural relations (`edges`)
 
-| rel | Lectura | Cuenta como flujo |
+| rel | Reading | Counts as flow |
 |---|---|---|
-| `supplies` | A provee a B | sí |
-| `produces` | A produce B | sí |
-| `enables` | A es condición técnica para B | sí |
-| `input_to` | A es insumo de B | sí |
-| `funds` | A financia a B | sí |
-| `designs_for` | A diseña y B fabrica | no |
-| `restricts` | A restringe a B | no |
-| `enacts` | A emite la política B | no |
-| `licenses` | A otorga licencias a B | no |
-| `pressures` | A presiona a B | no |
+| `supplies` | A supplies B | yes |
+| `produces` | A produces B | yes |
+| `enables` | A is a technical precondition for B | yes |
+| `input_to` | A is an input to B | yes |
+| `funds` | A funds B | yes |
+| `designs_for` | A designs, B fabricates | no |
+| `restricts` | A restricts B | no |
+| `enacts` | A enacts policy B | no |
+| `licenses` | A licenses B | no |
+| `pressures` | A pressures B | no |
 
-## Enlaces causales (`causal`)
+## Causal links (`causal`)
 
 ```json
 {"id": "c12", "from": "v_control_strength", "to": "v_cn_substitution", "polarity": "+",
  "delay": false, "contested": false, "evidence": [ … ]}
 ```
 
-- `delay`: el efecto tarda en llegar (meses o años).
-- `contested`: hay evidencia en ambos sentidos. La evidencia debe incluir las dos posturas.
+- `delay`: the effect takes time to arrive (months or years).
+- `contested`: there is evidence both ways. The evidence must include both positions.
 
-## Ciclos (`loops`) y restricciones (`constraints`)
+## Loops (`loops`) and constraints (`constraints`)
 
-Un ciclo es una lista ordenada de ids causales que debe cerrarse (el `to` de cada enlace es el `from` del siguiente). Su `type` (R/B) debe coincidir con la regla de signos. Una restricción nombra su recurso `binding` y los nodos involucrados.
+A loop is an ordered list of causal ids that must close (each link's `to` is the next link's `from`). Its `type` (R/B) must match the sign rule. A constraint names its `binding` resource and the nodes involved.
 
-## Reglas del validador
+## Validator rules
 
-1. Todos los ids referenciados existen.
-2. Toda arista estructural y causal tiene al menos una evidencia.
-3. Toda evidencia apunta a una fuente registrada, con confianza válida.
-4. Cada ciclo se cierra y su tipo coincide con la paridad de sus enlaces negativos.
+1. Every referenced id exists.
+2. Every structural edge and causal link has at least one piece of evidence.
+3. Every piece of evidence points to a registered source with a valid confidence level.
+4. Every loop closes, and its type matches the parity of its negative links.
 
-## Cómo agregar algo
+## How to add something
 
-1. Registra la fuente en `sources.json` (id en minúsculas con guiones, incluyendo año).
-2. Guarda su PDF como `sources/pdf/<id>.pdf`.
-3. Agrega el nodo o arista con su `evidence`.
-4. Corre `python3 scripts/build.py` y abre `viz/index.html`.
+1. Register the source in `sources.json` (lowercase id with hyphens, including the year).
+2. Save its PDF as `sources/pdf/<id>.pdf`.
+3. Add the node or edge with its `evidence`.
+4. Run `python3 scripts/build.py` and open `viz/index.html`.
