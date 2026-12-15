@@ -18,7 +18,7 @@
 
 | Read | What it gives you |
 |---|---|
-| [`learn/00-glossary.md`](learn/00-glossary.md) | 36 key terms (systems, causal loops, archetypes, constraints, method, knowledge graphs), each cited and linked to the map |
+| [`learn/00-glossary.md`](learn/00-glossary.md) | 37 key terms (systems, causal loops, archetypes, constraints, method, knowledge graphs), each cited and linked to the map |
 | [`learn/01-systems-thinking.md`](learn/01-systems-thinking.md) | Causal loops, R/B, delays, archetypes, theory of constraints, leverage points |
 | [`learn/02-knowledge-graphs.md`](learn/02-knowledge-graphs.md) | RDF vs. property graphs, ontology, provenance, centrality, Cypher, SPARQL and SQL |
 | [`learn/03-agentic-systems.md`](learn/03-agentic-systems.md) | KG + LLM, GraphRAG, the graph as an agent's memory and contract |

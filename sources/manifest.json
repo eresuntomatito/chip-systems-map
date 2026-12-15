@@ -188,5 +188,10 @@
   "file": "sources/pdf/fuller-2016-paper-tigers-ic-fab.pdf",
   "sha256": "2c8cf55f8e4a1df0648d9317ca7a88b01d8685f51af2242dd19f7cab937732af",
   "bytes": 9060135
+ },
+ "meadows-2008-thinking-in-systems": {
+  "file": "sources/pdf/meadows-2008-thinking-in-systems.pdf",
+  "sha256": "92cfc2c34cff10703b97f29d00f1820d9c9fae934dfe731cb7b042c510d44130",
+  "bytes": 8300946
  }
 }

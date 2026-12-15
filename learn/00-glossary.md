@@ -14,7 +14,7 @@ A set of interconnected elements organised in a way that produces a characterist
 
 *In this map:* The whole map: the chip supply chain is treated as one system whose shortages and escalations come from its structure.
 
-*Source:* Meadows (2008), ch. 1, The Basics; Forrester (1961), ch. 1
+*Source:* Meadows (2008), ch. 1, The Basics — “is an interconnected set of elements that is coherently organized in a way that achieves something” ✓; Forrester (1961), ch. 1
 
 **Model boundary**
 
@@ -30,7 +30,7 @@ A stock is an accumulation that can be measured at a point in time (inventory, c
 
 *In this map:* Not drawn explicitly: causal loop diagrams hide stocks. Fab capacity, HBM stockpiles and installed compute are stocks behind several links (e.g. the stockpiled HBM in e25). (`e25`, `c3`)
 
-*Source:* Meadows (2008), ch. 1, The Basics; Sterman (2000), ch. 6, Stocks and Flows
+*Source:* Meadows (2008), ch. 1, The Basics — “Stocks are the elements of the system that you can see, feel, count, or measure at any given time” ✓; Sterman (2000), ch. 6, Stocks and Flows
 
 **Mental model**
 
@@ -64,7 +64,7 @@ A closed chain of causal links in which a change eventually feeds back to influe
 
 *In this map:* All seven loops (R1–R5, B1, B2).
 
-*Source:* Meadows (2008), ch. 1; Forrester (1961), ch. 2
+*Source:* Meadows (2008), ch. 1, The Basics — “A feedback loop is formed when changes in a stock affect the flows into or out of that same stock” ✓; Forrester (1961), ch. 2
 
 **Reinforcing loop (R)**
 
@@ -72,7 +72,7 @@ A feedback loop that amplifies change in whatever direction it starts: growth br
 
 *In this map:* R1, the AI demand flywheel; R2, the substitution spiral. (`R1`, `R2`)
 
-*Source:* Sterman (2000), ch. 5; Meadows (2008), ch. 1
+*Source:* Sterman (2000), ch. 5; Meadows (2008), ch. 1, The Basics — “A reinforcing feedback loop enhances whatever direction of change is imposed on it” ✓
 
 **Balancing loop (B)**
 
@@ -80,7 +80,7 @@ A feedback loop that counteracts change and pushes a variable towards a goal or 
 
 *In this map:* B1, the packaging bottleneck; B2, closing the gap. (`B1`, `B2`)
 
-*Source:* Sterman (2000), ch. 5; Meadows (2008), ch. 1
+*Source:* Sterman (2000), ch. 5; Meadows (2008), ch. 1, The Basics — “Balancing feedback loops are goal-seeking or stability-seeking” ✓
 
 **Delay**
 
@@ -88,7 +88,15 @@ Time between a cause and its effect. Delays in balancing loops cause overshoot a
 
 *In this map:* Links marked ‖: new packaging capacity takes years to arrive (c3, c7), and Chinese capability builds slowly (c13). (`c3`, `c7`, `c13`)
 
-*Source:* Sterman (2000), ch. 11, Delays; Meadows (2008), ch. 2
+*Source:* Sterman (2000), ch. 11, Delays; Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo — “A delay in a balancing feedback loop makes a system likely to oscillate” ✓
+
+**Loop dominance**
+
+At any moment some loops drive a system's behaviour more strongly than others. As conditions change, dominance can shift from one loop to another, and the system's behaviour changes with it.
+
+*In this map:* R1 (the demand flywheel) dominates while capacity is ample; when CoWoS and HBM run short, B1 (the bottleneck) takes over and growth stalls until new capacity arrives. (`R1`, `B1`)
+
+*Source:* Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo — “This behavior is an example of shifting dominance of feedback loops” ✓
 
 **Goal-seeking behaviour**
 
@@ -96,7 +104,7 @@ The behaviour a balancing loop produces: a gap between the desired and actual st
 
 *In this map:* B2: when Chinese compute exceeds what the US accepts, controls tighten. (`B2`)
 
-*Source:* Sterman (2000), ch. 4, Structure and Behavior of Dynamic Systems
+*Source:* Sterman (2000), ch. 4, Structure and Behavior of Dynamic Systems; Meadows (2008), ch. 1, The Basics — “This kind of stabilizing, goal-seeking, regulating loop is called a balancing feedback loop” ✓
 
 ## Archetypes and traps
 
@@ -114,7 +122,7 @@ A reinforcing process drives growth until it runs into a balancing process that 
 
 *In this map:* R1 (AI demand) runs into B1 (CoWoS and HBM capacity). (`R1`, `B1`)
 
-*Source:* Senge (1990), ch. 6; Meadows (2008), ch. 2
+*Source:* Senge (1990), ch. 6; Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo — “Neither renewable nor nonrenewable limits to growth allow a physical stock to grow forever” ✓
 
 **Escalation**
 
@@ -319,8 +327,8 @@ Retrieval-augmented generation in which a language model first builds or uses a 
 - Eugene Garfield (1955). *Citation Indexes for Science*. Science 122(3159). https://scholar.google.com/scholar?q=Citation+Indexes+for+Science
 - George P. Richardson (1991). *Feedback Thought in Social Science and Systems Theory*. University of Pennsylvania Press. https://scholar.google.com/scholar?q=Feedback+Thought+in+Social+Science+and+Systems+Theory
 - Henry Farrell, Abraham L. Newman (2019). *Weaponized Interdependence: How Global Economic Networks Shape State Coercion*. International Security 44(1). https://doi.org/10.1162/isec_a_00351
-- Jay W. Forrester (1961). *Industrial Dynamics*. MIT Press. https://scholar.google.com/scholar?q=Industrial+Dynamics
 - Jay W. Forrester (1971). *Counterintuitive behavior of social systems*. Technology Review 73(3). https://scholar.google.com/scholar?q=Counterintuitive+behavior+of+social+systems
+- Jay W. Forrester (1961). *Industrial Dynamics*. MIT Press. https://scholar.google.com/scholar?q=Industrial+Dynamics
 - John D. Sterman (2002). *All models are wrong: reflections on becoming a systems scientist*. System Dynamics Review 18(4). https://doi.org/10.1002/sdr.261
 - John D. Sterman (2000). *Business Dynamics: Systems Thinking and Modeling for a Complex World*. McGraw-Hill. https://scholar.google.com/scholar?q=Business+Dynamics:+Systems+Thinking+and+Modeling+for+a+Complex+World
 - Linton C. Freeman (1977). *A Set of Measures of Centrality Based on Betweenness*. Sociometry 40(1). https://doi.org/10.2307/3033543

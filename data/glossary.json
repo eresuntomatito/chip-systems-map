@@ -8,7 +8,8 @@
   "refs": [
    {
     "source": "meadows-2008-thinking-in-systems",
-    "locator": "ch. 1, The Basics"
+    "locator": "ch. 1, The Basics",
+    "quote": "is an interconnected set of elements that is coherently organized in a way that achieves something"
    },
    {
     "source": "forrester-1961-industrial-dynamics",
@@ -44,7 +45,8 @@
   "refs": [
    {
     "source": "meadows-2008-thinking-in-systems",
-    "locator": "ch. 1, The Basics"
+    "locator": "ch. 1, The Basics",
+    "quote": "Stocks are the elements of the system that you can see, feel, count, or measure at any given time"
    },
    {
     "source": "sterman-2000-business-dynamics",
@@ -115,7 +117,8 @@
   "refs": [
    {
     "source": "meadows-2008-thinking-in-systems",
-    "locator": "ch. 1"
+    "locator": "ch. 1, The Basics",
+    "quote": "A feedback loop is formed when changes in a stock affect the flows into or out of that same stock"
    },
    {
     "source": "forrester-1961-industrial-dynamics",
@@ -139,7 +142,8 @@
    },
    {
     "source": "meadows-2008-thinking-in-systems",
-    "locator": "ch. 1"
+    "locator": "ch. 1, The Basics",
+    "quote": "A reinforcing feedback loop enhances whatever direction of change is imposed on it"
    }
   ]
  },
@@ -159,7 +163,8 @@
    },
    {
     "source": "meadows-2008-thinking-in-systems",
-    "locator": "ch. 1"
+    "locator": "ch. 1, The Basics",
+    "quote": "Balancing feedback loops are goal-seeking or stability-seeking"
    }
   ]
  },
@@ -180,7 +185,25 @@
    },
    {
     "source": "meadows-2008-thinking-in-systems",
-    "locator": "ch. 2"
+    "locator": "ch. 2, A Brief Visit to the Systems Zoo",
+    "quote": "A delay in a balancing feedback loop makes a system likely to oscillate"
+   }
+  ]
+ },
+ {
+  "term": "Loop dominance",
+  "group": "Causal loop diagrams",
+  "definition": "At any moment some loops drive a system's behaviour more strongly than others. As conditions change, dominance can shift from one loop to another, and the system's behaviour changes with it.",
+  "in_map": "R1 (the demand flywheel) dominates while capacity is ample; when CoWoS and HBM run short, B1 (the bottleneck) takes over and growth stalls until new capacity arrives.",
+  "map": [
+   "R1",
+   "B1"
+  ],
+  "refs": [
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 2, A Brief Visit to the Systems Zoo",
+    "quote": "This behavior is an example of shifting dominance of feedback loops"
    }
   ]
  },
@@ -196,6 +219,11 @@
    {
     "source": "sterman-2000-business-dynamics",
     "locator": "ch. 4, Structure and Behavior of Dynamic Systems"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1, The Basics",
+    "quote": "This kind of stabilizing, goal-seeking, regulating loop is called a balancing feedback loop"
    }
   ]
  },
@@ -232,7 +260,8 @@
    },
    {
     "source": "meadows-2008-thinking-in-systems",
-    "locator": "ch. 2"
+    "locator": "ch. 2, A Brief Visit to the Systems Zoo",
+    "quote": "Neither renewable nor nonrenewable limits to growth allow a physical stock to grow forever"
    }
   ]
  },
