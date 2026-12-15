@@ -149,7 +149,11 @@ def check_pdfs(sources):
                   f"  - {how[s['get']]}: {link}"]
         if s.get("note"):
             lines.append(f"  - Note: {s['note']}")
-    (ROOT / "SOURCES_TO_DOWNLOAD.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    todo = ROOT / "SOURCES_TO_DOWNLOAD.md"
+    if missing:
+        todo.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    else:
+        todo.unlink(missing_ok=True)   # nothing left to download: the checklist disappears
     return manifest
 
 
