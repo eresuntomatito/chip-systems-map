@@ -4,7 +4,7 @@ Save each file in `sources/pdf/` with the exact name shown, then re-run
 `python3 scripts/build.py`. The script records a SHA-256 hash of each PDF in
 `sources/manifest.json`, pinning the exact version that backs the map.
 
-**2** of 33 missing.
+**2** of 40 missing.
 
 - [ ] `fortune-2024-big-fund-iii.pdf` — China is doubling down on its 'Big Fund' to develop semiconductors despite US controls (Fortune (Bloomberg), 2024-05-28)
   - Open the page and Print → Save as PDF: https://fortune.com/asia/2024/05/28/more-confident-china-doubling-down-big-fund-iii-semiconductors-development-us-controls/

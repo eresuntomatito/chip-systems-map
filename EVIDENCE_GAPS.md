@@ -22,7 +22,7 @@ articles (e.g. NYT, FT) are worth adding: each gap is a claim the map leans on w
 - `c10` Capacity price and allocation → Supplier revenue (Nvidia, TSMC, HBM) — only low-confidence evidence
 - `c19` Western revenue from China → Chinese domestic substitution effort — only low-confidence evidence
 
-## Relationships backed only by news articles (32)
+## Relationships backed only by news articles (30)
 
 - `e3` ASML → EUV lithography — supported only by news (benzinga-2026-asml-match)
 - `e4` ASML → Immersion DUV lithography — supported only by news (register-2023-dutch-duv)
@@ -48,8 +48,6 @@ articles (e.g. NYT, FT) are worth adding: each gap is a claim the map leans on w
 - `c7` Capacity investment (CoWoS, HBM, fabs) → Bottleneck shortage — supported only by news (toms-2023-tsmc-cowos-shortage)
 - `c8` Bottleneck shortage → Capacity price and allocation — supported only by news (wccftech-cowos-price)
 - `c10` Capacity price and allocation → Supplier revenue (Nvidia, TSMC, HBM) — supported only by news (wccftech-cowos-price)
-- `c11` Export control severity → AI compute available to China — supported only by news (washtimes-2026-uscc)
-- `c12` Export control severity → Chinese domestic substitution effort — supported only by news (benzinga-2026-asml-match, toms-2025-big-fund-spending)
 - `c19` Western revenue from China → Chinese domestic substitution effort — supported only by news (benzinga-2026-asml-match)
 - `c22` AI compute available to China → Gap between US goal and actual Chinese compute — supported only by news (techcrunch-2026-remote-access-rule)
 - `c23` Gap between US goal and actual Chinese compute → Export control severity — supported only by news (nyt-2026-china-loophole-nvidia, techcrunch-2026-remote-access-rule)

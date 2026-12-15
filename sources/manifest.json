@@ -153,5 +153,40 @@
   "file": "sources/pdf/foreignaffairs-2026-ai-ambitions-taiwan.pdf",
   "sha256": "b63403a71958a7fe940ef297451ab5c46e11cf64ea63c2d3abcef0b9b8bf1ab0",
   "bytes": 2522451
+ },
+ "liu-2026-export-controls-innovation-sanctioned": {
+  "file": "sources/pdf/liu-2026-export-controls-innovation-sanctioned.pdf",
+  "sha256": "9225b84b1265b2e8b474aba3caefac3160f5709abcd5e011a948da7388e0e57f",
+  "bytes": 3430169
+ },
+ "compton-2026-export-controls-innovation": {
+  "file": "sources/pdf/compton-2026-export-controls-innovation.pdf",
+  "sha256": "da67d15e2b0bf609e9a29eacca3c69e5e3a4e4f87831638cc51ae45571bde596",
+  "bytes": 30605415
+ },
+ "ho-2024-algorithmic-progress": {
+  "file": "sources/pdf/ho-2024-algorithmic-progress.pdf",
+  "sha256": "3dcce4ded3b2c25677e2aa761fab1f3f4f0c1a8a323bc78256b8eb51657ef0d3",
+  "bytes": 1082495
+ },
+ "sastry-2024-compute-governance": {
+  "file": "sources/pdf/sastry-2024-compute-governance.pdf",
+  "sha256": "8b08c1b217e76132cf1c34c9718c60cf5b92860be53f368a0e9795cbd78bd443",
+  "bytes": 8089220
+ },
+ "lehdonvirta-2025-cloud-weaponised-interdependence": {
+  "file": "sources/pdf/lehdonvirta-2025-cloud-weaponised-interdependence.pdf",
+  "sha256": "747f3908b962f20473b3c531eb16b3ac7a433cb4cb74a1a92680ed935a3a54f4",
+  "bytes": 2317050
+ },
+ "ding-2018-china-ai-dream": {
+  "file": "sources/pdf/ding-2018-china-ai-dream.pdf",
+  "sha256": "58dac1821a4deff035dc2767c37170473cde5b361da00e344e75a10aa6c54773",
+  "bytes": 468549
+ },
+ "fuller-2016-paper-tigers-ic-fab": {
+  "file": "sources/pdf/fuller-2016-paper-tigers-ic-fab.pdf",
+  "sha256": "2c8cf55f8e4a1df0648d9317ca7a88b01d8685f51af2242dd19f7cab937732af",
+  "bytes": 9060135
  }
 }

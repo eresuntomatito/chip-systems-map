@@ -358,6 +358,12 @@
      "claim": "At least 29 of 85 large data centers in Malaysia, Singapore, Indonesia and Thailand were built by firms with Chinese ownership or Chinese customers.",
      "quote": "At least 29 out of 85 large-scale data centers",
      "confidence": "high"
+    },
+    {
+     "source": "lehdonvirta-2025-cloud-weaponised-interdependence",
+     "claim": "Where US or Chinese cloud infrastructure lands depends on trade and on host countries' security relations.",
+     "quote": "Countries are much less likely to host US or Chinese providers' cloud infrastructure if they have a history of interstate conflict with that superpower",
+     "confidence": "high"
     }
    ]
   },
@@ -393,7 +399,14 @@
    "region": "CN",
    "desc": "Funds self-sufficiency (Big Fund) and uses controls on minerals and technologies.",
    "chokepoint": false,
-   "evidence": []
+   "evidence": [
+    {
+     "source": "ding-2018-china-ai-dream",
+     "claim": "Already in 2018, China's AI strategy pursued a catch-up approach in chips: the substitution drive predates the 2022 controls.",
+     "quote": "China is adopting a catch-up approach in the hardware necessary to train and execute AI algorithms",
+     "confidence": "high"
+    }
+   ]
   },
   {
    "id": "us_controls",
@@ -413,6 +426,12 @@
      "source": "techcrunch-2026-remote-access-rule",
      "claim": "Interim rule: licence required for chips in data centers that provide compute to Chinese companies.",
      "quote": "require companies to get licenses to export, reexport, or transfer AI chips and servers to data centers anywhere in the world",
+     "confidence": "high"
+    },
+    {
+     "source": "sastry-2024-compute-governance",
+     "claim": "Compute is a uniquely governable input: detectable, excludable, quantifiable, and made by a concentrated supply chain.",
+     "quote": "it is detectable, excludable, and quantifiable, and is produced via an extremely concentrated supply chain",
      "confidence": "high"
     }
    ]
@@ -560,6 +579,22 @@
      "claim": "Foxconn alone accounts for about 40% of the AI server market.",
      "quote": "Foxconn, which accounts for approximately 40 percent of the world's AI server market",
      "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "third_gov",
+   "label": "Third-country governments (Malaysia, Singapore…)",
+   "type": "government",
+   "region": "SEA",
+   "desc": "Host states decide which superpower's data centers they attract; their choices shape the remote-access route.",
+   "chokepoint": false,
+   "evidence": [
+    {
+     "source": "lehdonvirta-2025-cloud-weaponised-interdependence",
+     "claim": "Third-country states keep agency in shaping where cloud hubs attach.",
+     "quote": "another category of states does continue to have agency in shaping an ownership-concentrated",
+     "confidence": "high"
     }
    ]
   },
@@ -1393,6 +1428,21 @@
      "confidence": "medium"
     }
    ]
+  },
+  {
+   "id": "e48",
+   "from": "third_gov",
+   "to": "remote",
+   "rel": "licenses",
+   "desc": "Host governments permit and court data-center investment.",
+   "evidence": [
+    {
+     "source": "lehdonvirta-2025-cloud-weaponised-interdependence",
+     "claim": "Hub attachment reflects third-country states' choices, not only superpower pressure.",
+     "quote": "another category of states does continue to have agency in shaping an ownership-concentrated",
+     "confidence": "medium"
+    }
+   ]
   }
  ],
  "causal": [
@@ -1549,6 +1599,12 @@
      "claim": "The congressional commission concludes the controls impose real costs on China.",
      "quote": "export controls appear to be imposing real costs on China",
      "confidence": "medium"
+    },
+    {
+     "source": "liu-2026-export-controls-innovation-sanctioned",
+     "claim": "The 2007 controls cut targeted trade flows durably, with little switching to other foreign suppliers.",
+     "quote": "large and persistent effects on targeted trade flows, with limited substitution toward other foreign suppliers",
+     "confidence": "high"
     }
    ]
   },
@@ -1558,6 +1614,12 @@
    "to": "v_cn_substitution",
    "polarity": "+",
    "evidence": [
+    {
+     "source": "liu-2026-export-controls-innovation-sanctioned",
+     "claim": "Causal evidence (2007 US rule): controls pushed affected Chinese firms to innovate around the lost inputs.",
+     "quote": "Our results suggest export controls can inadvertently accelerate innovation in targeted economies",
+     "confidence": "high"
+    },
     {
      "source": "toms-2025-big-fund-spending",
      "claim": "Big Fund III comes after US sanctions hit China's chip sector.",
@@ -1570,7 +1632,8 @@
      "quote": "going too far could accelerate China's efforts to develop its own chipmaking capabilities",
      "confidence": "medium"
     }
-   ]
+   ],
+   "desc": "The best-supported link in the map: firms that lose an input they depend on innovate to work around it."
   },
   {
    "id": "c13",
@@ -1584,8 +1647,27 @@
      "claim": "SMIC expands advanced capacity year after year.",
      "quote": "they will have sufficiently ramped capacity by end of year",
      "confidence": "medium"
+    },
+    {
+     "source": "liu-2026-export-controls-innovation-sanctioned",
+     "claim": "Affected Chinese firms were more likely to patent for at least six years after the controls.",
+     "quote": "the probability of having any new patents increased after 2007 and remained higher for at least six years after treatment",
+     "confidence": "high"
+    },
+    {
+     "source": "liu-2026-export-controls-innovation-sanctioned",
+     "claim": "Earlier work finds more Chinese patents in sanctioned technologies, but of lower quality.",
+     "quote": "Chinese patenting rose in the sanctioned technologies while patent quality, measured by citations and market value, declined",
+     "confidence": "medium"
+    },
+    {
+     "source": "fuller-2016-paper-tigers-ic-fab",
+     "claim": "State-backed domestic firms often fail to turn support into capability ('paper tigers').",
+     "quote": "Standing in sad contrast to them, China's domestic firms are paper tigers",
+     "confidence": "medium"
     }
-   ]
+   ],
+   "desc": "Effort becomes capability slowly and unevenly: more patents, not necessarily better ones, and state-backed firms can underdeliver."
   },
   {
    "id": "c14",
@@ -1654,8 +1736,16 @@
      "claim": "ASML spent €4.7 bn on R&D in 2025; China is one of its largest markets.",
      "quote": "spent an impressive €4.7 billion on R&D",
      "confidence": "medium"
+    },
+    {
+     "source": "compton-2026-export-controls-innovation",
+     "claim": "Against: no significant effect of the Oct 2022 controls on US chip firms' R&D through 2025.",
+     "quote": "no statistically significant short- or medium-run effect of export controls on either R&D expenditure or intangible assets",
+     "confidence": "low"
     }
-   ]
+   ],
+   "contested": true,
+   "desc": "Contested: the mechanism is plausible, but the first firm-level studies find no drop in US firms' R&D after the 2022 controls."
   },
   {
    "id": "c19",
@@ -1800,6 +1890,12 @@
      "claim": "Efficiency gains are a natural trend: required compute halves roughly every 8 months (against).",
      "quote": "halved the computing power needed to achieve the same performance roughly every eight months",
      "confidence": "medium"
+    },
+    {
+     "source": "ho-2024-algorithmic-progress",
+     "claim": "Primary source for the trend (against): compute needed for a given performance halves about every 8 months (90% CI 2–22 months), independent of controls.",
+     "quote": "the compute required to reach a set performance threshold has halved approximately every 8 months",
+     "confidence": "high"
     }
    ]
   },
@@ -1814,6 +1910,12 @@
      "claim": "Access effect: efficiency spreads capabilities to actors with less compute.",
      "quote": "allow smaller actors like DeepSeek to access a given capability",
      "confidence": "medium"
+    },
+    {
+     "source": "ho-2024-algorithmic-progress",
+     "claim": "Algorithmic progress adds to 'effective compute' alongside hardware scaling.",
+     "quote": "the relative contribution of compute scaling and algorithmic progress to effective compute",
+     "confidence": "high"
     }
    ]
   },
@@ -1877,7 +1979,8 @@
     "c15",
     "c16"
    ],
-   "story": "Tougher controls increase China's self-sufficiency effort, which with a delay raises domestic capability, which increases the perceived threat and leads to more controls."
+   "story": "Tougher controls increase China's self-sufficiency effort, which with a delay raises domestic capability, which raises the perceived threat and leads to more controls. Now the best-evidenced loop: a causal study of the 2007 US rule finds targeted Chinese firms innovated more for years. Two caveats: China's catch-up drive predates the controls (Ding 2018), so controls amplify rather than start it; and more patents are not necessarily better ones.",
+   "evidence_status": "supported"
   },
   {
    "id": "R3",
@@ -1891,7 +1994,8 @@
     "c15",
     "c16"
    ],
-   "story": "Contested. Lost sales in China leave room for local suppliers and reduce revenue for Western R&D (c18). The 'fix' (controls) has side effects that over time erode the advantage it protects."
+   "story": "Hypothesis, currently contested. Lost sales in China would leave room for local suppliers and cut revenue for Western R&D (c18). But the first firm-level studies of the 2022 controls find no drop in US chip firms' R&D, possibly because AI demand more than offset lost China sales. Keep it on the map as a risk to watch, not as an established dynamic.",
+   "evidence_status": "contested"
   },
   {
    "id": "B2",

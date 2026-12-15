@@ -46,6 +46,7 @@ e44,wafers,smic,supplies,,cset-2021-supply-chain
 e45,west_capital,remote,funds,,nyt-2026-china-loophole-nvidia
 e46,accelerators,servers,input_to,,foreignaffairs-2026-ai-ambitions-taiwan
 e47,servers,hyperscalers,supplies,,foreignaffairs-2026-ai-ambitions-taiwan
+e48,third_gov,remote,licenses,,lehdonvirta-2025-cloud-weaponised-interdependence
 c1,v_ai_demand,v_vendor_revenue,causes,+,toms-2023-tsmc-cowos-shortage
 c2,v_vendor_revenue,v_capacity_invest,causes,+,digitimes-2026-cowos-cagr
 c3,v_capacity_invest,v_west_compute,causes,+,wccftech-cowos-price
@@ -56,14 +57,14 @@ c7,v_capacity_invest,v_shortage,causes,-,toms-2023-tsmc-cowos-shortage
 c8,v_shortage,v_price,causes,+,wccftech-cowos-price
 c9,v_price,v_ai_demand,causes,-,futurum-advanced-packaging
 c10,v_price,v_vendor_revenue,causes,+,wccftech-cowos-price
-c11,v_control_strength,v_cn_compute,causes,-,washtimes-2026-uscc
-c12,v_control_strength,v_cn_substitution,causes,+,toms-2025-big-fund-spending;benzinga-2026-asml-match
-c13,v_cn_substitution,v_cn_capability,causes,+,semianalysis-ascend-ramp
+c11,v_control_strength,v_cn_compute,causes,-,washtimes-2026-uscc;liu-2026-export-controls-innovation-sanctioned
+c12,v_control_strength,v_cn_substitution,causes,+,liu-2026-export-controls-innovation-sanctioned;toms-2025-big-fund-spending;benzinga-2026-asml-match
+c13,v_cn_substitution,v_cn_capability,causes,+,semianalysis-ascend-ramp;liu-2026-export-controls-innovation-sanctioned;liu-2026-export-controls-innovation-sanctioned;fuller-2016-paper-tigers-ic-fab
 c14,v_cn_capability,v_cn_compute,causes,+,substrate-2026-china-compute
 c15,v_cn_capability,v_threat,causes,+,rand-2025-smarter-controls
 c16,v_threat,v_control_strength,causes,+,crs-r48642-export-controls
 c17,v_control_strength,v_west_china_rev,causes,-,brookings-2025-deepseek-limits
-c18,v_west_china_rev,v_west_rnd,causes,+,rusi-2026-asml
+c18,v_west_china_rev,v_west_rnd,causes,+,rusi-2026-asml;compton-2026-export-controls-innovation
 c19,v_west_china_rev,v_cn_substitution,causes,-,benzinga-2026-asml-match
 c20,v_control_strength,v_workarounds,causes,+,crs-r48642-export-controls;nyt-2026-china-loophole-nvidia
 c21,v_workarounds,v_cn_compute,causes,+,csis-2025-deepseek-deep-dive;nyt-2026-china-loophole-nvidia
@@ -71,6 +72,6 @@ c22,v_cn_compute,v_gap,causes,+,techcrunch-2026-remote-access-rule
 c23,v_gap,v_control_strength,causes,+,techcrunch-2026-remote-access-rule;nyt-2026-china-loophole-nvidia
 c24,v_control_strength,v_cn_retaliation,causes,+,carnegie-2025-rocks-vs-chips;ui-2025-mineral-export-restrictions
 c25,v_cn_retaliation,v_threat,causes,+,washtimes-2026-uscc
-c26,v_cn_compute,v_efficiency,causes,-,brookings-2025-deepseek-limits;rand-2025-smarter-controls
-c27,v_efficiency,v_capability,causes,+,rand-2025-rise-of-deepseek
+c26,v_cn_compute,v_efficiency,causes,-,brookings-2025-deepseek-limits;rand-2025-smarter-controls;ho-2024-algorithmic-progress
+c27,v_efficiency,v_capability,causes,+,rand-2025-rise-of-deepseek;ho-2024-algorithmic-progress
 c28,v_workarounds,v_vendor_revenue,causes,+,nyt-2026-china-loophole-nvidia;nyt-2026-china-loophole-nvidia

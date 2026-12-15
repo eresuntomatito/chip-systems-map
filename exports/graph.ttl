@@ -34,6 +34,7 @@ cm:zeiss a cm:Company ; rdfs:label "Zeiss (EUV optics)" ; cm:chokepoint true .
 cm:wafers a cm:Resource ; rdfs:label "Silicon wafers (Shin-Etsu, SUMCO, GlobalWafers)" ; cm:chokepoint true .
 cm:west_capital a cm:Company ; rdfs:label "US investors (banks, funds, pensions)" .
 cm:servers a cm:Company ; rdfs:label "AI server assembly (Foxconn, Quanta)" ; cm:chokepoint true .
+cm:third_gov a cm:Government ; rdfs:label "Third-country governments (Malaysia, Singapore…)" .
 cm:v_ai_demand a cm:Variable ; rdfs:label "Demand for AI compute" .
 cm:v_west_compute a cm:Variable ; rdfs:label "AI compute available (West)" .
 cm:v_capability a cm:Variable ; rdfs:label "AI model capability" .
@@ -86,6 +87,13 @@ cm:src_farrell_newman_2019 a cm:Source ; dct:title "Weaponized Interdependence: 
 cm:src_nyt_2026_china_loophole_nvidia a cm:Source ; dct:title "How China Exploited a Loophole to Gain Access to Nvidia Chips and American Money" ; dct:publisher "The New York Times" ; dct:date "2026-12-07" ; cm:url <https://www.nytimes.com/2026/12/07/technology/> .
 cm:src_newyorker_2026_computer_chips a cm:Source ; dct:title "Computer Chips Are the Most Magnificent Things Humanity Has Ever Made" ; dct:publisher "The New Yorker" ; dct:date "2026-10-19" ; cm:url <https://www.newyorker.com/magazine/2026/10/26/> .
 cm:src_foreignaffairs_2026_ai_ambitions_taiwan a cm:Source ; dct:title "America's AI Ambitions Depend on Taiwan" ; dct:publisher "Foreign Affairs" ; dct:date "2026-11-03" ; cm:url <https://www.foreignaffairs.com/taiwan/> .
+cm:src_liu_2026_export_controls_innovation_sanctioned a cm:Source ; dct:title "Export Controls and Innovation in Sanctioned Countries" ; dct:publisher "SSRN working paper" ; dct:date "2026-09" ; cm:url <https://papers.ssrn.com/abstract=5476786> .
+cm:src_compton_2026_export_controls_innovation a cm:Source ; dct:title "The Implications of Semiconductor Export Controls on the Innovation Activity of Domestic Manufacturers" ; dct:publisher "University of South Carolina, Scholar Commons" ; dct:date "2026" ; cm:url <https://scholarcommons.sc.edu/senior_theses/> .
+cm:src_ho_2024_algorithmic_progress a cm:Source ; dct:title "Algorithmic progress in language models" ; dct:publisher "NeurIPS 2024" ; dct:date "2024" ; cm:url <https://arxiv.org/abs/2403.05812> .
+cm:src_sastry_2024_compute_governance a cm:Source ; dct:title "Computing Power and the Governance of Artificial Intelligence" ; dct:publisher "arXiv preprint" ; dct:date "2024-02" ; cm:url <https://arxiv.org/abs/2402.08797> .
+cm:src_lehdonvirta_2025_cloud_weaponised_interdependence a cm:Source ; dct:title "Weaponised interdependence in a bipolar world: how economic forces and security interests shape the global reach of US and Chinese cloud data centres" ; dct:publisher "Review of International Political Economy 32(5)" ; dct:date "2025" ; cm:url <https://doi.org/10.1080/09692290.2025.2489077> .
+cm:src_ding_2018_china_ai_dream a cm:Source ; dct:title "Deciphering China's AI Dream" ; dct:publisher "Future of Humanity Institute, University of Oxford" ; dct:date "2018-03" ; cm:url <https://www.fhi.ox.ac.uk/wp-content/uploads/Deciphering_Chinas_AI-Dream.pdf> .
+cm:src_fuller_2016_paper_tigers_ic_fab a cm:Source ; dct:title "Paper Tigers, Hidden Dragons: Firms and the Political Economy of China's Technological Development (introduction)" ; dct:publisher "Oxford University Press" ; dct:date "2016" ; cm:url <https://doi.org/10.1093/acprof:oso/9780198777205.001.0001> .
 
 cm:minerals cm:supplies cm:equip_us_jp .
 cm:e1 a cm:Claim ; cm:subject cm:minerals ; cm:predicate cm:supplies ; cm:object cm:equip_us_jp ;
@@ -233,6 +241,9 @@ cm:e46 a cm:Claim ; cm:subject cm:accelerators ; cm:predicate cm:input_to ; cm:o
 cm:servers cm:supplies cm:hyperscalers .
 cm:e47 a cm:Claim ; cm:subject cm:servers ; cm:predicate cm:supplies ; cm:object cm:hyperscalers ;
     cm:supportedBy cm:src_foreignaffairs_2026_ai_ambitions_taiwan .
+cm:third_gov cm:licenses cm:remote .
+cm:e48 a cm:Claim ; cm:subject cm:third_gov ; cm:predicate cm:licenses ; cm:object cm:remote ;
+    cm:supportedBy cm:src_lehdonvirta_2025_cloud_weaponised_interdependence .
 cm:v_ai_demand cm:increases cm:v_vendor_revenue .
 cm:c1 a cm:Claim ; cm:subject cm:v_ai_demand ; cm:predicate cm:increases ; cm:object cm:v_vendor_revenue ;
     cm:supportedBy cm:src_toms_2023_tsmc_cowos_shortage .
@@ -265,14 +276,19 @@ cm:c10 a cm:Claim ; cm:subject cm:v_price ; cm:predicate cm:increases ; cm:objec
     cm:supportedBy cm:src_wccftech_cowos_price .
 cm:v_control_strength cm:decreases cm:v_cn_compute .
 cm:c11 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:decreases ; cm:object cm:v_cn_compute ;
-    cm:supportedBy cm:src_washtimes_2026_uscc .
+    cm:supportedBy cm:src_washtimes_2026_uscc ;
+    cm:supportedBy cm:src_liu_2026_export_controls_innovation_sanctioned .
 cm:v_control_strength cm:increases cm:v_cn_substitution .
 cm:c12 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:increases ; cm:object cm:v_cn_substitution ;
+    cm:supportedBy cm:src_liu_2026_export_controls_innovation_sanctioned ;
     cm:supportedBy cm:src_toms_2025_big_fund_spending ;
     cm:supportedBy cm:src_benzinga_2026_asml_match .
 cm:v_cn_substitution cm:increases cm:v_cn_capability .
 cm:c13 a cm:Claim ; cm:subject cm:v_cn_substitution ; cm:predicate cm:increases ; cm:object cm:v_cn_capability ;
-    cm:supportedBy cm:src_semianalysis_ascend_ramp .
+    cm:supportedBy cm:src_semianalysis_ascend_ramp ;
+    cm:supportedBy cm:src_liu_2026_export_controls_innovation_sanctioned ;
+    cm:supportedBy cm:src_liu_2026_export_controls_innovation_sanctioned ;
+    cm:supportedBy cm:src_fuller_2016_paper_tigers_ic_fab .
 cm:v_cn_capability cm:increases cm:v_cn_compute .
 cm:c14 a cm:Claim ; cm:subject cm:v_cn_capability ; cm:predicate cm:increases ; cm:object cm:v_cn_compute ;
     cm:supportedBy cm:src_substrate_2026_china_compute .
@@ -287,7 +303,8 @@ cm:c17 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:decreases
     cm:supportedBy cm:src_brookings_2025_deepseek_limits .
 cm:v_west_china_rev cm:increases cm:v_west_rnd .
 cm:c18 a cm:Claim ; cm:subject cm:v_west_china_rev ; cm:predicate cm:increases ; cm:object cm:v_west_rnd ;
-    cm:supportedBy cm:src_rusi_2026_asml .
+    cm:supportedBy cm:src_rusi_2026_asml ;
+    cm:supportedBy cm:src_compton_2026_export_controls_innovation .
 cm:v_west_china_rev cm:decreases cm:v_cn_substitution .
 cm:c19 a cm:Claim ; cm:subject cm:v_west_china_rev ; cm:predicate cm:decreases ; cm:object cm:v_cn_substitution ;
     cm:supportedBy cm:src_benzinga_2026_asml_match .
@@ -316,10 +333,12 @@ cm:c25 a cm:Claim ; cm:subject cm:v_cn_retaliation ; cm:predicate cm:increases ;
 cm:v_cn_compute cm:decreases cm:v_efficiency .
 cm:c26 a cm:Claim ; cm:subject cm:v_cn_compute ; cm:predicate cm:decreases ; cm:object cm:v_efficiency ;
     cm:supportedBy cm:src_brookings_2025_deepseek_limits ;
-    cm:supportedBy cm:src_rand_2025_smarter_controls .
+    cm:supportedBy cm:src_rand_2025_smarter_controls ;
+    cm:supportedBy cm:src_ho_2024_algorithmic_progress .
 cm:v_efficiency cm:increases cm:v_capability .
 cm:c27 a cm:Claim ; cm:subject cm:v_efficiency ; cm:predicate cm:increases ; cm:object cm:v_capability ;
-    cm:supportedBy cm:src_rand_2025_rise_of_deepseek .
+    cm:supportedBy cm:src_rand_2025_rise_of_deepseek ;
+    cm:supportedBy cm:src_ho_2024_algorithmic_progress .
 cm:v_workarounds cm:increases cm:v_vendor_revenue .
 cm:c28 a cm:Claim ; cm:subject cm:v_workarounds ; cm:predicate cm:increases ; cm:object cm:v_vendor_revenue ;
     cm:supportedBy cm:src_nyt_2026_china_loophole_nvidia ;

@@ -410,5 +410,93 @@
   "share": "private",
   "perspective": "Interested party: written by Taiwan's foreign minister to argue for US-Taiwan partnership.",
   "note": "Provided by the user. Advocacy essay; treat its figures as claims by an interested party and corroborate. Full URL truncated in the saved PDF."
+ },
+ {
+  "id": "liu-2026-export-controls-innovation-sanctioned",
+  "title": "Export Controls and Innovation in Sanctioned Countries",
+  "publisher": "SSRN working paper",
+  "authors": "Xueyue Liu, Yu Liu, Alexey Makarin, Jaya Wen",
+  "date": "2026-09",
+  "kind": "academic",
+  "url": "https://papers.ssrn.com/abstract=5476786",
+  "pdf_url": "",
+  "get": "user-provided",
+  "share": "private",
+  "note": "Quasi-experimental (difference-in-differences) study of the 2007 US 'China Military Catch-All Rule'. Not yet peer reviewed."
+ },
+ {
+  "id": "compton-2026-export-controls-innovation",
+  "title": "The Implications of Semiconductor Export Controls on the Innovation Activity of Domestic Manufacturers",
+  "publisher": "University of South Carolina, Scholar Commons",
+  "authors": "Mary C. Compton",
+  "date": "2026",
+  "kind": "academic",
+  "url": "https://scholarcommons.sc.edu/senior_theses/",
+  "pdf_url": "",
+  "get": "user-provided",
+  "share": "private",
+  "perspective": "Undergraduate honors thesis: careful design, but lower evidentiary weight than peer-reviewed work."
+ },
+ {
+  "id": "ho-2024-algorithmic-progress",
+  "title": "Algorithmic progress in language models",
+  "publisher": "NeurIPS 2024",
+  "authors": "Anson Ho, Tamay Besiroglu, Ege Erdil, Jaime Sevilla, Neil Thompson et al. (Epoch AI, MIT)",
+  "date": "2024",
+  "kind": "academic",
+  "url": "https://arxiv.org/abs/2403.05812",
+  "pdf_url": "",
+  "get": "user-provided",
+  "share": "private"
+ },
+ {
+  "id": "sastry-2024-compute-governance",
+  "title": "Computing Power and the Governance of Artificial Intelligence",
+  "publisher": "arXiv preprint",
+  "authors": "Girish Sastry, Lennart Heim, Haydn Belfield, Markus Anderljung, Miles Brundage et al.",
+  "date": "2024-02",
+  "kind": "academic",
+  "url": "https://arxiv.org/abs/2402.08797",
+  "pdf_url": "",
+  "get": "user-provided",
+  "share": "private",
+  "perspective": "Co-written by AI-lab and AI-governance researchers who favour compute governance."
+ },
+ {
+  "id": "lehdonvirta-2025-cloud-weaponised-interdependence",
+  "title": "Weaponised interdependence in a bipolar world: how economic forces and security interests shape the global reach of US and Chinese cloud data centres",
+  "publisher": "Review of International Political Economy 32(5)",
+  "authors": "Vili Lehdonvirta, Boxi Wú, Zoe Hawkins",
+  "date": "2025",
+  "kind": "academic",
+  "url": "https://doi.org/10.1080/09692290.2025.2489077",
+  "pdf_url": "",
+  "get": "user-provided",
+  "share": "private"
+ },
+ {
+  "id": "ding-2018-china-ai-dream",
+  "title": "Deciphering China's AI Dream",
+  "publisher": "Future of Humanity Institute, University of Oxford",
+  "authors": "Jeffrey Ding",
+  "date": "2018-03",
+  "kind": "report",
+  "url": "https://www.fhi.ox.ac.uk/wp-content/uploads/Deciphering_Chinas_AI-Dream.pdf",
+  "pdf_url": "",
+  "get": "user-provided",
+  "share": "private"
+ },
+ {
+  "id": "fuller-2016-paper-tigers-ic-fab",
+  "title": "Paper Tigers, Hidden Dragons: Firms and the Political Economy of China's Technological Development (introduction)",
+  "publisher": "Oxford University Press",
+  "authors": "Douglas B. Fuller",
+  "date": "2016",
+  "kind": "academic",
+  "url": "https://doi.org/10.1093/acprof:oso/9780198777205.001.0001",
+  "pdf_url": "",
+  "get": "user-provided",
+  "share": "private",
+  "note": "Only the front matter and introduction are in the PDF (OCR from a scan); the IC fabrication chapter itself is still missing."
  }
 ]
