@@ -1,15 +1,29 @@
 # Global chip & AI supply chain: a systems map
 
-A systems map of the semiconductor ecosystem behind AI (actors, bottlenecks, policies and feedback loops) built as an **evidence-backed knowledge graph**. Every node and arrow is backed by a public source, with its PDF kept in the repository.
+**What this is.** An interactive, evidence-backed map of the global chip supply chain behind artificial intelligence: who makes what, who depends on whom, where the chokepoints are, and the feedback loops driving the US–China contest. Every arrow is backed by a public source, with the exact quote and page, checked automatically against the PDF.
 
-It is also a learning project on three fronts:
+**What you can learn**
+- Where the real bottlenecks are (EUV lithography, HBM memory, CoWoS packaging, AI servers, critical minerals) and who controls them.
+- How export controls ripple through the system, including effects nobody intended.
+- How to read *and build* a systems map: feedback loops, archetypes, knowledge graphs, evidence and provenance.
 
-| Guide | Topic |
+**What you can do with it**
+- **Explore** the map: open `viz/index.html` (or the published page) and switch between Structure, Causal loops and Sources.
+- **Check** any claim: every node and arrow shows its source, quote, page and verification status.
+- **Query** it: SQL (`exports/sources.sqlite`), Cypher for Neo4j, SPARQL for RDF.
+- **Extend** it: drop a PDF in `sources/inbox/`, run two scripts, and the new evidence is verified and mapped.
+- **Learn** to build your own: follow the guides below.
+
+## Learning path
+
+| Read | What it gives you |
 |---|---|
+| [`learn/00-glossary.md`](learn/00-glossary.md) | 36 key terms (systems, causal loops, archetypes, constraints, method, knowledge graphs), each cited and linked to the map |
 | [`learn/01-systems-thinking.md`](learn/01-systems-thinking.md) | Causal loops, R/B, delays, archetypes, theory of constraints, leverage points |
-| [`learn/02-knowledge-graphs.md`](learn/02-knowledge-graphs.md) | RDF vs. property graphs, ontology, provenance, centrality, Cypher and SPARQL |
+| [`learn/02-knowledge-graphs.md`](learn/02-knowledge-graphs.md) | RDF vs. property graphs, ontology, provenance, centrality, Cypher, SPARQL and SQL |
 | [`learn/03-agentic-systems.md`](learn/03-agentic-systems.md) | KG + LLM, GraphRAG, the graph as an agent's memory and contract |
-| [`docs/how-it-was-built.md`](docs/how-it-was-built.md) | The architecture, tools and seven-stage process behind this repository, built by a human and an AI agent working together |
+| [`learn/04-building-a-systems-map.md`](learn/04-building-a-systems-map.md) | The method, step by step, with this repo as the worked example, plus tools and an exercise |
+| [`docs/how-it-was-built.md`](docs/how-it-was-built.md) | The architecture, tools and process behind this repository, built by a human and an AI agent together |
 
 ## What's inside
 
@@ -28,6 +42,7 @@ viz/index.html         interactive visualization (D3.js), a single file
 exports/               the graph as Turtle (RDF), Cypher (Neo4j) and CSV, plus sources.sqlite
 docs/ontology.md       node types, relations and validator rules
 docs/how-it-was-built.md  architecture, tools and the process followed
+data/glossary.json     glossary terms with citations (generates learn/00-glossary.md)
 ```
 
 ## Usage

@@ -131,13 +131,15 @@ def check_pdfs(sources):
         else:
             if f.exists():
                 warnings.append(f"{f.name} exists but does not look like a PDF")
-            missing.append(s)
+            if s.get("get") != "book":
+                missing.append(s)
     (ROOT / "sources" / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
 
     how = {"direct-pdf": "Direct PDF download",
            "pdf-from-landing-page": "Open the page and download the PDF it links to",
            "print-to-pdf": "Open the page and Print → Save as PDF",
-           "user-provided": "Your own copy (subscription or library)"}
+           "user-provided": "Your own copy (subscription or library)",
+           "book": "Book: cite by chapter; a PDF is optional"}
     lines = ["# Sources to download", "",
              "Save each file in `sources/pdf/` with the exact name shown, then re-run",
              "`python3 scripts/build.py`. The script records a SHA-256 hash of each PDF in",
@@ -240,9 +242,13 @@ def main():
 
     # provenance: verify quotes, map citations, write database and gap report
     texts = P.load_texts(sources, warnings)
+    terms = P.glossary(json.loads((DATA / "glossary.json").read_text(encoding="utf-8")), sources, texts, g, errors)
     status = P.verify(g, texts)
     cites, links = P.citations(sources, texts)
     stats = P.source_stats(g, sources, cites, links, set(manifest))
+    for t in terms:
+        for r in t["refs"]:
+            stats[r["source"]]["terms"] = stats[r["source"]].get("terms", 0) + 1
     for s in sources:
         s["org"] = P.publisher_of(s)
     EXPORTS.mkdir(exist_ok=True)
@@ -257,7 +263,7 @@ def main():
     orgs = {k: {"name": v[0], "kind": v[1]} for k, v in P.ORGS.items()}
 
     export_turtle(g, sources); export_cypher(g); export_csv(g, m)
-    build_viz(g, sources, m, manifest, {"cites": cites, "links": links, "stats": stats, "orgs": orgs})
+    build_viz(g, sources, m, manifest, {"cites": cites, "links": links, "stats": stats, "orgs": orgs, "glossary": terms})
 
     for w in warnings: print("warning:", w)
     for e in errors: print("ERROR:", e)
@@ -267,6 +273,7 @@ def main():
     print("Highest betweenness:", ", ".join(f"{k} ({v['betweenness']})" for k, v in top))
     print(f"PDFs present: {len(manifest)}/{len(sources)}  → see SOURCES_TO_DOWNLOAD.md")
     print("Evidence:", ", ".join(f"{v} {k}" for k, v in sorted(status.items())), " → see EVIDENCE_GAPS.md")
+    print(f"Glossary: {len(terms)} terms, {sum(1 for t in terms if not t['refs'])} without a source → learn/00-glossary.md")
     print(f"Citation network: {len(cites)} source→organisation links, {len(links)} source→source links → exports/sources.sqlite")
     sys.exit(1 if errors else 0)
 

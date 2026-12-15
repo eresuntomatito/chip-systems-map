@@ -67,6 +67,5 @@ in the text does not prove the claim was copied.
 - `c20` Export control severity → Workarounds (smuggling, remote access, 'compliant' chips) — `crs-r48642-export-controls` cites nyt, which published `nyt-2026-china-loophole-nvidia`: check that it is not just repeating it
 - `K1` Ascend output = min(dies, HBM, packaging) — `substrate-2026-china-compute` cites semianalysis, which published `semianalysis-ascend-ramp`: check that it is not just repeating it
 
-## Registered sources not used by any claim (1)
+## Registered sources not used by any claim (0)
 
-- `farrell-newman-2019`

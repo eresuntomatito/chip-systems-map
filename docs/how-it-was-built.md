@@ -90,7 +90,7 @@ Claude worked in a cloud workspace and, once Luis linked his Mac through the Cla
 
 ## 2. Process
 
-The project went through seven stages. Each ended with a working, committed state.
+The project went through eight stages. Each ended with a working, committed state.
 
 ### Stage 1. Framing (voice conversation)
 
@@ -135,6 +135,13 @@ The academic papers changed the model's conclusions, not just its citations:
 - **New actor:** third-country governments, which research shows have agency over which superpower's data centers they host.
 
 ---
+
+### Stage 8. Making it teachable and shareable
+
+Luis asked that the project teach not only the content of the map but how to build maps like it, and that anyone receiving the link immediately understand what it is. Three additions followed:
+- **A glossary as data** (`data/glossary.json` → `learn/00-glossary.md` and a section of the page): 36 terms on systems, causal loops, archetypes, constraints, method and knowledge graphs. Each term is cited, its sources are registered like any other evidence, quotes are verified when the PDF is available, and every term links to where it appears in the map. A term without a source is flagged.
+- **A method guide** (`learn/04-building-a-systems-map.md`): ten steps from question to sharing, with this repository as the worked example.
+- **An orientation header** on the page and README: what this is, what you can learn, what you can do.
 
 ## 3. Design decisions and why
 

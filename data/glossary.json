@@ -1,0 +1,604 @@
+[
+ {
+  "term": "System",
+  "group": "Systems basics",
+  "definition": "A set of interconnected elements organised in a way that produces a characteristic pattern of behaviour over time. A system is more than its parts: its behaviour comes from how the parts are connected.",
+  "in_map": "The whole map: the chip supply chain is treated as one system whose shortages and escalations come from its structure.",
+  "map": [],
+  "refs": [
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1, The Basics"
+   },
+   {
+    "source": "forrester-1961-industrial-dynamics",
+    "locator": "ch. 1"
+   }
+  ]
+ },
+ {
+  "term": "Model boundary",
+  "group": "Systems basics",
+  "definition": "The line between what a model explains (endogenous variables) and what it takes as given (exogenous inputs). Where you draw it decides which behaviours the model can explain.",
+  "in_map": "China's long-term catch-up strategy sits outside the loops: it drives substitution independently of export controls (see R2).",
+  "map": [
+   "R2",
+   "cn_gov"
+  ],
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 3, The Modeling Process (model boundary chart)"
+   }
+  ]
+ },
+ {
+  "term": "Stock and flow",
+  "group": "Systems basics",
+  "definition": "A stock is an accumulation that can be measured at a point in time (inventory, capacity, money); flows are the rates that fill or drain it. Stocks give systems memory and inertia.",
+  "in_map": "Not drawn explicitly: causal loop diagrams hide stocks. Fab capacity, HBM stockpiles and installed compute are stocks behind several links (e.g. the stockpiled HBM in e25).",
+  "map": [
+   "e25",
+   "c3"
+  ],
+  "refs": [
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1, The Basics"
+   },
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 6, Stocks and Flows"
+   }
+  ]
+ },
+ {
+  "term": "Mental model",
+  "group": "Systems basics",
+  "definition": "The simplified picture of how something works that a person carries in their head and acts on. Formal models are a way to make mental models explicit, testable and shareable.",
+  "in_map": "This repository is a mental model of the chip ecosystem made explicit, with every assumption tied to evidence.",
+  "map": [],
+  "refs": [
+   {
+    "source": "senge-1990-fifth-discipline",
+    "locator": "ch. 10, Mental Models"
+   },
+   {
+    "source": "sterman-2002-all-models-wrong",
+    "locator": "whole article"
+   }
+  ]
+ },
+ {
+  "term": "Causal loop diagram (CLD)",
+  "group": "Causal loop diagrams",
+  "definition": "A diagram of variables connected by arrows that show causal influence, each marked with a polarity. Closed chains of arrows form feedback loops.",
+  "in_map": "The Causal loops view.",
+  "map": [],
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 5, Causal Loop Diagrams"
+   },
+   {
+    "source": "richardson-1991-feedback-thought",
+    "locator": "on loop polarity"
+   }
+  ]
+ },
+ {
+  "term": "Link polarity",
+  "group": "Causal loop diagrams",
+  "definition": "The sign of a causal arrow. Positive (+): if the cause rises, the effect rises above what it would otherwise have been. Negative (−): if the cause rises, the effect falls below what it would otherwise have been.",
+  "in_map": "Every causal link: e.g. export control severity → compute available to China is negative (c11).",
+  "map": [
+   "c11",
+   "c12"
+  ],
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 5"
+   },
+   {
+    "source": "richardson-1991-feedback-thought",
+    "locator": "on loop polarity"
+   }
+  ]
+ },
+ {
+  "term": "Feedback loop",
+  "group": "Causal loop diagrams",
+  "definition": "A closed chain of causal links in which a change eventually feeds back to influence itself. Feedback is the source of most dynamic behaviour in systems.",
+  "in_map": "All seven loops (R1–R5, B1, B2).",
+  "map": [],
+  "refs": [
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1"
+   },
+   {
+    "source": "forrester-1961-industrial-dynamics",
+    "locator": "ch. 2"
+   }
+  ]
+ },
+ {
+  "term": "Reinforcing loop (R)",
+  "group": "Causal loop diagrams",
+  "definition": "A feedback loop that amplifies change in whatever direction it starts: growth breeds growth, decline breeds decline. It has an even number of negative links.",
+  "in_map": "R1, the AI demand flywheel; R2, the substitution spiral.",
+  "map": [
+   "R1",
+   "R2"
+  ],
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 5"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1"
+   }
+  ]
+ },
+ {
+  "term": "Balancing loop (B)",
+  "group": "Causal loop diagrams",
+  "definition": "A feedback loop that counteracts change and pushes a variable towards a goal or limit. It has an odd number of negative links.",
+  "in_map": "B1, the packaging bottleneck; B2, closing the gap.",
+  "map": [
+   "B1",
+   "B2"
+  ],
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 5"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1"
+   }
+  ]
+ },
+ {
+  "term": "Delay",
+  "group": "Causal loop diagrams",
+  "definition": "Time between a cause and its effect. Delays in balancing loops cause overshoot and oscillation; people routinely underestimate them.",
+  "in_map": "Links marked ‖: new packaging capacity takes years to arrive (c3, c7), and Chinese capability builds slowly (c13).",
+  "map": [
+   "c3",
+   "c7",
+   "c13"
+  ],
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 11, Delays"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 2"
+   }
+  ]
+ },
+ {
+  "term": "Goal-seeking behaviour",
+  "group": "Causal loop diagrams",
+  "definition": "The behaviour a balancing loop produces: a gap between the desired and actual state triggers corrective action that closes the gap.",
+  "in_map": "B2: when Chinese compute exceeds what the US accepts, controls tighten.",
+  "map": [
+   "B2"
+  ],
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 4, Structure and Behavior of Dynamic Systems"
+   }
+  ]
+ },
+ {
+  "term": "System archetype",
+  "group": "Archetypes and traps",
+  "definition": "A recurring combination of loops that produces a recognisable pattern of behaviour across very different domains. Recognising one suggests where to intervene.",
+  "in_map": "Each loop is tagged with its archetype.",
+  "map": [],
+  "refs": [
+   {
+    "source": "senge-1990-fifth-discipline",
+    "locator": "ch. 6 and appendix 2, Systems Archetypes"
+   },
+   {
+    "source": "kim-1994-systems-archetypes",
+    "locator": "whole volume"
+   }
+  ]
+ },
+ {
+  "term": "Limits to growth",
+  "group": "Archetypes and traps",
+  "definition": "A reinforcing process drives growth until it runs into a balancing process that slows or stops it. Pushing harder on growth does not help; the leverage is in the limit.",
+  "in_map": "R1 (AI demand) runs into B1 (CoWoS and HBM capacity).",
+  "map": [
+   "R1",
+   "B1"
+  ],
+  "refs": [
+   {
+    "source": "senge-1990-fifth-discipline",
+    "locator": "ch. 6"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 2"
+   }
+  ]
+ },
+ {
+  "term": "Escalation",
+  "group": "Archetypes and traps",
+  "definition": "Two parties each respond to the other's actions as a threat, so each move provokes a stronger counter-move. A reinforcing loop made of two balancing intentions.",
+  "in_map": "R2 (controls vs. substitution), R4 (chips vs. minerals), R5 (cat and mouse).",
+  "map": [
+   "R2",
+   "R4",
+   "R5"
+  ],
+  "refs": [
+   {
+    "source": "senge-1990-fifth-discipline",
+    "locator": "appendix 2"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 5, System Traps"
+   }
+  ]
+ },
+ {
+  "term": "Fixes that fail",
+  "group": "Archetypes and traps",
+  "definition": "A fix relieves a symptom in the short term but has side effects that, after a delay, worsen the original problem.",
+  "in_map": "R3, incumbent revenue erosion: a hypothesis the evidence currently contests.",
+  "map": [
+   "R3"
+  ],
+  "refs": [
+   {
+    "source": "senge-1990-fifth-discipline",
+    "locator": "appendix 2"
+   },
+   {
+    "source": "kim-1994-systems-archetypes",
+    "locator": "whole volume"
+   }
+  ]
+ },
+ {
+  "term": "Policy resistance",
+  "group": "Archetypes and traps",
+  "definition": "The tendency of interventions to be delayed, diluted or defeated by the system's response to the intervention itself, because other actors pursue their own goals.",
+  "in_map": "Workarounds (smuggling, remote access, 'compliant' chips) blunting export controls: R5 and c20.",
+  "map": [
+   "R5",
+   "c20"
+  ],
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 1"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 5, System Traps"
+   }
+  ]
+ },
+ {
+  "term": "Counterintuitive behaviour",
+  "group": "Archetypes and traps",
+  "definition": "Complex systems often respond to policies in the opposite way from what intuition predicts, because cause and effect are separated in time and space.",
+  "in_map": "Controls meant to slow China's chip industry can accelerate its innovation effort (R2, Liu et al. 2026).",
+  "map": [
+   "R2",
+   "c12"
+  ],
+  "refs": [
+   {
+    "source": "forrester-1971-counterintuitive",
+    "locator": "whole article"
+   }
+  ]
+ },
+ {
+  "term": "Constraint (binding constraint)",
+  "group": "Constraints and leverage",
+  "definition": "The single resource that limits a system's throughput at a given time. Improving anything other than the constraint does not raise output.",
+  "in_map": "K1: Ascend output is limited by HBM, not by SMIC's fab capacity; K2: Western accelerators were limited by CoWoS.",
+  "map": [
+   "K1",
+   "K2"
+  ],
+  "refs": [
+   {
+    "source": "goldratt-1984-the-goal",
+    "locator": "whole book (Theory of Constraints)"
+   }
+  ]
+ },
+ {
+  "term": "Leverage point",
+  "group": "Constraints and leverage",
+  "definition": "A place in a system where a small change can produce a large shift in behaviour. Meadows ranks them from weak (numbers, parameters) to strong (rules, goals, paradigms).",
+  "in_map": "The policies in the map (controls, Big Fund, CHIPS Act, MATCH Act) act at different leverage points; see the exercise in learn/01.",
+  "map": [
+   "us_controls",
+   "big_fund",
+   "chips_act"
+  ],
+  "refs": [
+   {
+    "source": "meadows-1999-leverage-points",
+    "locator": "whole paper"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 6, Leverage Points"
+   }
+  ]
+ },
+ {
+  "term": "Network hub",
+  "group": "Constraints and leverage",
+  "definition": "A node far more connected than others. Real-world networks tend to be asymmetric, with a few hubs that many flows pass through.",
+  "in_map": "TSMC, ASML and the HBM makers; in the source map, Reuters and Bloomberg as cited organisations.",
+  "map": [
+   "tsmc",
+   "asml",
+   "hbm_makers"
+  ],
+  "refs": [
+   {
+    "source": "farrell-newman-2019",
+    "locator": "p. 46",
+    "quote": "and are far more connected than others"
+   }
+  ]
+ },
+ {
+  "term": "Chokepoint (chokepoint effect)",
+  "group": "Constraints and leverage",
+  "definition": "A hub that is hard to bypass. The chokepoint effect is a state's ability, through jurisdiction over such a hub, to cut off or penalise others' use of it.",
+  "in_map": "Nodes with a pink ring: EUV, HBM, CoWoS, minerals, EDA.",
+  "map": [
+   "euv",
+   "hbm",
+   "cowos",
+   "minerals",
+   "eda"
+  ],
+  "refs": [
+   {
+    "source": "farrell-newman-2019",
+    "locator": "pp. 55–58",
+    "quote": "involves privileged states' capacity to limit or penalize use of hubs by"
+   }
+  ]
+ },
+ {
+  "term": "Weaponized interdependence",
+  "group": "Constraints and leverage",
+  "definition": "The use, by states with jurisdiction over central nodes of global economic networks, of those nodes to gather information or deny access to adversaries.",
+  "in_map": "US export controls on chips and equipment, and China's controls on gallium, germanium and rare earths.",
+  "map": [
+   "us_controls",
+   "cn_mineral_controls"
+  ],
+  "refs": [
+   {
+    "source": "farrell-newman-2019",
+    "locator": "whole article"
+   },
+   {
+    "source": "lehdonvirta-2025-cloud-weaponised-interdependence",
+    "locator": "whole article (application to cloud data centres)"
+   }
+  ]
+ },
+ {
+  "term": "Betweenness centrality",
+  "group": "Networks and evidence",
+  "definition": "The share of shortest paths between all pairs of nodes that pass through a given node. High betweenness marks brokers and potential bottlenecks.",
+  "in_map": "Node size in the Structure view.",
+  "map": [],
+  "refs": [
+   {
+    "source": "freeman-1977-betweenness",
+    "locator": "whole article"
+   }
+  ]
+ },
+ {
+  "term": "Provenance",
+  "group": "Networks and evidence",
+  "definition": "A record of where a piece of information came from and how it was produced, so that its trustworthiness can be assessed.",
+  "in_map": "Every claim's source, quote, page and verification status.",
+  "map": [],
+  "refs": [
+   {
+    "source": "w3c-2013-prov-o",
+    "locator": "W3C Recommendation"
+   }
+  ]
+ },
+ {
+  "term": "Independence of evidence",
+  "group": "Networks and evidence",
+  "definition": "Two sources corroborate a claim only if one is not simply repeating the other. When reports echo a single origin, apparent agreement is really one source counted several times (circular reporting).",
+  "in_map": "K1: The Substrate's HBM estimate leans on SemiAnalysis.",
+  "map": [
+   "K1"
+  ],
+  "refs": []
+ },
+ {
+  "term": "Dynamic hypothesis",
+  "group": "Building a map (method)",
+  "definition": "A working theory that explains a problem's behaviour in terms of the system's feedback structure. You state it early, then test and revise it against evidence.",
+  "in_map": "Each loop is a dynamic hypothesis. R3 shows the method working: evidence turned it from a claim into a contested hypothesis.",
+  "map": [
+   "R3",
+   "R2"
+  ],
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 3, The Modeling Process"
+   }
+  ]
+ },
+ {
+  "term": "Reference mode",
+  "group": "Building a map (method)",
+  "definition": "A graph of how key variables actually behaved over time (and might behave in future). It anchors a model to the pattern it must explain.",
+  "in_map": "Not yet in this map, and a natural next step: e.g. SMIC advanced capacity, CoWoS capacity or Nvidia's China revenue, year by year.",
+  "map": [],
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 3, The Modeling Process"
+   }
+  ]
+ },
+ {
+  "term": "Ontology",
+  "group": "Building a map (method)",
+  "definition": "An explicit specification of the concepts a model uses: which kinds of things exist and which relationships can hold between them. It is the contract every new piece of data must follow.",
+  "in_map": "docs/ontology.md: six node types, ten structural relations, causal links with polarity.",
+  "map": [],
+  "refs": [
+   {
+    "source": "gruber-1993-ontology",
+    "locator": "whole article"
+   },
+   {
+    "source": "hogan-2021-knowledge-graphs",
+    "locator": "§4, Schema, Identity, Context"
+   }
+  ]
+ },
+ {
+  "term": "Schema validation",
+  "group": "Building a map (method)",
+  "definition": "Checking data automatically against rules it must satisfy (required fields, allowed values, references that must exist). It turns modelling conventions into errors a machine can catch.",
+  "in_map": "scripts/build.py: no edge without evidence, every id must exist, every loop's R/B type must match its signs.",
+  "map": [],
+  "refs": [
+   {
+    "source": "w3c-2017-shacl",
+    "locator": "W3C Recommendation"
+   },
+   {
+    "source": "hogan-2021-knowledge-graphs",
+    "locator": "§3, validation"
+   }
+  ]
+ },
+ {
+  "term": "Citation analysis",
+  "group": "Building a map (method)",
+  "definition": "Studying who cites whom to trace how ideas and evidence travel, and to see which sources a field depends on.",
+  "in_map": "The Sources view and exports/sources.sqlite.",
+  "map": [],
+  "refs": [
+   {
+    "source": "garfield-1955-citation",
+    "locator": "whole article"
+   }
+  ]
+ },
+ {
+  "term": "Force-directed layout",
+  "group": "Building a map (method)",
+  "definition": "A way of drawing graphs by simulating physics: nodes repel each other, edges act as springs, and the picture settles where forces balance. Extra forces can pull nodes into meaningful positions.",
+  "in_map": "All three views; the Structure view adds forces that pull nodes into supply-chain columns and East/West bands.",
+  "map": [],
+  "refs": [
+   {
+    "source": "fruchterman-1991-force",
+    "locator": "whole article"
+   },
+   {
+    "source": "bostock-2011-d3",
+    "locator": "whole article (the D3 library used here)"
+   }
+  ]
+ },
+ {
+  "term": "Knowledge graph",
+  "group": "Knowledge graphs",
+  "definition": "A graph of data intended to accumulate knowledge about the real world, with entities as nodes, relations as edges, a schema, stable identifiers and provenance.",
+  "in_map": "data/graph.json plus data/sources.json.",
+  "map": [],
+  "refs": [
+   {
+    "source": "hogan-2021-knowledge-graphs",
+    "locator": "§1, Introduction"
+   }
+  ]
+ },
+ {
+  "term": "Triple (RDF)",
+  "group": "Knowledge graphs",
+  "definition": "The basic unit of the RDF standard: subject · predicate · object, each identified by a URI. A set of triples is a graph that any RDF tool can query with SPARQL.",
+  "in_map": "exports/graph.ttl; each edge panel shows its triple.",
+  "map": [],
+  "refs": [
+   {
+    "source": "w3c-2014-rdf11",
+    "locator": "§3, RDF Graphs"
+   }
+  ]
+ },
+ {
+  "term": "Property graph",
+  "group": "Knowledge graphs",
+  "definition": "A graph model in which nodes and relationships both carry key–value properties. Queried with Cypher or the ISO GQL standard; used by databases such as Neo4j.",
+  "in_map": "exports/graph.cypher; evidence sits directly on relationships as properties.",
+  "map": [],
+  "refs": [
+   {
+    "source": "angles-2017-graph-query",
+    "locator": "§2, data models"
+   }
+  ]
+ },
+ {
+  "term": "Reification",
+  "group": "Knowledge graphs",
+  "definition": "Turning a statement into a node so you can say things about it: who claims it, from which source, with what confidence. RDF needs it because a plain triple cannot carry properties.",
+  "in_map": "Every edge becomes a cm:Claim node with cm:supportedBy links in exports/graph.ttl.",
+  "map": [],
+  "refs": [
+   {
+    "source": "hogan-2021-knowledge-graphs",
+    "locator": "§3, Deductive knowledge / §4 Context"
+   }
+  ]
+ },
+ {
+  "term": "GraphRAG",
+  "group": "Knowledge graphs",
+  "definition": "Retrieval-augmented generation in which a language model first builds or uses a graph of entities and their relations, then answers from that structure rather than from loose text chunks.",
+  "in_map": "The sources/text corpus plus graph.json is a small, human-curated version of this setup; see learn/03.",
+  "map": [],
+  "refs": [
+   {
+    "source": "edge-2024-graphrag",
+    "locator": "whole paper"
+   }
+  ]
+ }
+]

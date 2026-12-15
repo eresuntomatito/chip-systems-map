@@ -16,6 +16,13 @@ h2{font-weight:600;font-size:22px;margin:0 0 12px}
 h3{font-size:17px;margin:18px 0 6px}
 p{margin:0 0 10px;max-width:70ch}
 .lede{color:var(--mute);font-size:17px}
+.meta{color:var(--mute);font-size:14px;margin-bottom:8px}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 28px;margin:22px 0 6px}
+.intro h3{margin:0 0 6px;color:var(--sky)}.intro ul{margin:0;padding-left:18px;font-size:15px}.intro li{margin:0 0 5px}
+.start{font-size:15px;margin:14px 0 0}
+#glossary details{border-top:1px solid var(--line);padding:10px 0}#glossary summary{cursor:pointer;font-weight:600;min-height:28px}
+#glossary summary::marker{color:var(--sky)}#glossary .g{columns:2 320px;column-gap:40px}#glossary details{break-inside:avoid}
+#glossary .src small{display:block;color:var(--mute)}
 a{color:var(--sky)}
 button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
 button:hover{border-color:var(--sky)}
@@ -66,8 +73,24 @@ th button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}th button:fo
 </style>
 
 <header class="band"><div class="wrap">
+  <p class="meta">An open, evidence-backed systems map · data as of 15 December 2026</p>
   <h1>AI runs on half a dozen bottlenecks</h1>
-  <p class="lede">EUV, advanced logic, HBM, CoWoS packaging and critical minerals: a few actors control each step, and governments use them as leverage. Explore who depends on whom, which loops drive the system, and which source, quote and page backs every claim.</p>
+  <p class="lede">An interactive map of the global chip supply chain behind artificial intelligence: who makes what, who depends on whom, where the chokepoints are, and the feedback loops driving the US–China contest. Every arrow is backed by a public source, with the exact quote and page.</p>
+  <div class="intro">
+    <div><h3>What you can learn</h3><ul>
+      <li>Where the real bottlenecks are (EUV lithography, HBM memory, CoWoS packaging, critical minerals) and who controls them</li>
+      <li>How export controls ripple through the system, including effects nobody intended</li>
+      <li>How to read and build a systems map: feedback loops, archetypes, knowledge graphs and evidence</li></ul></div>
+    <div><h3>What you can do here</h3><ul>
+      <li><b>Structure</b>: click an actor to see its evidence, or simulate what happens if it disappears</li>
+      <li><b>Causal loops</b>: pick a loop to see how it reinforces or balances the system</li>
+      <li><b>Sources</b>: check which document backs each claim and whom it cites</li></ul></div>
+    <div><h3>Go further</h3><ul>
+      <li>Look up any term in the <a href="#glossary">glossary</a></li>
+      <li>Read <a href="#how">how this map was built</a>, step by step</li>
+      <li>Get the repository to add sources or build a map of your own</li></ul></div>
+  </div>
+  <p class="start">Start below: the map opens on <b>CoWoS packaging</b>, the bottleneck that limited AI chip supply.</p>
   <div class="bar" role="toolbar" aria-label="View">
     <button id="v-structure" aria-pressed="true">Structure</button>
     <button id="v-causal" aria-pressed="false">Causal loops</button>
@@ -95,7 +118,13 @@ th button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}th button:fo
 </div></section>
 
 
-<section class="band"><div class="wrap">
+<section class="band" id="glossary"><div class="wrap">
+  <h2>Glossary</h2>
+  <p class="lede">Key terms for reading this map and for building maps like it, each with where the idea comes from and where to see it in the map.</p>
+  <div id="gloss"></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
   <h2>How this map was built</h2>
   <p class="lede">Built in one session by Luis Aaron Avilés working with Claude as an AI agent: the human set the scope and supplied the sources, the agent researched, modelled, coded and verified. Full write-up in <code>docs/how-it-was-built.md</code>.</p>
   <div class="cols" id="process"></div>
@@ -347,16 +376,18 @@ function render(){
   document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === (active?.loop?.id || active?.constraint?.id || active?.kind)));
   highlight();
 }
+function goTo(id, k){
+  if (k === "loops") { setView("causal"); active = {loop:G.loops.find(l => l.id === id)}; render(); }
+  else if (k === "constraints") { setView("structure"); active = {constraint:G.constraints.find(c => c.id === id)}; render(); }
+  else if (k === "causal") { setView("causal"); select({edge:id}); }
+  else if (k === "edges") { setView("structure"); select({edge:id}); }
+  else { setView(NODE[id].type === "variable" ? "causal" : "structure"); select({node:id}); }
+}
 document.getElementById("panel").addEventListener("click", e => {
   const t = e.target.closest("[data-node],[data-edge],[data-src],[data-org],[data-goto],#removal,[data-copy]"); if (!t) return; e.preventDefault();
   if (t.dataset.src) { if (view !== "sources") setView("sources"); select({node:t.dataset.src}); return; }
   if (t.dataset.org) { if (view !== "sources") setView("sources"); select({node:"o:" + t.dataset.org}); return; }
-  if (t.dataset.goto) { const id = t.dataset.goto, k = t.dataset.kind;
-    if (k === "constraints") { setView("structure"); active = {constraint:G.constraints.find(c => c.id === id)}; render(); }
-    else if (k === "causal") { setView("causal"); select({edge:id}); }
-    else if (k === "edges") { setView("structure"); select({edge:id}); }
-    else { setView(NODE[id].type === "variable" ? "causal" : "structure"); select({node:id}); }
-    return; }
+  if (t.dataset.goto) { goTo(t.dataset.goto, t.dataset.kind); return; }
   if (t.dataset.node) { if (view!=="structure") setView("structure"); select({node:t.dataset.node}); }
   else if (t.dataset.edge) { const isC = t.dataset.edge.startsWith("c"); if ((view==="causal")!==isC) setView(isC?"causal":"structure"); active=null; select({edge:t.dataset.edge}); }
   else if (t.id==="removal") { active = active?.removal ? null : {removal:true}; render(); }
@@ -410,6 +441,17 @@ const STEPS = [
   ["Map sources","Each text is scanned for the organisations it cites, revealing evidence that looked independent but was not."],
   ["Revise","Journalism and academic papers changed the model: the substitution spiral is now supported, revenue erosion is contested."]];
 document.getElementById("process").innerHTML = STEPS.map(([t,d],i) => `<div class="stat"><div class="big">${i+1}</div><h3 style="margin-top:6px">${t}</h3><p style="font-size:15px">${d}</p></div>`).join("");
+const GL = DATA.glossary;
+const mapLabel = (id, k) => k === "loops" ? id + " " + G.loops.find(l => l.id === id).name : k === "constraints" ? id : k === "nodes" ? short(NODE[id].label) : id;
+document.getElementById("gloss").innerHTML = [...new Set(GL.map(t => t.group))].map(gname => `<h3>${esc(gname)}</h3><div class="g">${GL.filter(t => t.group === gname).map(t => `<details><summary>${esc(t.term)}</summary>
+  <p style="font-size:15px;margin-top:6px">${esc(t.definition)}</p>
+  <p style="font-size:15px"><b>In this map:</b> ${esc(t.in_map)} ${(t.map||[]).map(m => `<a href="#graph" data-goto="${esc(m)}" data-kind="${esc(t.kinds[m])}">${esc(mapLabel(m, t.kinds[m]))}</a>`).join(" · ")}</p>
+  <p class="src">${t.refs.length ? t.refs.map(r => { const s = SRC[r.source]; return `<small>${esc(s.authors)} (${esc(s.date.slice(0,4))}). <a href="${esc(s.url)}">${esc(s.title)}</a>${r.locator ? ", " + esc(r.locator) : ""}${r.status === "verified" ? ` · <span class="ok">quote verified${r.pdf_page ? ", PDF p. " + r.pdf_page : ""}</span>` : ""}</small>`; }).join("") : `<small class="pend">No source yet: this term needs a citation.</small>`}</p></details>`).join("")}</div>`).join("");
+document.getElementById("gloss").addEventListener("click", e => {
+  const a = e.target.closest("[data-goto]"); if (!a) return; e.preventDefault();
+  goTo(a.dataset.goto, a.dataset.kind); document.getElementById("graph").scrollIntoView({behavior:"smooth"});
+});
+
 const COLS = [["title","Source"],["publisher","Publisher"],["kind","Kind"],["date","Date"],["claims","Claims"],["verified","Verified"],["cites","Cites"],["cited","Cited by"],["pdf","PDF"]];
 let sortKey = "claims", sortDir = -1;
 function table(){
