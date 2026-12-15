@@ -1,0 +1,47 @@
+id,label,type,region,chokepoint,degree,betweenness
+minerals,"Minerales críticos (galio, germanio, tierras raras)",resource,CN,True,3,0.0852
+eda,"Software EDA (Synopsys, Cadence)",company,US,True,2,0.0088
+asml,ASML,company,NL,True,5,0.2335
+equip_us_jp,"Equipos de EE. UU. y Japón (AMAT, Lam, KLA, TEL)",company,US/JP,False,3,0.1102
+euv,Litografía EUV,technology,,True,2,0.0349
+duv,Litografía DUV de inmersión,technology,,False,2,0.0232
+nvidia,Nvidia,company,US,False,3,0.0643
+hyperscalers,Hiperescaladores y laboratorios de IA de frontera,company,US,False,1,0.0
+tsmc,TSMC,company,TW,True,6,0.1995
+logic,Fabricación de lógica avanzada (≤7nm),technology,,True,2,0.0
+hbm_makers,"SK hynix, Samsung, Micron",company,KR/US,True,3,0.0625
+hbm,Memoria HBM,technology,,True,2,0.0145
+cowos,Empaquetado avanzado (CoWoS),technology,,True,4,0.0907
+accelerators,Aceleradores de IA (occidentales),technology,,False,4,0.1009
+huawei,Huawei (Ascend),company,CN,False,2,0.0223
+smic,SMIC,company,CN,False,6,0.2637
+cxmt,CXMT,company,CN,False,2,0.015
+ascend,Aceleradores Ascend,technology,CN,False,4,0.1058
+cn_labs,"Laboratorios chinos de IA (DeepSeek, Alibaba…)",company,CN,False,3,0.0387
+remote,Centros de datos en terceros países (acceso remoto),company,,False,3,0.0795
+us_gov,Gobierno de EE. UU. (Commerce/BIS),government,US,False,2,0.024
+nl_gov,Gobierno de Países Bajos,government,NL,False,2,0.0741
+cn_gov,Gobierno de China,government,CN,False,2,0.015
+us_controls,Controles de exportación de EE. UU. (2022→2026),policy,US,False,6,0.3074
+match_act,MATCH Act (propuesta),policy,US,False,1,0.0
+big_fund,Big Fund III (344 mil mill. CNY),policy,CN,False,3,0.0799
+cn_mineral_controls,Controles chinos sobre minerales,policy,CN,False,2,0.0233
+chips_act,CHIPS Act (EE. UU.),policy,US,False,2,0.0114
+v_ai_demand,Demanda de cómputo de IA,variable,,False,,
+v_west_compute,Cómputo de IA disponible (Occidente),variable,,False,,
+v_capability,Capacidad de modelos de IA,variable,,False,,
+v_vendor_revenue,"Ingresos de proveedores (Nvidia, TSMC, HBM)",variable,,False,,
+v_capacity_invest,"Inversión en capacidad (CoWoS, HBM, fabs)",variable,,False,,
+v_shortage,Escasez en cuellos de botella,variable,,False,,
+v_price,Precio y asignación de capacidad,variable,,False,,
+v_cn_compute,Cómputo de IA disponible para China,variable,,False,,
+v_threat,Percepción de amenaza en EE. UU.,variable,,False,,
+v_control_strength,Severidad de controles de exportación,variable,,False,,
+v_cn_substitution,Esfuerzo chino de sustitución doméstica,variable,,False,,
+v_cn_capability,"Capacidad doméstica china (SMIC, CXMT, equipos)",variable,,False,,
+v_west_china_rev,Ingresos occidentales desde China,variable,,False,,
+v_west_rnd,I+D de incumbentes occidentales,variable,,False,,
+v_workarounds,"Elusión (contrabando, acceso remoto, chips 'compliant')",variable,,False,,
+v_cn_retaliation,"Represalias chinas (minerales, tecnologías)",variable,,False,,
+v_efficiency,Eficiencia algorítmica,variable,,False,,
+v_gap,Brecha entre objetivo de EE. UU. y cómputo chino real,variable,,False,,

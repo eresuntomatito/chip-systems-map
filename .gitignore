@@ -1,0 +1,5 @@
+__pycache__/
+.DS_Store
+viz/content.html
+# Descomenta si publicas el repo y no puedes redistribuir los PDF de prensa:
+# sources/pdf/*.pdf

@@ -1,0 +1,324 @@
+@prefix cm: <https://example.org/chipmap/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+cm:minerals a cm:Resource ; rdfs:label "Minerales críticos (galio, germanio, tierras raras)" ; cm:chokepoint true .
+cm:eda a cm:Company ; rdfs:label "Software EDA (Synopsys, Cadence)" ; cm:chokepoint true .
+cm:asml a cm:Company ; rdfs:label "ASML" ; cm:chokepoint true .
+cm:equip_us_jp a cm:Company ; rdfs:label "Equipos de EE. UU. y Japón (AMAT, Lam, KLA, TEL)" .
+cm:euv a cm:Technology ; rdfs:label "Litografía EUV" ; cm:chokepoint true .
+cm:duv a cm:Technology ; rdfs:label "Litografía DUV de inmersión" .
+cm:nvidia a cm:Company ; rdfs:label "Nvidia" .
+cm:hyperscalers a cm:Company ; rdfs:label "Hiperescaladores y laboratorios de IA de frontera" .
+cm:tsmc a cm:Company ; rdfs:label "TSMC" ; cm:chokepoint true .
+cm:logic a cm:Technology ; rdfs:label "Fabricación de lógica avanzada (≤7nm)" ; cm:chokepoint true .
+cm:hbm_makers a cm:Company ; rdfs:label "SK hynix, Samsung, Micron" ; cm:chokepoint true .
+cm:hbm a cm:Technology ; rdfs:label "Memoria HBM" ; cm:chokepoint true .
+cm:cowos a cm:Technology ; rdfs:label "Empaquetado avanzado (CoWoS)" ; cm:chokepoint true .
+cm:accelerators a cm:Technology ; rdfs:label "Aceleradores de IA (occidentales)" .
+cm:huawei a cm:Company ; rdfs:label "Huawei (Ascend)" .
+cm:smic a cm:Company ; rdfs:label "SMIC" .
+cm:cxmt a cm:Company ; rdfs:label "CXMT" .
+cm:ascend a cm:Technology ; rdfs:label "Aceleradores Ascend" .
+cm:cn_labs a cm:Company ; rdfs:label "Laboratorios chinos de IA (DeepSeek, Alibaba…)" .
+cm:remote a cm:Company ; rdfs:label "Centros de datos en terceros países (acceso remoto)" .
+cm:us_gov a cm:Government ; rdfs:label "Gobierno de EE. UU. (Commerce/BIS)" .
+cm:nl_gov a cm:Government ; rdfs:label "Gobierno de Países Bajos" .
+cm:cn_gov a cm:Government ; rdfs:label "Gobierno de China" .
+cm:us_controls a cm:Policy ; rdfs:label "Controles de exportación de EE. UU. (2022→2026)" .
+cm:match_act a cm:Policy ; rdfs:label "MATCH Act (propuesta)" .
+cm:big_fund a cm:Policy ; rdfs:label "Big Fund III (344 mil mill. CNY)" .
+cm:cn_mineral_controls a cm:Policy ; rdfs:label "Controles chinos sobre minerales" .
+cm:chips_act a cm:Policy ; rdfs:label "CHIPS Act (EE. UU.)" .
+cm:v_ai_demand a cm:Variable ; rdfs:label "Demanda de cómputo de IA" .
+cm:v_west_compute a cm:Variable ; rdfs:label "Cómputo de IA disponible (Occidente)" .
+cm:v_capability a cm:Variable ; rdfs:label "Capacidad de modelos de IA" .
+cm:v_vendor_revenue a cm:Variable ; rdfs:label "Ingresos de proveedores (Nvidia, TSMC, HBM)" .
+cm:v_capacity_invest a cm:Variable ; rdfs:label "Inversión en capacidad (CoWoS, HBM, fabs)" .
+cm:v_shortage a cm:Variable ; rdfs:label "Escasez en cuellos de botella" .
+cm:v_price a cm:Variable ; rdfs:label "Precio y asignación de capacidad" .
+cm:v_cn_compute a cm:Variable ; rdfs:label "Cómputo de IA disponible para China" .
+cm:v_threat a cm:Variable ; rdfs:label "Percepción de amenaza en EE. UU." .
+cm:v_control_strength a cm:Variable ; rdfs:label "Severidad de controles de exportación" .
+cm:v_cn_substitution a cm:Variable ; rdfs:label "Esfuerzo chino de sustitución doméstica" .
+cm:v_cn_capability a cm:Variable ; rdfs:label "Capacidad doméstica china (SMIC, CXMT, equipos)" .
+cm:v_west_china_rev a cm:Variable ; rdfs:label "Ingresos occidentales desde China" .
+cm:v_west_rnd a cm:Variable ; rdfs:label "I+D de incumbentes occidentales" .
+cm:v_workarounds a cm:Variable ; rdfs:label "Elusión (contrabando, acceso remoto, chips 'compliant')" .
+cm:v_cn_retaliation a cm:Variable ; rdfs:label "Represalias chinas (minerales, tecnologías)" .
+cm:v_efficiency a cm:Variable ; rdfs:label "Eficiencia algorítmica" .
+cm:v_gap a cm:Variable ; rdfs:label "Brecha entre objetivo de EE. UU. y cómputo chino real" .
+
+cm:src_cset_2021_supply_chain a cm:Source ; dct:title "The Semiconductor Supply Chain: Assessing National Competitiveness" ; dct:publisher "CSET, Georgetown University" ; dct:date "2021-01" ; cm:url <https://cset.georgetown.edu/publication/the-semiconductor-supply-chain/> .
+cm:src_sia_bcg_2021_uncertain_era a cm:Source ; dct:title "Strengthening the Global Semiconductor Supply Chain in an Uncertain Era" ; dct:publisher "SIA & BCG" ; dct:date "2021-04" ; cm:url <https://www.semiconductors.org/strengthening-the-global-semiconductor-supply-chain-in-an-uncertain-era> .
+cm:src_sia_bcg_2024_emerging_resilience a cm:Source ; dct:title "Emerging Resilience in the Semiconductor Supply Chain" ; dct:publisher "SIA & BCG" ; dct:date "2024-05" ; cm:url <https://www.semiconductors.org/resources/emerging-resilience-in-the-semiconductor-supply-chain/> .
+cm:src_crs_r48642_export_controls a cm:Source ; dct:title "U.S. Export Controls and China: Advanced Semiconductors (R48642)" ; dct:publisher "Congressional Research Service" ; dct:date "2026-12" ; cm:url <https://www.everycrsreport.com/reports/R48642.html> .
+cm:src_carnegie_2025_rocks_vs_chips a cm:Source ; dct:title "Rocks vs. Chips (China's critical-mineral export controls)" ; dct:publisher "Carnegie Endowment for International Peace" ; dct:date "2025-02" ; cm:url <https://carnegieendowment.org/research/2025/02/rocks-vs-chips?lang=en> .
+cm:src_ui_2025_mineral_export_restrictions a cm:Source ; dct:title "China's Mineral Export Restrictions: Market Impacts and Implications" ; dct:publisher "Swedish Institute of International Affairs (UI) / National Board of Trade" ; dct:date "2025" ; cm:url <https://ui.se/globalassets/ui.se-eng/publications/other-publications/chinas-mineral-export-restrictions_market-impacts-and-implications_nkk_2025.pdf> .
+cm:src_spglobal_2026_minerals_pause a cm:Source ; dct:title "China extends pause on US minerals ban to January 2027" ; dct:publisher "S&P Global Commodity Insights" ; dct:date "2026-11-24" ; cm:url <https://www.spglobal.com/energy/en/news-research/latest-news/metals/112426-china-extends-pause-on-us-minerals-ban-to-january-2027> .
+cm:src_toms_2025_gallium_share a cm:Source ; dct:title "China suspends ban on rare earth exports to the U.S., but licensing controls remain" ; dct:publisher "Tom's Hardware" ; dct:date "2025-11" ; cm:url <https://www.tomshardware.com/tech-industry/china-suspends-ban-on-rare-earth-exports-to-us-but-licensing-remains> .
+cm:src_semianalysis_ascend_ramp a cm:Source ; dct:title "Huawei Ascend Production Ramp: Die Banks, TSMC Continued Production, HBM is the Bottleneck" ; dct:publisher "SemiAnalysis" ; dct:date "2025" ; cm:url <https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp> .
+cm:src_substrate_2026_china_compute a cm:Source ; dct:title "Where will China get its compute in 2026?" ; dct:publisher "The Substrate" ; dct:date "2026-03" ; cm:url <https://www.the-substrate.net/p/where-will-china-get-its-compute> .
+cm:src_comsoc_2026_huawei_barriers a cm:Source ; dct:title "Huawei's AI Challenge: Semiconductor Manufacturing Barriers to Competing With Nvidia Without TSMC or ASML" ; dct:publisher "IEEE ComSoc Technology Blog" ; dct:date "2026-11-28" ; cm:url <https://techblog.comsoc.org/2026/11/28/huaweis-ai-challenge-semiconductor-manufacturing-barriers-to-competing-with-nvidia-without-tsmc-or-asml/> .
+cm:src_semianalysis_cowos a cm:Source ; dct:title "AI Expansion Supply Chain Analysis (CoWoS)" ; dct:publisher "SemiAnalysis" ; dct:date "2023" ; cm:url <https://newsletter.semianalysis.com/p/ai-expansion-supply-chain-analysis> .
+cm:src_toms_2023_tsmc_cowos_shortage a cm:Source ; dct:title "TSMC: Shortage of Nvidia's AI GPUs to Persist for 1.5 Years" ; dct:publisher "Tom's Hardware" ; dct:date "2023-09" ; cm:url <https://www.tomshardware.com/news/tsmc-shortage-of-nvidias-ai-gpus-to-persist-for-15-years> .
+cm:src_futurum_advanced_packaging a cm:Source ; dct:title "Too Important to Ignore: Unpacking Advanced Packaging for AI Semiconductor" ; dct:publisher "Futurum Group" ; dct:date "2025" ; cm:url <https://futurumgroup.com/press-release/too-important-to-ignore-unpacking-advanced-packaging-for-ai-semiconductor/> .
+cm:src_digitimes_2026_cowos_cagr a cm:Source ; dct:title "CoWoS capacity emerges as AI bottleneck as TSMC's advanced packaging grows at 80% CAGR" ; dct:publisher "DIGITIMES Asia" ; dct:date "2026-04-10" ; cm:url <https://www.digitimes.com/news/a20260410VL204.html> .
+cm:src_taipeitimes_2026_match_act a cm:Source ; dct:title "Dutch government to resist US plans to further restrict ASML sales to China (MATCH Act)" ; dct:publisher "Taipei Times (Bloomberg)" ; dct:date "2026-11-27" ; cm:url <https://taipeitimes.com/News/biz/archives/2026/11/27/2003868456> .
+cm:src_rusi_2026_asml a cm:Source ; dct:title "Why the Netherlands Must Hold the Line on ASML" ; dct:publisher "RUSI" ; dct:date "2026" ; cm:url <https://www.rusi.org/explore-our-research/publications/commentary/why-netherlands-must-hold-line-asml> .
+cm:src_register_2023_dutch_duv a cm:Source ; dct:title "Netherlands joins US blockade of Chinese chip industry (DUV controls)" ; dct:publisher "The Register" ; dct:date "2023-03-10" ; cm:url <https://www.theregister.com/on-prem/2023/03/10/netherlands-joins-us-blockade-of-chinese-chip-industry/576876> .
+cm:src_reuters_2024_big_fund_iii a cm:Source ; dct:title "China sets up third fund with $47.5 billion to boost semiconductor sector" ; dct:publisher "Reuters (via AOL)" ; dct:date "2024-05-27" ; cm:url <https://www.aol.com/china-sets-third-fund-47-031106496.html> .
+cm:src_toms_2025_big_fund_spending a cm:Source ; dct:title "China starts Big Fund III spending: $47 billion for ecosystem and fab tools" ; dct:publisher "Tom's Hardware (citing Nikkei)" ; dct:date "2025-01" ; cm:url <https://www.tomshardware.com/tech-industry/china-starts-big-fund-iii-spending-usd47-billion-for-ecosystem-and-fab-tools> .
+cm:src_techcrunch_2026_remote_access_rule a cm:Source ; dct:title "US tightens AI chip export controls to deter Chinese companies from accessing compute remotely" ; dct:publisher "TechCrunch" ; dct:date "2026-11-16" ; cm:url <https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/> .
+cm:src_cnbc_2026_nvidia_halts_china a cm:Source ; dct:title "Nvidia halts China shipments of AI chips that comply with U.S. export rules, sources say" ; dct:publisher "CNBC (Reuters)" ; dct:date "2026-12-15" ; cm:url <https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html> .
+cm:src_washtimes_2026_uscc a cm:Source ; dct:title "China's AI constrained by U.S. export controls (on the 2026 USCC annual report)" ; dct:publisher "Washington Times" ; dct:date "2026-11-25" ; cm:url <https://www.washingtontimes.com/news/2026/nov/25/chinas-ai-constrained-us-export-controls/> .
+cm:src_rand_2025_rise_of_deepseek a cm:Source ; dct:title "The Rise of DeepSeek: What the Headlines Miss" ; dct:publisher "RAND" ; dct:date "2025-01" ; cm:url <https://www.rand.org/pubs/commentary/2025/01/the-rise-of-deepseek-what-the-headlines-miss.html> .
+cm:src_rand_2025_smarter_controls a cm:Source ; dct:title "DeepSeek's Lesson: America Needs Smarter Export Controls" ; dct:publisher "RAND" ; dct:date "2025-02" ; cm:url <https://www.rand.org/pubs/commentary/2025/02/deepseeks-lesson-america-needs-smarter-export-controls.html> .
+cm:src_brookings_2025_deepseek_limits a cm:Source ; dct:title "DeepSeek shows the limits of US export controls on AI chips" ; dct:publisher "Brookings" ; dct:date "2025-01-29" ; cm:url <https://www.brookings.edu/articles/deepseek-shows-the-limits-of-us-export-controls-on-ai-chips> .
+cm:src_csis_2025_deepseek_deep_dive a cm:Source ; dct:title "DeepSeek: A Deep Dive (testimony)" ; dct:publisher "CSIS" ; dct:date "2025-04" ; cm:url <https://www.csis.org/analysis/deepseek-deep-dive> .
+cm:src_benzinga_2026_asml_match a cm:Source ; dct:title "ASML caught in US-China chip battle as Netherlands vows to resist proposed export curbs" ; dct:publisher "Benzinga (via Webull)" ; dct:date "2026-12" ; cm:url <https://www.webull.com/news/15994842051535872> .
+cm:src_wccftech_cowos_price a cm:Source ; dct:title "TSMC CoWoS price hike of up to 20% discussed" ; dct:publisher "Wccftech" ; dct:date "2026" ; cm:url <https://wccftech.com/tsmc-cowos-price-hike-20-percent-ai-gpu-asic-demand/amp/> .
+cm:src_farrell_newman_2019 a cm:Source ; dct:title "Weaponized Interdependence: How Global Economic Networks Shape State Coercion" ; dct:publisher "International Security 44(1)" ; dct:date "2019" ; cm:url <https://doi.org/10.1162/isec_a_00351> .
+
+cm:minerals cm:supplies cm:equip_us_jp .
+cm:e1 a cm:Claim ; cm:subject cm:minerals ; cm:predicate cm:supplies ; cm:object cm:equip_us_jp ;
+    cm:supportedBy cm:src_carnegie_2025_rocks_vs_chips .
+cm:minerals cm:supplies cm:asml .
+cm:e2 a cm:Claim ; cm:subject cm:minerals ; cm:predicate cm:supplies ; cm:object cm:asml ;
+    cm:supportedBy cm:src_rusi_2026_asml .
+cm:asml cm:produces cm:euv .
+cm:e3 a cm:Claim ; cm:subject cm:asml ; cm:predicate cm:produces ; cm:object cm:euv ;
+    cm:supportedBy cm:src_benzinga_2026_asml_match .
+cm:asml cm:produces cm:duv .
+cm:e4 a cm:Claim ; cm:subject cm:asml ; cm:predicate cm:produces ; cm:object cm:duv ;
+    cm:supportedBy cm:src_register_2023_dutch_duv .
+cm:euv cm:enables cm:tsmc .
+cm:e5 a cm:Claim ; cm:subject cm:euv ; cm:predicate cm:enables ; cm:object cm:tsmc ;
+    cm:supportedBy cm:src_cset_2021_supply_chain .
+cm:equip_us_jp cm:supplies cm:tsmc .
+cm:e6 a cm:Claim ; cm:subject cm:equip_us_jp ; cm:predicate cm:supplies ; cm:object cm:tsmc ;
+    cm:supportedBy cm:src_cset_2021_supply_chain .
+cm:duv cm:enables cm:smic .
+cm:e7 a cm:Claim ; cm:subject cm:duv ; cm:predicate cm:enables ; cm:object cm:smic ;
+    cm:supportedBy cm:src_comsoc_2026_huawei_barriers .
+cm:equip_us_jp cm:supplies cm:smic .
+cm:e8 a cm:Claim ; cm:subject cm:equip_us_jp ; cm:predicate cm:supplies ; cm:object cm:smic ;
+    cm:supportedBy cm:src_crs_r48642_export_controls .
+cm:eda cm:enables cm:nvidia .
+cm:e9 a cm:Claim ; cm:subject cm:eda ; cm:predicate cm:enables ; cm:object cm:nvidia ;
+    cm:supportedBy cm:src_cset_2021_supply_chain .
+cm:eda cm:enables cm:huawei .
+cm:e10 a cm:Claim ; cm:subject cm:eda ; cm:predicate cm:enables ; cm:object cm:huawei ;
+    cm:supportedBy cm:src_crs_r48642_export_controls .
+cm:nvidia cm:designs_for cm:tsmc .
+cm:e11 a cm:Claim ; cm:subject cm:nvidia ; cm:predicate cm:designs_for ; cm:object cm:tsmc ;
+    cm:supportedBy cm:src_digitimes_2026_cowos_cagr .
+cm:tsmc cm:produces cm:logic .
+cm:e12 a cm:Claim ; cm:subject cm:tsmc ; cm:predicate cm:produces ; cm:object cm:logic ;
+    cm:supportedBy cm:src_sia_bcg_2024_emerging_resilience .
+cm:tsmc cm:produces cm:cowos .
+cm:e13 a cm:Claim ; cm:subject cm:tsmc ; cm:predicate cm:produces ; cm:object cm:cowos ;
+    cm:supportedBy cm:src_futurum_advanced_packaging .
+cm:hbm_makers cm:produces cm:hbm .
+cm:e14 a cm:Claim ; cm:subject cm:hbm_makers ; cm:predicate cm:produces ; cm:object cm:hbm ;
+    cm:supportedBy cm:src_semianalysis_cowos .
+cm:logic cm:input_to cm:cowos .
+cm:e15 a cm:Claim ; cm:subject cm:logic ; cm:predicate cm:input_to ; cm:object cm:cowos ;
+    cm:supportedBy cm:src_semianalysis_cowos .
+cm:hbm cm:input_to cm:cowos .
+cm:e16 a cm:Claim ; cm:subject cm:hbm ; cm:predicate cm:input_to ; cm:object cm:cowos ;
+    cm:supportedBy cm:src_semianalysis_cowos .
+cm:cowos cm:produces cm:accelerators .
+cm:e17 a cm:Claim ; cm:subject cm:cowos ; cm:predicate cm:produces ; cm:object cm:accelerators ;
+    cm:supportedBy cm:src_toms_2023_tsmc_cowos_shortage .
+cm:accelerators cm:supplies cm:hyperscalers .
+cm:e18 a cm:Claim ; cm:subject cm:accelerators ; cm:predicate cm:supplies ; cm:object cm:hyperscalers ;
+    cm:supportedBy cm:src_rand_2025_smarter_controls .
+cm:accelerators cm:supplies cm:remote .
+cm:e19 a cm:Claim ; cm:subject cm:accelerators ; cm:predicate cm:supplies ; cm:object cm:remote ;
+    cm:supportedBy cm:src_crs_r48642_export_controls .
+cm:remote cm:supplies cm:cn_labs .
+cm:e20 a cm:Claim ; cm:subject cm:remote ; cm:predicate cm:supplies ; cm:object cm:cn_labs ;
+    cm:supportedBy cm:src_techcrunch_2026_remote_access_rule .
+cm:accelerators cm:supplies cm:cn_labs .
+cm:e21 a cm:Claim ; cm:subject cm:accelerators ; cm:predicate cm:supplies ; cm:object cm:cn_labs ;
+    cm:supportedBy cm:src_cnbc_2026_nvidia_halts_china .
+cm:huawei cm:designs_for cm:smic .
+cm:e22 a cm:Claim ; cm:subject cm:huawei ; cm:predicate cm:designs_for ; cm:object cm:smic ;
+    cm:supportedBy cm:src_semianalysis_ascend_ramp .
+cm:smic cm:produces cm:ascend .
+cm:e23 a cm:Claim ; cm:subject cm:smic ; cm:predicate cm:produces ; cm:object cm:ascend ;
+    cm:supportedBy cm:src_semianalysis_ascend_ramp .
+cm:cxmt cm:input_to cm:ascend .
+cm:e24 a cm:Claim ; cm:subject cm:cxmt ; cm:predicate cm:input_to ; cm:object cm:ascend ;
+    cm:supportedBy cm:src_semianalysis_ascend_ramp ;
+    cm:supportedBy cm:src_comsoc_2026_huawei_barriers .
+cm:hbm_makers cm:input_to cm:ascend .
+cm:e25 a cm:Claim ; cm:subject cm:hbm_makers ; cm:predicate cm:input_to ; cm:object cm:ascend ;
+    cm:supportedBy cm:src_semianalysis_ascend_ramp .
+cm:ascend cm:supplies cm:cn_labs .
+cm:e26 a cm:Claim ; cm:subject cm:ascend ; cm:predicate cm:supplies ; cm:object cm:cn_labs ;
+    cm:supportedBy cm:src_substrate_2026_china_compute .
+cm:us_gov cm:enacts cm:us_controls .
+cm:e27 a cm:Claim ; cm:subject cm:us_gov ; cm:predicate cm:enacts ; cm:object cm:us_controls ;
+    cm:supportedBy cm:src_crs_r48642_export_controls .
+cm:us_controls cm:restricts cm:asml .
+cm:e28 a cm:Claim ; cm:subject cm:us_controls ; cm:predicate cm:restricts ; cm:object cm:asml ;
+    cm:supportedBy cm:src_register_2023_dutch_duv .
+cm:us_controls cm:restricts cm:smic .
+cm:e29 a cm:Claim ; cm:subject cm:us_controls ; cm:predicate cm:restricts ; cm:object cm:smic ;
+    cm:supportedBy cm:src_crs_r48642_export_controls .
+cm:us_controls cm:restricts cm:nvidia .
+cm:e30 a cm:Claim ; cm:subject cm:us_controls ; cm:predicate cm:restricts ; cm:object cm:nvidia ;
+    cm:supportedBy cm:src_csis_2025_deepseek_deep_dive .
+cm:us_controls cm:restricts cm:hbm_makers .
+cm:e31 a cm:Claim ; cm:subject cm:us_controls ; cm:predicate cm:restricts ; cm:object cm:hbm_makers ;
+    cm:supportedBy cm:src_crs_r48642_export_controls .
+cm:us_controls cm:restricts cm:remote .
+cm:e32 a cm:Claim ; cm:subject cm:us_controls ; cm:predicate cm:restricts ; cm:object cm:remote ;
+    cm:supportedBy cm:src_techcrunch_2026_remote_access_rule .
+cm:nl_gov cm:licenses cm:asml .
+cm:e33 a cm:Claim ; cm:subject cm:nl_gov ; cm:predicate cm:licenses ; cm:object cm:asml ;
+    cm:supportedBy cm:src_taipeitimes_2026_match_act .
+cm:match_act cm:pressures cm:nl_gov .
+cm:e34 a cm:Claim ; cm:subject cm:match_act ; cm:predicate cm:pressures ; cm:object cm:nl_gov ;
+    cm:supportedBy cm:src_taipeitimes_2026_match_act .
+cm:cn_gov cm:funds cm:big_fund .
+cm:e35 a cm:Claim ; cm:subject cm:cn_gov ; cm:predicate cm:funds ; cm:object cm:big_fund ;
+    cm:supportedBy cm:src_reuters_2024_big_fund_iii .
+cm:big_fund cm:funds cm:smic .
+cm:e36 a cm:Claim ; cm:subject cm:big_fund ; cm:predicate cm:funds ; cm:object cm:smic ;
+    cm:supportedBy cm:src_reuters_2024_big_fund_iii .
+cm:big_fund cm:funds cm:cxmt .
+cm:e37 a cm:Claim ; cm:subject cm:big_fund ; cm:predicate cm:funds ; cm:object cm:cxmt ;
+    cm:supportedBy cm:src_reuters_2024_big_fund_iii .
+cm:cn_gov cm:enacts cm:cn_mineral_controls .
+cm:e38 a cm:Claim ; cm:subject cm:cn_gov ; cm:predicate cm:enacts ; cm:object cm:cn_mineral_controls ;
+    cm:supportedBy cm:src_spglobal_2026_minerals_pause .
+cm:cn_mineral_controls cm:restricts cm:minerals .
+cm:e39 a cm:Claim ; cm:subject cm:cn_mineral_controls ; cm:predicate cm:restricts ; cm:object cm:minerals ;
+    cm:supportedBy cm:src_ui_2025_mineral_export_restrictions .
+cm:us_gov cm:enacts cm:chips_act .
+cm:e40 a cm:Claim ; cm:subject cm:us_gov ; cm:predicate cm:enacts ; cm:object cm:chips_act ;
+    cm:supportedBy cm:src_sia_bcg_2024_emerging_resilience .
+cm:chips_act cm:funds cm:tsmc .
+cm:e41 a cm:Claim ; cm:subject cm:chips_act ; cm:predicate cm:funds ; cm:object cm:tsmc ;
+    cm:supportedBy cm:src_sia_bcg_2024_emerging_resilience .
+cm:v_ai_demand cm:increases cm:v_vendor_revenue .
+cm:c1 a cm:Claim ; cm:subject cm:v_ai_demand ; cm:predicate cm:increases ; cm:object cm:v_vendor_revenue ;
+    cm:supportedBy cm:src_toms_2023_tsmc_cowos_shortage .
+cm:v_vendor_revenue cm:increases cm:v_capacity_invest .
+cm:c2 a cm:Claim ; cm:subject cm:v_vendor_revenue ; cm:predicate cm:increases ; cm:object cm:v_capacity_invest ;
+    cm:supportedBy cm:src_digitimes_2026_cowos_cagr .
+cm:v_capacity_invest cm:increases cm:v_west_compute .
+cm:c3 a cm:Claim ; cm:subject cm:v_capacity_invest ; cm:predicate cm:increases ; cm:object cm:v_west_compute ;
+    cm:supportedBy cm:src_wccftech_cowos_price .
+cm:v_west_compute cm:increases cm:v_capability .
+cm:c4 a cm:Claim ; cm:subject cm:v_west_compute ; cm:predicate cm:increases ; cm:object cm:v_capability ;
+    cm:supportedBy cm:src_rand_2025_rise_of_deepseek .
+cm:v_capability cm:increases cm:v_ai_demand .
+cm:c5 a cm:Claim ; cm:subject cm:v_capability ; cm:predicate cm:increases ; cm:object cm:v_ai_demand ;
+    cm:supportedBy cm:src_rand_2025_smarter_controls .
+cm:v_ai_demand cm:increases cm:v_shortage .
+cm:c6 a cm:Claim ; cm:subject cm:v_ai_demand ; cm:predicate cm:increases ; cm:object cm:v_shortage ;
+    cm:supportedBy cm:src_toms_2023_tsmc_cowos_shortage .
+cm:v_capacity_invest cm:decreases cm:v_shortage .
+cm:c7 a cm:Claim ; cm:subject cm:v_capacity_invest ; cm:predicate cm:decreases ; cm:object cm:v_shortage ;
+    cm:supportedBy cm:src_toms_2023_tsmc_cowos_shortage .
+cm:v_shortage cm:increases cm:v_price .
+cm:c8 a cm:Claim ; cm:subject cm:v_shortage ; cm:predicate cm:increases ; cm:object cm:v_price ;
+    cm:supportedBy cm:src_wccftech_cowos_price .
+cm:v_price cm:decreases cm:v_ai_demand .
+cm:c9 a cm:Claim ; cm:subject cm:v_price ; cm:predicate cm:decreases ; cm:object cm:v_ai_demand ;
+    cm:supportedBy cm:src_futurum_advanced_packaging .
+cm:v_price cm:increases cm:v_vendor_revenue .
+cm:c10 a cm:Claim ; cm:subject cm:v_price ; cm:predicate cm:increases ; cm:object cm:v_vendor_revenue ;
+    cm:supportedBy cm:src_futurum_advanced_packaging .
+cm:v_control_strength cm:decreases cm:v_cn_compute .
+cm:c11 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:decreases ; cm:object cm:v_cn_compute ;
+    cm:supportedBy cm:src_washtimes_2026_uscc .
+cm:v_control_strength cm:increases cm:v_cn_substitution .
+cm:c12 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:increases ; cm:object cm:v_cn_substitution ;
+    cm:supportedBy cm:src_reuters_2024_big_fund_iii ;
+    cm:supportedBy cm:src_benzinga_2026_asml_match .
+cm:v_cn_substitution cm:increases cm:v_cn_capability .
+cm:c13 a cm:Claim ; cm:subject cm:v_cn_substitution ; cm:predicate cm:increases ; cm:object cm:v_cn_capability ;
+    cm:supportedBy cm:src_semianalysis_ascend_ramp .
+cm:v_cn_capability cm:increases cm:v_cn_compute .
+cm:c14 a cm:Claim ; cm:subject cm:v_cn_capability ; cm:predicate cm:increases ; cm:object cm:v_cn_compute ;
+    cm:supportedBy cm:src_substrate_2026_china_compute .
+cm:v_cn_capability cm:increases cm:v_threat .
+cm:c15 a cm:Claim ; cm:subject cm:v_cn_capability ; cm:predicate cm:increases ; cm:object cm:v_threat ;
+    cm:supportedBy cm:src_rand_2025_smarter_controls .
+cm:v_threat cm:increases cm:v_control_strength .
+cm:c16 a cm:Claim ; cm:subject cm:v_threat ; cm:predicate cm:increases ; cm:object cm:v_control_strength ;
+    cm:supportedBy cm:src_crs_r48642_export_controls .
+cm:v_control_strength cm:decreases cm:v_west_china_rev .
+cm:c17 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:decreases ; cm:object cm:v_west_china_rev ;
+    cm:supportedBy cm:src_brookings_2025_deepseek_limits .
+cm:v_west_china_rev cm:increases cm:v_west_rnd .
+cm:c18 a cm:Claim ; cm:subject cm:v_west_china_rev ; cm:predicate cm:increases ; cm:object cm:v_west_rnd ;
+    cm:supportedBy cm:src_rusi_2026_asml .
+cm:v_west_china_rev cm:decreases cm:v_cn_substitution .
+cm:c19 a cm:Claim ; cm:subject cm:v_west_china_rev ; cm:predicate cm:decreases ; cm:object cm:v_cn_substitution ;
+    cm:supportedBy cm:src_benzinga_2026_asml_match .
+cm:v_control_strength cm:increases cm:v_workarounds .
+cm:c20 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:increases ; cm:object cm:v_workarounds ;
+    cm:supportedBy cm:src_crs_r48642_export_controls .
+cm:v_workarounds cm:increases cm:v_cn_compute .
+cm:c21 a cm:Claim ; cm:subject cm:v_workarounds ; cm:predicate cm:increases ; cm:object cm:v_cn_compute ;
+    cm:supportedBy cm:src_csis_2025_deepseek_deep_dive .
+cm:v_cn_compute cm:increases cm:v_gap .
+cm:c22 a cm:Claim ; cm:subject cm:v_cn_compute ; cm:predicate cm:increases ; cm:object cm:v_gap ;
+    cm:supportedBy cm:src_techcrunch_2026_remote_access_rule .
+cm:v_gap cm:increases cm:v_control_strength .
+cm:c23 a cm:Claim ; cm:subject cm:v_gap ; cm:predicate cm:increases ; cm:object cm:v_control_strength ;
+    cm:supportedBy cm:src_techcrunch_2026_remote_access_rule .
+cm:v_control_strength cm:increases cm:v_cn_retaliation .
+cm:c24 a cm:Claim ; cm:subject cm:v_control_strength ; cm:predicate cm:increases ; cm:object cm:v_cn_retaliation ;
+    cm:supportedBy cm:src_carnegie_2025_rocks_vs_chips ;
+    cm:supportedBy cm:src_ui_2025_mineral_export_restrictions .
+cm:v_cn_retaliation cm:increases cm:v_threat .
+cm:c25 a cm:Claim ; cm:subject cm:v_cn_retaliation ; cm:predicate cm:increases ; cm:object cm:v_threat ;
+    cm:supportedBy cm:src_washtimes_2026_uscc .
+cm:v_cn_compute cm:decreases cm:v_efficiency .
+cm:c26 a cm:Claim ; cm:subject cm:v_cn_compute ; cm:predicate cm:decreases ; cm:object cm:v_efficiency ;
+    cm:supportedBy cm:src_brookings_2025_deepseek_limits ;
+    cm:supportedBy cm:src_rand_2025_smarter_controls .
+cm:v_efficiency cm:increases cm:v_capability .
+cm:c27 a cm:Claim ; cm:subject cm:v_efficiency ; cm:predicate cm:increases ; cm:object cm:v_capability ;
+    cm:supportedBy cm:src_rand_2025_rise_of_deepseek .
+cm:loop_R1 a cm:FeedbackLoop ; rdfs:label "Volante de la demanda de IA" ; cm:loopType "R" ;
+    cm:hasLink cm:c1 ;
+    cm:hasLink cm:c2 ;
+    cm:hasLink cm:c3 ;
+    cm:hasLink cm:c4 ;
+    cm:hasLink cm:c5 .
+cm:loop_B1 a cm:FeedbackLoop ; rdfs:label "Cuello de botella del empaquetado" ; cm:loopType "B" ;
+    cm:hasLink cm:c6 ;
+    cm:hasLink cm:c8 ;
+    cm:hasLink cm:c9 .
+cm:loop_R2 a cm:FeedbackLoop ; rdfs:label "Espiral de sustitución" ; cm:loopType "R" ;
+    cm:hasLink cm:c12 ;
+    cm:hasLink cm:c13 ;
+    cm:hasLink cm:c15 ;
+    cm:hasLink cm:c16 .
+cm:loop_R3 a cm:FeedbackLoop ; rdfs:label "Erosión de ingresos de incumbentes" ; cm:loopType "R" ;
+    cm:hasLink cm:c17 ;
+    cm:hasLink cm:c19 ;
+    cm:hasLink cm:c13 ;
+    cm:hasLink cm:c15 ;
+    cm:hasLink cm:c16 .
+cm:loop_B2 a cm:FeedbackLoop ; rdfs:label "Cerrar las fugas" ; cm:loopType "B" ;
+    cm:hasLink cm:c23 ;
+    cm:hasLink cm:c11 ;
+    cm:hasLink cm:c22 .
+cm:loop_R5 a cm:FeedbackLoop ; rdfs:label "Gato y ratón" ; cm:loopType "R" ;
+    cm:hasLink cm:c20 ;
+    cm:hasLink cm:c21 ;
+    cm:hasLink cm:c22 ;
+    cm:hasLink cm:c23 .
+cm:loop_R4 a cm:FeedbackLoop ; rdfs:label "Ojo por ojo: chips contra minerales" ; cm:loopType "R" ;
+    cm:hasLink cm:c24 ;
+    cm:hasLink cm:c25 ;
+    cm:hasLink cm:c16 .

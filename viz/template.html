@@ -1,0 +1,310 @@
+<title>Mapa de chips e IA</title>
+<meta name="claude:search" content="Mapa de sistemas interactivo de la cadena global de semiconductores para IA: actores, cuellos de botella, controles de exportación y ciclos de retroalimentación. Se explora como un grafo de conocimiento: cada nodo y flecha muestra su evidencia, la fuente y la consulta equivalente en Cypher y SPARQL. Fondo azul profundo con nodos en celeste, menta y rosa.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0e2e4f;--line:#21466e;--ink:#f4f8fc;--mute:#a9c1d9;--sky:#8fd3ff;--pink:#ff5c8a;--mint:#6ee7c8;--lav:#c9b6ff;--rose:#ffc2d4;--gov:#ffffff;--var:#c4d6e8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;max-width:22ch}
+h2{font-weight:600;font-size:22px;margin:0 0 12px}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+.lede{color:var(--mute);font-size:17px}
+a{color:var(--sky)}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--sky)}
+button[aria-pressed=true]{background:var(--sky);color:var(--bg);border-color:var(--sky);font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.bar .grow{flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{padding:6px 12px;min-height:36px;font-size:14px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#graph{position:relative;height:min(74vh,720px);min-height:460px;background:radial-gradient(ellipse at 50% 40%,#123a63 0%,var(--bg) 70%)}
+#graph svg{width:100%;height:100%;display:block;touch-action:none}
+#graph .hint{position:absolute;left:16px;bottom:12px;font-size:13px;color:var(--mute);pointer-events:none}
+#panel{background:var(--bg2);border-left:1px solid var(--line);padding:20px;overflow:auto;height:min(74vh,720px);min-height:460px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin:0 4px 6px 0}
+.tag.hot{border-color:var(--pink);color:var(--pink)}
+.ev{border-left:2px solid var(--line);padding:4px 0 4px 12px;margin:8px 0;font-size:15px}
+.ev small{display:block;color:var(--mute);font-size:13px}
+.conf-high{border-color:var(--mint)}.conf-medium{border-color:var(--sky)}.conf-low{border-color:var(--pink)}
+pre{background:#071a2e;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre;margin:6px 0 12px;color:#d6e8f8}
+.qhead{display:flex;justify-content:space-between;align-items:center}
+.qhead button{min-height:32px;padding:4px 12px;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.src{font-size:15px;margin:0 0 10px;padding-left:22px;position:relative}
+.src b{font-weight:600}
+.src .st{position:absolute;left:0;top:1px;font-size:13px}
+.ok{color:var(--mint)}.pend{color:var(--pink)}
+.big{font-size:44px;font-weight:300;line-height:1}
+.stat{border-top:1px solid var(--line);padding-top:10px}
+.stat span{color:var(--mute);font-size:14px}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.node text{fill:var(--ink);font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.node circle{cursor:pointer;stroke:var(--bg);stroke-width:2}
+.node.choke circle{stroke:var(--pink);stroke-width:3}
+.link{fill:none;stroke-width:1.6;cursor:pointer}
+.dim{opacity:.12}
+.hit circle{stroke:var(--pink)!important;stroke-width:4!important}
+.sel circle{stroke:#fff!important;stroke-width:4!important}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}#panel{border-left:0;border-top:1px solid var(--line);height:auto;min-height:0}#graph{height:62vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band"><div class="wrap">
+  <h1>La IA corre sobre media docena de cuellos de botella</h1>
+  <p class="lede">EUV, lógica avanzada, HBM, empaquetado CoWoS y minerales críticos: pocos actores controlan cada paso, y los gobiernos los usan como palanca. Explora quién depende de quién, qué ciclos empujan el sistema y en qué fuente se apoya cada afirmación.</p>
+  <div class="bar" role="toolbar" aria-label="Vista">
+    <button id="v-structure" aria-pressed="true">Estructura</button>
+    <button id="v-causal" aria-pressed="false">Ciclos causales</button>
+    <div class="grow"><input id="q" type="search" placeholder="Buscar actor o tecnología…" aria-label="Buscar"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</div></header>
+
+<section class="stage">
+  <div id="graph"><svg id="svg" role="img" aria-label="Grafo del ecosistema"></svg><div class="hint" id="hint">Arrastra para mover · rueda o pellizco para acercar · toca un nodo o flecha</div></div>
+  <aside id="panel" aria-live="polite"></aside>
+</section>
+
+<section class="band"><div class="wrap">
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<section class="band"><div class="wrap cols" id="bottom"></div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const DATA = /*__DATA__*/null;
+const G = DATA.graph, M = DATA.metrics, PDFS = new Set(DATA.pdfs);
+const SRC = Object.fromEntries(DATA.sources.map(s => [s.id, s]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const short = l => l.split(" (")[0];
+const NODE = Object.fromEntries(G.nodes.map(n => [n.id, n]));
+const COLOR = {company:"var(--sky)", technology:"var(--mint)", resource:"var(--lav)", policy:"var(--rose)", government:"var(--gov)", variable:"var(--var)"};
+const TYPE_ES = {company:"Empresa", technology:"Tecnología / capacidad", resource:"Recurso", policy:"Política", government:"Gobierno", variable:"Variable causal"};
+const REL_ES = {supplies:"provee a", produces:"produce", enables:"habilita a", input_to:"es insumo de", designs_for:"diseña para (fabrica)", restricts:"restringe", enacts:"emite", funds:"financia", licenses:"otorga licencias a", pressures:"presiona a"};
+const FLOW = ["supplies","produces","enables","input_to","funds"];
+const COL = {minerals:0,eda:0,cn_mineral_controls:0, asml:1,equip_us_jp:1,nl_gov:1,match_act:1, euv:2,duv:2,nvidia:2,huawei:2,big_fund:2,cn_gov:2, tsmc:3,smic:3,hbm_makers:3,cxmt:3,chips_act:3,us_gov:3, logic:4,hbm:4,cowos:4,us_controls:4, accelerators:5,ascend:5, hyperscalers:6,remote:6,cn_labs:6};
+const CN = new Set(["CN"]);
+
+let view = "structure", selected = null, active = null; // active = loop o restricción resaltada
+const svg = d3.select("#svg"), root = svg.append("g");
+svg.append("defs").html(["sky","pink","mute"].map(c => `<marker id="a-${c}" viewBox="0 -5 10 10" refX="10" refY="0" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,-4L10,0L0,4" fill="${c==="mute"?"#5f7f9f":"var(--"+c+")"}"/></marker>`).join(""));
+const zoom = d3.zoom().scaleExtent([.3, 3]).on("zoom", e => root.attr("transform", e.transform));
+svg.call(zoom);
+let sim;
+
+function linksFor(v){
+  return v === "structure"
+    ? G.edges.map(e => ({...e, kind:"s"}))
+    : G.causal.map(e => ({...e, kind:"c"}));
+}
+function nodesFor(v){ return G.nodes.filter(n => v === "structure" ? n.type !== "variable" : n.type === "variable"); }
+function linkColor(l){
+  if (l.kind === "c") return l.polarity === "+" ? "var(--sky)" : "var(--pink)";
+  return ["restricts","pressures"].includes(l.rel) ? "var(--pink)" : FLOW.includes(l.rel) ? "var(--sky)" : "#5f7f9f";
+}
+function marker(l){ const c = linkColor(l); return `url(#a-${c.includes("pink")?"pink":c.includes("sky")?"sky":"mute"})`; }
+
+function draw(){
+  const box = document.getElementById("graph"), W = box.clientWidth, H = box.clientHeight;
+  root.selectAll("*").remove();
+  const nodes = nodesFor(view).map(n => ({...n}));
+  const links = linksFor(view).map(l => ({...l, source:l.from, target:l.to}));
+  const deg = {}; links.forEach(l => { deg[l.from] = (deg[l.from]||0)+1; deg[l.to] = (deg[l.to]||0)+1; });
+  const r = n => view === "structure" ? 7 + Math.sqrt((M[n.id]?.betweenness||0)*900) : 9 + (deg[n.id]||0)*1.2;
+
+  const lg = root.append("g").selectAll("g").data(links).join("g").attr("class","lk");
+  const path = lg.append("path").attr("class","link").attr("stroke", linkColor).attr("marker-end", marker)
+    .attr("stroke-dasharray", l => (l.kind==="c" && l.polarity==="-") || l.rel==="restricts" ? "5 4" : l.rel==="funds" ? "2 3" : null)
+    .attr("stroke-width", l => l.contested ? 1.2 : 1.6);
+  const hitpath = lg.append("path").attr("stroke","transparent").attr("stroke-width",14).attr("fill","none").style("cursor","pointer")
+    .on("click", (e,l) => { e.stopPropagation(); select({edge:l.id}); });
+  const pol = view === "causal" ? lg.append("text").attr("fill", linkColor).attr("font-size",15).attr("font-weight",700).attr("text-anchor","middle").text(l => l.polarity === "+" ? "+" : "−") : null;
+  const dl = view === "causal" ? lg.filter(l => l.delay).append("text").attr("fill","var(--mute)").attr("font-size",11).attr("text-anchor","middle").text("‖ retraso") : null;
+
+  const ng = root.append("g").selectAll("g").data(nodes).join("g")
+    .attr("class", n => "node" + (n.chokepoint ? " choke" : ""))
+    .on("click", (e,n) => { e.stopPropagation(); select({node:n.id}); })
+    .call(d3.drag().on("start",(e,d)=>{ if(!e.active) sim.alphaTarget(.2).restart(); d.fx=d.x; d.fy=d.y; })
+      .on("drag",(e,d)=>{ d.fx=e.x; d.fy=e.y; }).on("end",(e,d)=>{ if(!e.active) sim.alphaTarget(0); }));
+  ng.append("circle").attr("r", r).attr("fill", n => COLOR[n.type]);
+  ng.append("text").attr("x", n => r(n) + 5).attr("y", 4).text(n => short(n.label));
+  ng.append("title").text(n => n.label);
+
+  sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id(d => d.id).distance(view==="structure"?70:140).strength(.35))
+    .force("charge", d3.forceManyBody().strength(view==="structure"?-320:-900))
+    .force("collide", d3.forceCollide().radius(n => r(n) + 26));
+  if (view === "structure") {
+    sim.force("x", d3.forceX(n => 60 + (COL[n.id] ?? 3) / 6 * (W - 200)).strength(.55))
+       .force("y", d3.forceY(n => n.type==="policy"||n.type==="government" ? H*(n.region==="CN"?.9:.1) : CN.has(n.region) ? H*.72 : n.region ? H*.32 : H*.5).strength(.25));
+  } else {
+    sim.force("center", d3.forceCenter(W/2, H/2)).force("x", d3.forceX(W/2).strength(.04)).force("y", d3.forceY(H/2).strength(.06));
+  }
+  const geo = l => {
+    const s = l.source, t = l.target, dx = t.x - s.x, dy = t.y - s.y, d = Math.hypot(dx,dy) || 1;
+    const rt = r(t) + 3, ex = t.x - dx/d*rt, ey = t.y - dy/d*rt;
+    const bend = view === "causal" ? .18 : .06, mx = (s.x+ex)/2 - dy*bend, my = (s.y+ey)/2 + dx*bend;
+    return {d:`M${s.x},${s.y}Q${mx},${my} ${ex},${ey}`, mx:(s.x+2*mx+ex)/4, my:(s.y+2*my+ey)/4};
+  };
+  sim.on("tick", () => {
+    path.attr("d", l => geo(l).d); hitpath.attr("d", l => geo(l).d);
+    pol && pol.attr("x", l => geo(l).mx).attr("y", l => geo(l).my - 4);
+    dl && dl.attr("x", l => geo(l).mx).attr("y", l => geo(l).my + 12);
+    ng.attr("transform", n => `translate(${n.x},${n.y})`);
+  });
+  sim.on("end.fit", () => {   // encuadra todo el grafo una vez que se estabiliza
+    sim.on("end.fit", null);
+    const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+    const x0 = Math.min(...xs) - 30, x1 = Math.max(...xs) + 170, y0 = Math.min(...ys) - 30, y1 = Math.max(...ys) + 30;
+    const k = Math.min(1.4, W / (x1 - x0), H / (y1 - y0));
+    svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate((W - k*(x0+x1))/2, (H - k*(y0+y1))/2).scale(k));
+  });
+  svg.on("click", () => select(null));
+  svg.call(zoom.transform, d3.zoomIdentity);
+  highlight();
+}
+
+function highlight(){
+  const ng = root.selectAll(".node"), lg = root.selectAll(".lk");
+  ng.classed("dim", false).classed("hit", false).classed("sel", false); lg.classed("dim", false);
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  let keepN = null, keepE = null, hit = new Set();
+  if (active?.loop) { keepE = new Set(active.loop.edges); keepN = new Set(); G.causal.filter(c => keepE.has(c.id)).forEach(c => { keepN.add(c.from); keepN.add(c.to); }); }
+  else if (active?.constraint) { keepN = new Set(active.constraint.nodes); hit.add(active.constraint.binding); }
+  else if (selected?.node && active?.removal) { hit = new Set(M[selected.node]?.downstream || []); keepN = new Set([selected.node, ...hit]); }
+  else if (selected?.node) { keepN = new Set([selected.node]); keepE = new Set(); linksFor(view).forEach(l => { if (l.from===selected.node||l.to===selected.node){ keepE.add(l.id); keepN.add(l.from); keepN.add(l.to);} }); }
+  else if (selected?.edge) { const l = linksFor(view).find(x => x.id===selected.edge); if (l){ keepE = new Set([l.id]); keepN = new Set([l.from,l.to]); } }
+  if (q) { keepN = new Set(G.nodes.filter(n => n.label.toLowerCase().includes(q) || n.id.includes(q)).map(n => n.id)); keepE = new Set(); }
+  if (keepN) ng.classed("dim", n => !keepN.has(n.id));
+  if (keepN || keepE) lg.classed("dim", l => keepE ? !keepE.has(l.id) : !(keepN.has(l.from) && keepN.has(l.to)));
+  ng.classed("hit", n => hit.has(n.id));
+  if (selected?.node) ng.classed("sel", n => n.id === selected.node);
+}
+
+/* ---------- panel ---------- */
+function evHTML(list){
+  if (!list?.length) return `<p class="lede">Sin evidencia propia: se apoya en sus relaciones.</p>`;
+  return list.map(e => { const s = SRC[e.source] || {};
+    const pdf = PDFS.has(e.source) ? ` · <a href="../sources/pdf/${esc(e.source)}.pdf">PDF</a>` : ` · <span class="pend">PDF pendiente</span>`;
+    return `<div class="ev conf-${esc(e.confidence)}">${esc(e.claim)}<small>${esc(s.publisher)}, ${esc(s.date)} · confianza ${esc({high:"alta",medium:"media",low:"baja"}[e.confidence])} · <a href="${esc(s.url)}">fuente</a>${pdf}</small></div>`; }).join("");
+}
+function q(title, code){ return `<div class="qhead"><h3>${esc(title)}</h3><button data-copy>Copiar</button></div><pre>${esc(code)}</pre>`; }
+
+function nodePanel(id){
+  const n = NODE[id], m = M[id];
+  const rels = [...G.edges, ...G.causal].filter(e => e.from===id || e.to===id);
+  const flowRel = FLOW.map(r => r.toUpperCase()).join("|"), sparqlFlow = FLOW.map(r => "cm:"+r).join("|");
+  return `<span class="tag">${esc(TYPE_ES[n.type])}</span>${n.region?`<span class="tag">${esc(n.region)}</span>`:""}${n.chokepoint?`<span class="tag hot">Cuello de botella</span>`:""}
+  <h2>${esc(n.label)}</h2><p>${esc(n.desc)}</p>
+  ${m ? `<div class="cols" style="gap:12px;margin:14px 0"><div class="stat"><div class="big">${m.degree}</div><span>conexiones</span></div><div class="stat"><div class="big">${m.betweenness.toFixed(2)}</div><span>intermediación</span></div><div class="stat"><div class="big">${m.downstream.length}</div><span>nodos aguas abajo</span></div></div>
+  <button id="removal" aria-pressed="${!!active?.removal}">${active?.removal?"Quitar simulación":"Simular que desaparece"}</button>
+  ${active?.removal ? `<p style="margin-top:10px">Si <b>${esc(short(n.label))}</b> desaparece, pierden insumo: ${m.downstream.map(d => esc(short(NODE[d].label))).join(", ") || "nadie aguas abajo"}.</p>` : ""}` : ""}
+  <h3>Relaciones</h3>${rels.map(e => `<div class="ev"><a href="#" data-edge="${esc(e.id)}">${esc(short(NODE[e.from].label))} ${esc(e.rel ? REL_ES[e.rel] : (e.polarity==="+"?"aumenta →":"reduce →"))} ${esc(short(NODE[e.to].label))}</a></div>`).join("")}
+  <h3>Evidencia</h3>${evHTML(n.evidence)}
+  ${q("Consulta Cypher (Neo4j)", `// vecinos\nMATCH (n {id:'${id}'})-[r]-(m)\nRETURN n.label, type(r), m.label;\n\n// todo lo que depende de este nodo\nMATCH (n {id:'${id}'})-[:${flowRel}*1..]->(m)\nRETURN DISTINCT m.label;`)}
+  ${q("Consulta SPARQL (RDF)", `PREFIX cm: <https://example.org/chipmap/>\nSELECT DISTINCT ?m WHERE {\n  cm:${id} (${sparqlFlow})+ ?m .\n}`)}`;
+}
+function edgePanel(id){
+  const e = [...G.edges, ...G.causal].find(x => x.id===id), a = NODE[e.from], b = NODE[e.to];
+  const verb = e.rel ? REL_ES[e.rel] : e.polarity === "+" ? "aumenta (+)" : "reduce (−)";
+  return `<span class="tag">${e.rel ? "Relación estructural" : "Enlace causal"}</span>${e.delay?`<span class="tag">Con retraso</span>`:""}${e.contested?`<span class="tag hot">Disputado</span>`:""}
+  <h2>${esc(short(a.label))} → ${esc(verb)} → ${esc(short(b.label))}</h2>${e.desc?`<p>${esc(e.desc)}</p>`:""}
+  ${e.polarity ? `<p class="lede">Polaridad ${e.polarity==="+" ? "positiva: si la causa sube, el efecto sube (y viceversa)" : "negativa: si la causa sube, el efecto baja"}.</p>` : ""}
+  <h3>Evidencia</h3>${evHTML(e.evidence)}
+  ${q("Como tripleta (sujeto · predicado · objeto)", `cm:${e.from}  cm:${e.rel || (e.polarity==="+"?"increases":"decreases")}  cm:${e.to} .`)}
+  ${q("Consulta SPARQL: ¿qué la respalda?", `PREFIX cm: <https://example.org/chipmap/>\nPREFIX dct: <http://purl.org/dc/terms/>\nSELECT ?title WHERE {\n  cm:${e.id} cm:supportedBy ?s .\n  ?s dct:title ?title .\n}`)}`;
+}
+function loopPanel(l){
+  const chain = l.edges.map(i => G.causal.find(c => c.id===i));
+  const negs = chain.filter(c => c.polarity==="-").length;
+  return `<span class="tag ${l.type==="B"?"":"hot"}">${l.type==="R"?"Reforzador (R)":"Balance (B)"}</span><span class="tag">${esc(l.archetype)}</span>
+  <h2>${esc(l.id)} · ${esc(l.name)}</h2><p>${esc(l.story)}</p>
+  <h3>Recorrido</h3>${chain.map(c => `<div class="ev"><a href="#" data-edge="${esc(c.id)}">${esc(short(NODE[c.from].label))} <b>${c.polarity==="+"?"+":"−"}</b>→ ${esc(short(NODE[c.to].label))}</a>${c.delay?` <small>retraso</small>`:""}</div>`).join("")}
+  <p class="lede" style="margin-top:10px">${negs} enlace(s) negativo(s): ${negs%2===0?"número par → reforzador":"número impar → balance"}. El script de validación comprueba esta regla en cada ciclo.</p>
+  ${q("Cypher: encontrar ciclos que pasan por esta variable", `MATCH p = (v {id:'${chain[0].from}'})-[:CAUSES*2..6]->(v)\nRETURN [n IN nodes(p) | n.label] AS ciclo,\n       [r IN relationships(p) | r.polarity] AS signos;`)}`;
+}
+function constraintPanel(k){
+  return `<span class="tag hot">Restricción vinculante</span><h2>${esc(k.name)}</h2><p>${esc(k.story)}</p>
+  <p>Restricción actual: <b>${esc(short(NODE[k.binding].label))}</b> (resaltada en rosa).</p><h3>Evidencia</h3>${evHTML(k.evidence)}`;
+}
+function overview(){
+  const top = Object.entries(M).sort((a,b) => b[1].betweenness - a[1].betweenness).slice(0,6);
+  return `<h2>Cómo leer el mapa</h2>
+  <p><b>Estructura</b> muestra quién provee, fabrica, financia o restringe a quién. El tamaño de cada nodo es su <i>intermediación</i>: cuántos caminos del sistema pasan por él. El borde rosa marca cuellos de botella.</p>
+  <p><b>Ciclos causales</b> muestra variables y su influencia: <span style="color:var(--sky)">+</span> se mueven igual, <span style="color:var(--pink)">−</span> en sentido opuesto. Elige un ciclo arriba.</p>
+  <h3>Más intermediación</h3>${top.map(([id,m]) => `<div class="ev"><a href="#" data-node="${esc(id)}">${esc(short(NODE[id].label))}</a> <small>${m.betweenness.toFixed(2)} · ${m.downstream.length} nodos aguas abajo</small></div>`).join("")}`;
+}
+
+function select(sel){
+  if (!sel && active?.loop) return;   // un clic en el fondo no cierra el ciclo elegido
+  selected = sel; active = null; render();
+}
+function render(){
+  const p = document.getElementById("panel");
+  p.innerHTML = active?.loop ? loopPanel(active.loop) : active?.constraint ? constraintPanel(active.constraint)
+    : selected?.node ? nodePanel(selected.node) : selected?.edge ? edgePanel(selected.edge) : overview();
+  p.scrollTop = 0;
+  document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === (active?.loop?.id || active?.constraint?.id)));
+  highlight();
+}
+document.getElementById("panel").addEventListener("click", e => {
+  const t = e.target.closest("[data-node],[data-edge],#removal,[data-copy]"); if (!t) return; e.preventDefault();
+  if (t.dataset.node) { if (view!=="structure") setView("structure"); select({node:t.dataset.node}); }
+  else if (t.dataset.edge) { const isC = t.dataset.edge.startsWith("c"); if ((view==="causal")!==isC) setView(isC?"causal":"structure"); active=null; select({edge:t.dataset.edge}); }
+  else if (t.id==="removal") { active = active?.removal ? null : {removal:true}; render(); }
+  else if (t.dataset.copy!==undefined) { navigator.clipboard?.writeText(t.parentElement.nextElementSibling.textContent).then(()=>{t.textContent="Copiado";},()=>{t.textContent="No se pudo copiar";}); }
+});
+
+function chips(){
+  const items = view==="causal" ? G.loops.map(l => ({k:l.id, t:`${l.id} · ${l.name}`, a:{loop:l}})) : G.constraints.map(k => ({k:k.id, t:`${k.id} · ${k.name}`, a:{constraint:k}}));
+  const el = document.getElementById("chips");
+  el.innerHTML = `<span class="lede" style="font-size:14px;margin-right:4px">${view==="causal"?"Ciclos:":"Restricciones:"}</span>` + items.map(i => `<button data-k="${esc(i.k)}" aria-pressed="false">${esc(i.t)}</button>`).join("");
+  el.querySelectorAll("button").forEach((b,i) => b.onclick = () => { const on = (active?.loop?.id||active?.constraint?.id)===items[i].k; active = on ? null : items[i].a; selected = null; render(); });
+}
+function setView(v){
+  view = v; active = null; selected = null;
+  document.getElementById("v-structure").setAttribute("aria-pressed", v==="structure");
+  document.getElementById("v-causal").setAttribute("aria-pressed", v==="causal");
+  chips(); legend(); draw(); render();
+}
+function legend(){
+  const types = view==="structure" ? ["company","technology","resource","policy","government"] : ["variable"];
+  document.getElementById("legend").innerHTML = types.map(t => `<span><i style="background:${COLOR[t]}"></i>${TYPE_ES[t]}</span>`).join("")
+   + (view==="structure"
+     ? `<span><i style="background:transparent;border:2px solid var(--pink)"></i>Cuello de botella</span><span style="color:var(--sky)">── flujo de insumos</span><span style="color:var(--pink)">- - restricción</span><span>· · · financiamiento</span>`
+     : `<span style="color:var(--sky)">── + misma dirección</span><span style="color:var(--pink)">- - − dirección opuesta</span><span>‖ retraso</span><span>Arriba: occidente · abajo: China (en Estructura)</span>`);
+}
+document.getElementById("v-structure").onclick = () => setView("structure");
+document.getElementById("v-causal").onclick = () => setView("causal");
+document.getElementById("q").addEventListener("input", highlight);
+
+/* ---------- banda inferior ---------- */
+const nEv = [...G.edges, ...G.causal].reduce((a,e) => a + e.evidence.length, 0);
+document.getElementById("bottom").innerHTML = `
+ <div><h2>El modelo en cifras</h2><div class="cols" style="gap:14px">
+  <div class="stat"><div class="big">${G.nodes.filter(n=>n.type!=="variable").length}</div><span>actores, tecnologías y políticas</span></div>
+  <div class="stat"><div class="big">${G.loops.length}</div><span>ciclos de retroalimentación</span></div>
+  <div class="stat"><div class="big">${nEv}</div><span>afirmaciones con fuente</span></div>
+  <div class="stat"><div class="big">${PDFS.size}/${DATA.sources.length}</div><span>fuentes con PDF en el repositorio</span></div></div>
+  <p class="lede" style="margin-top:16px">Corte: ${esc(G.meta.as_of)}. Confianza <span class="ok">alta</span> = reporte institucional o dato oficial; <span style="color:var(--sky)">media</span> = análisis especializado; <span class="pend">baja</span> = estimación o rumor de industria. Las flechas marcadas como disputadas tienen evidencia en ambos sentidos.</p></div>
+ <div><h2>Fuentes</h2>${DATA.sources.map(s => `<p class="src"><span class="st ${PDFS.has(s.id)?"ok":"pend"}">${PDFS.has(s.id)?"PDF":"···"}</span><b>${esc(s.publisher)}</b> (${esc(s.date)}). <a href="${esc(s.url)}">${esc(s.title)}</a></p>`).join("")}</div>`;
+
+new ResizeObserver(() => { clearTimeout(window.__rz); window.__rz = setTimeout(draw, 150); }).observe(document.getElementById("graph"));
+setView("structure");
+select({node:"cowos"});
+}
+</script>
