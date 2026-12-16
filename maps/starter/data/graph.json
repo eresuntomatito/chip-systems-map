@@ -1,0 +1,313 @@
+{
+ "meta": {
+  "title": "Starter map: a thermostat",
+  "version": "0.1.0",
+  "as_of": "2026-12-16",
+  "scope": "One heated room on a cold day: the thermostat, the furnace and the heat that leaks outside.",
+  "license": "CC BY 4.0 (data and text). Cited sources belong to their authors."
+ },
+ "nodes": [
+  {
+   "id": "thermostat",
+   "label": "Thermostat",
+   "type": "device",
+   "column": 1,
+   "band": "upper",
+   "desc": "Compares the room temperature with its setting and switches the furnace on when the room is too cold.",
+   "insight": "The goal of the system lives here: change the setting and the whole system moves to a new target.",
+   "evidence": [
+    {
+     "source": "meadows-1999-leverage-points",
+     "claim": "A balancing loop needs a goal, a monitor that detects deviations, and a response mechanism.",
+     "quote": "Any negative feedback loop needs a goal (the thermostat setting), a monitoring and signaling device to detect excursions from the goal (the thermostat), and a response mechanism",
+     "confidence": "high"
+    },
+    {
+     "source": "meadows-1999-leverage-points",
+     "claim": "The thermostat setting is the obvious place to intervene to change the room temperature.",
+     "quote": "If you want the room warmer, you know the thermostat setting is the place to intervene.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "furnace",
+   "label": "Furnace",
+   "type": "device",
+   "column": 0,
+   "band": "upper",
+   "desc": "Adds heat to the room while the thermostat keeps it on.",
+   "insight": "A bigger furnace helps less than you think: in a leaky house the leak can still win.",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "When the room falls below the setting, the thermostat turns on the furnace's heat flow.",
+     "quote": "sends a signal that turns on the heat flow from the furnace, warming the room",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "room",
+   "label": "Room (heat stock)",
+   "type": "stock",
+   "column": 2,
+   "band": "upper",
+   "desc": "The heat stored in the room, which we feel as its temperature.",
+   "insight": "The stock everything else tries to hold steady.",
+   "evidence": [
+    {
+     "source": "meadows-1999-leverage-points",
+     "claim": "The loop's purpose is to keep room temperature roughly constant at a desired level.",
+     "quote": "keep the system state called \"room temperature\" fairly constant at a desired level",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "outside",
+   "label": "Outside air",
+   "type": "environment",
+   "column": 3,
+   "band": "lower",
+   "desc": "The cold outdoors that the room loses heat to.",
+   "insight": "Outside the system's control, yet it decides which loop dominates.",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "Heat leaks from the room to the outside.",
+     "quote": "Heat also leaks to the outside.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "v_room_temp",
+   "label": "Room temperature",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "insight": "The stock both loops act on.",
+   "evidence": []
+  },
+  {
+   "id": "v_gap",
+   "label": "Gap below the setting",
+   "type": "variable",
+   "desc": "Causal variable: how far the room is below the thermostat setting.",
+   "insight": "The bigger the gap, the harder the furnace works (B1).",
+   "evidence": []
+  },
+  {
+   "id": "v_heat_in",
+   "label": "Heat from the furnace",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "insight": "The corrective flow of B1.",
+   "evidence": []
+  },
+  {
+   "id": "v_heat_out",
+   "label": "Heat leaking outside",
+   "type": "variable",
+   "desc": "Causal variable.",
+   "insight": "Grows as the room gets warmer than outside: the drain of B2.",
+   "evidence": []
+  },
+  {
+   "id": "v_insulation",
+   "label": "Insulation",
+   "type": "variable",
+   "desc": "Causal variable (a parameter, not a loop).",
+   "insight": "A slower leak keeps the room comfortable even with a small furnace.",
+   "evidence": []
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "thermostat",
+   "to": "room",
+   "rel": "measures",
+   "desc": "The thermostat detects when the room falls below its setting.",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "The thermostat detects a discrepancy when the room is colder than the setting.",
+     "quote": "Whenever the room temperature falls below the thermostat setting, the thermostat detects a discrepancy",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "from": "thermostat",
+   "to": "furnace",
+   "rel": "signals",
+   "desc": "It switches the furnace on.",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "The thermostat signals the furnace to turn on.",
+     "quote": "sends a signal that turns on the heat flow from the furnace",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "from": "furnace",
+   "to": "room",
+   "rel": "heats",
+   "desc": "The furnace adds heat to the room.",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "The furnace's heat flow warms the room.",
+     "quote": "turns on the heat flow from the furnace, warming the room",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "from": "room",
+   "to": "outside",
+   "rel": "leaks_to",
+   "desc": "Heat leaks out through walls and windows.",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "Heat leaks from the room to the outside.",
+     "quote": "Heat also leaks to the outside.",
+     "confidence": "high"
+    }
+   ]
+  }
+ ],
+ "causal": [
+  {
+   "id": "c1",
+   "from": "v_room_temp",
+   "to": "v_gap",
+   "polarity": "-",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "When the room falls below the setting the thermostat detects a discrepancy.",
+     "quote": "Whenever the room temperature falls below the thermostat setting, the thermostat detects a discrepancy",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "from": "v_gap",
+   "to": "v_heat_in",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "The discrepancy turns on heat from the furnace.",
+     "quote": "sends a signal that turns on the heat flow from the furnace",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "from": "v_heat_in",
+   "to": "v_room_temp",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "Furnace heat warms the room.",
+     "quote": "warming the room",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "from": "v_room_temp",
+   "to": "v_heat_out",
+   "polarity": "+",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "The warmer the room relative to outside, the faster heat flows out.",
+     "quote": "As the room heats up, the heat flowing out of it increases, because there's a larger gap between inside and outside temperatures.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "from": "v_heat_out",
+   "to": "v_room_temp",
+   "polarity": "-",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "Heat leaking out lowers the room temperature.",
+     "quote": "Heat also leaks to the outside.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "from": "v_insulation",
+   "to": "v_heat_out",
+   "polarity": "-",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "Better insulation slows the leak and makes the house more comfortable than a bigger furnace would.",
+     "quote": "In a well-insulated house, the leak will be slower and so the house more comfortable than a poorly insulated one, even a poorly insulated house with a big furnace.",
+     "confidence": "high"
+    }
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "id": "B1",
+   "type": "B",
+   "name": "Thermostat",
+   "archetype": "Goal seeking",
+   "edges": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "story": "The room cools, the gap grows, the furnace adds heat and the gap closes. This is the loop that pursues the goal set on the thermostat."
+  },
+  {
+   "id": "B2",
+   "type": "B",
+   "name": "Heat leak",
+   "archetype": "Goal seeking (towards the outside temperature)",
+   "edges": [
+    "c4",
+    "c5"
+   ],
+   "story": "The warmer the room, the faster it loses heat. This loop pulls the room towards the outside temperature. On a mild day B1 dominates; on a very cold day, in a leaky house, B2 can overwhelm the furnace: shifting loop dominance.",
+   "evidence": [
+    {
+     "source": "meadows-2008-thinking-in-systems",
+     "claim": "When outside temperature fell, the leak overwhelmed the furnace: dominance shifted.",
+     "quote": "shifting dominance in the thermostat system, when the outside temperature fell and the heat leaking out of the poorly insulated house overwhelmed the ability of the furnace",
+     "confidence": "high"
+    },
+    {
+     "source": "meadows-1999-leverage-points",
+     "claim": "Opening all the windows defeats the thermostat's corrective power.",
+     "quote": "open all the windows and its corrective power will fail",
+     "confidence": "high"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

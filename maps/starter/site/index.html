@@ -1,0 +1,526 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>Starter map: a thermostat</title>
+<meta name="claude:search" content="A minimal example systems map, a room heated by a thermostat and furnace, built from Donella Meadows&#x27; classic example. A template for building your own evidence-backed systems map.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0e2e4f;--line:#21466e;--ink:#f4f8fc;--mute:#a9c1d9;--sky:#8fd3ff;--pink:#ff5c8a;--mint:#6ee7c8;--lav:#c9b6ff;--rose:#ffc2d4;--gov:#ffffff;--var:#c4d6e8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;max-width:22ch}
+h2{font-weight:600;font-size:22px;margin:0 0 12px}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+.lede{color:var(--mute);font-size:17px}
+.meta{color:var(--mute);font-size:14px;margin-bottom:8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:4px}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 28px;margin:22px 0 6px}
+.intro h3{margin:0 0 6px;color:var(--sky)}.intro ul{margin:0;padding-left:18px;font-size:15px}.intro li{margin:0 0 5px}
+.start{font-size:15px;margin:14px 0 0}
+#glossary details{border-top:1px solid var(--line);padding:10px 0}#glossary summary{cursor:pointer;font-weight:600;min-height:28px}
+#glossary summary::marker{color:var(--sky)}#glossary .g{columns:2 320px;column-gap:40px}#glossary details{break-inside:avoid}
+#glossary .src small{display:block;color:var(--mute)}
+a{color:var(--sky)}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--sky)}
+button[aria-pressed=true]{background:var(--sky);color:var(--bg);border-color:var(--sky);font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.bar .grow{flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{padding:6px 12px;min-height:36px;font-size:14px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#graph{position:relative;height:min(74vh,720px);min-height:460px;background:radial-gradient(ellipse at 50% 40%,#123a63 0%,var(--bg) 70%)}
+#graph svg{width:100%;height:100%;display:block;touch-action:none}
+#graph .hint{position:absolute;left:16px;bottom:12px;font-size:13px;color:var(--mute);pointer-events:none}
+#panel{background:var(--bg2);border-left:1px solid var(--line);padding:20px;overflow:auto;height:min(74vh,720px);min-height:460px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin:0 4px 6px 0}
+.tag.hot{border-color:var(--pink);color:var(--pink)}
+.ev{border-left:2px solid var(--line);padding:4px 0 4px 12px;margin:8px 0;font-size:15px}
+.ev small{display:block;color:var(--mute);font-size:13px}
+.conf-high{border-color:var(--mint)}.conf-medium{border-color:var(--sky)}.conf-low{border-color:var(--pink)}
+pre{background:#071a2e;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre;margin:6px 0 12px;color:#d6e8f8}
+.qhead{display:flex;justify-content:space-between;align-items:center}
+.qhead button{min-height:32px;padding:4px 12px;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.src{font-size:15px;margin:0 0 10px;padding-left:22px;position:relative}
+.src b{font-weight:600}
+.src .st{position:absolute;left:0;top:1px;font-size:13px}
+.ok{color:var(--mint)}.pend{color:var(--pink)}
+.big{font-size:44px;font-weight:300;line-height:1}
+.stat{border-top:1px solid var(--line);padding-top:10px}
+.stat span{color:var(--mute);font-size:14px}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.node text{fill:var(--ink);font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.node circle,.node rect{cursor:pointer;stroke:var(--bg);stroke-width:2}
+.node.choke circle{stroke:var(--pink);stroke-width:3}
+.link{fill:none;stroke-width:1.6;cursor:pointer}
+.dim{opacity:.12}
+.hit circle,.hit rect{stroke:var(--pink)!important;stroke-width:4!important}
+.sel circle,.sel rect{stroke:#fff!important;stroke-width:4!important}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}th button:focus-visible{outline:2px solid var(--pink)}td.num{text-align:right}
+.scroll{overflow-x:auto}.q{font-style:italic;color:#d6e8f8}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+#tip{position:absolute;z-index:6;max-width:300px;pointer-events:none;background:#071a2e;border:1px solid var(--sky);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#tip b{display:block;font-size:15px;margin-bottom:2px}#tip .t{color:var(--mute);font-size:12px;margin-bottom:6px}#tip .f{color:var(--mute);font-size:12px;margin-top:6px}
+#gtools{position:absolute;top:12px;right:12px;z-index:5;display:flex;gap:8px}
+#gtools button,body.focus #focusbar button{font-size:14px;min-height:40px;padding:6px 14px}
+#gtools button:not([aria-pressed=true]),body.focus #focusbar button:not([aria-pressed=true]){background:rgba(10,37,64,.9)}
+#gtools button[aria-pressed=true]{background:var(--sky);color:var(--bg)}
+#focusbar{display:none}#panelbtn{display:none}
+body.focus{overflow:hidden}
+body.focus .stage{position:fixed;inset:0;z-index:50;background:var(--bg);border:0;grid-template-columns:minmax(0,1fr) minmax(0,380px)}
+body.focus #graph,body.focus #panel{height:100vh;min-height:0}
+body.focus #focusbar{display:block;position:absolute;top:12px;left:12px;right:320px;z-index:5}
+body.focus #focusbar .bar{margin:0}body.focus #focusbar .grow{flex:0 1 240px}body.focus #focusbar .chips{margin-top:6px}
+body.focus #focusbar .chips .lede{display:none}body.focus #panelbtn{display:inline-block}
+body.focus.nopanel .stage{grid-template-columns:minmax(0,1fr)}body.focus.nopanel #panel{display:none}
+@media(max-width:900px){body.focus .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 38vh}body.focus #graph{height:auto}body.focus #panel{height:38vh;border-top:1px solid var(--line)}body.focus #focusbar{right:12px;top:60px}#gtools{left:12px;right:auto}body.focus #focusbar .grow,body.focus #focusbar .chips,body.focus #hint{display:none}}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}#panel{border-left:0;border-top:1px solid var(--line);height:auto;min-height:0}#graph{height:62vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band"><div class="wrap">
+  <p class="meta">Starter map · the smallest complete example in this repository</p>
+  <h1>A room, a thermostat and a leak</h1>
+  <p class="lede">The classic first systems map, from Donella Meadows: a thermostat keeps a room warm while heat leaks outside. Two balancing loops compete, and which one wins depends on the weather. Copy this map to start your own.</p>
+  <div class="intro"><div><h3>What you can learn</h3><ul><li>How a <b>balancing loop</b> pursues a goal</li><li>Why two loops can fight, and what <b>loop dominance</b> means</li><li>How every arrow is tied to a source, a quote and a page</li></ul></div><div><h3>What you can do here</h3><ul><li><b>Structure</b>: click a part of the system to see its evidence</li><li><b>Causal loops</b>: pick B1 or B2 to see each loop</li><li><b>Sources</b>: see which document backs which claim</li></ul></div><div><h3>Make your own</h3><ul><li>Run <code>python3 scripts/new_map.py &quot;My topic&quot;</code> to copy this map</li><li>Read the <a href="https://github.com/eresuntomatito/chip-systems-map/blob/main/learn/04-building-a-systems-map.md">guide to building a systems map</a></li></ul></div></div>
+  <p class="start">It opens on the <b>thermostat</b>, the device that compares the room with its goal.</p>
+  <div class="bar" role="toolbar" aria-label="View">
+    <button id="v-structure" aria-pressed="true">Structure</button>
+    <button id="v-causal" aria-pressed="false">Causal loops</button>
+    <button id="v-sources" aria-pressed="false">Sources</button>
+    <div class="grow"><input id="q" type="search" placeholder="Search for an actor or technology…" aria-label="Search"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</div></header>
+
+<section class="stage">
+  <div id="graph"><svg id="svg" role="img" aria-label="Ecosystem graph"></svg>
+    <div id="focusbar"></div>
+    <div id="gtools"><button id="panelbtn" aria-pressed="false">Hide details</button><button id="fsbtn" aria-pressed="false">⤢ Full screen</button></div>
+    <div id="tip" hidden></div>
+    <div class="hint" id="hint">Hover a node for its key insight · click for evidence · drag to move · scroll or pinch to zoom</div></div>
+  <aside id="panel" aria-live="polite"></aside>
+</section>
+
+<section class="band"><div class="wrap">
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<section class="band"><div class="wrap cols" id="bottom"></div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Source database</h2>
+  <p class="lede">Every document behind the map. Sort by any column; open a source to see the claims it backs, the quote and page for each, and whom it cites.</p>
+  <div class="scroll"><table id="stable" class="stack"></table></div>
+</div></section>
+
+
+<section class="band" id="glossary"><div class="wrap">
+  <h2>Glossary</h2>
+  <p class="lede">Key terms for reading this map and for building maps like it, each with where the idea comes from and where to see it in the map.</p>
+  <div id="gloss"></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How this map was built</h2>
+  <p class="lede">This map is a template. Copy it with <code>scripts/new_map.py</code>, then replace the nodes, loops and sources with your own topic. The steps below are the same ones used to build the chip map.</p>
+  <div class="cols" id="process"></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const DATA = {"config": {"title": "Starter map: a thermostat", "meta": "Starter map · the smallest complete example in this repository", "headline": "A room, a thermostat and a leak", "lede": "The classic first systems map, from Donella Meadows: a thermostat keeps a room warm while heat leaks outside. Two balancing loops compete, and which one wins depends on the weather. Copy this map to start your own.", "start": {"node": "thermostat", "note": "It opens on the **thermostat**, the device that compares the room with its goal."}, "repo": "https://github.com/eresuntomatito/chip-systems-map", "namespace": "https://example.org/starter/", "featured": false, "layout": {"columns": 4, "bands": {"upper": 0.35, "lower": 0.65}, "flow_label": "flow of heat", "note": "Structure view: column = where heat comes from (left) and goes (right); band = inside (upper) or outside (lower) the house."}, "node_types": {"device": {"label": "Device", "color": "var(--sky)"}, "stock": {"label": "Stock", "color": "var(--mint)"}, "environment": {"label": "Environment", "color": "var(--lav)"}, "variable": {"label": "Causal variable", "color": "var(--var)"}}, "relations": {"heats": {"label": "heats", "flow": true}, "leaks_to": {"label": "leaks heat to", "flow": true}, "signals": {"label": "switches on"}, "measures": {"label": "measures"}}, "notes": {"sources": "Both sources are by the same author, so they are not independent evidence: fine for a teaching example, not for a contested claim."}, "process": {"intro": "This map is a template. Copy it with `scripts/new_map.py`, then replace the nodes, loops and sources with your own topic. The steps below are the same ones used to build the chip map.", "steps": [["Scope", "Write the question the map answers and draw its boundary: here, one room on a cold day."], ["Sources", "Register each document in data/sources.json and keep its PDF in sources/pdf/."], ["Structure", "Add the actors and parts as nodes, and how they connect as relationships, each with a quote."], ["Causal loops", "Add causal variables and signed links (+ or −), then name the loops they form."], ["Build", "Run scripts/build.py: it validates, verifies quotes against the PDFs and draws the page."], ["Check", "Read EVIDENCE_GAPS.md and fix what it flags before sharing."]]}, "path": "maps/starter", "html": {"sources_note": "Both sources are by the same author, so they are not independent evidence: fine for a teaching example, not for a contested claim.", "process_intro": "This map is a template. Copy it with <code>scripts/new_map.py<\/code>, then replace the nodes, loops and sources with your own topic. The steps below are the same ones used to build the chip map."}}, "graph": {"meta": {"title": "Starter map: a thermostat", "version": "0.1.0", "as_of": "2026-12-16", "scope": "One heated room on a cold day: the thermostat, the furnace and the heat that leaks outside.", "license": "CC BY 4.0 (data and text). Cited sources belong to their authors."}, "nodes": [{"id": "thermostat", "label": "Thermostat", "type": "device", "column": 1, "band": "upper", "desc": "Compares the room temperature with its setting and switches the furnace on when the room is too cold.", "insight": "The goal of the system lives here: change the setting and the whole system moves to a new target.", "evidence": [{"source": "meadows-1999-leverage-points", "claim": "A balancing loop needs a goal, a monitor that detects deviations, and a response mechanism.", "quote": "Any negative feedback loop needs a goal (the thermostat setting), a monitoring and signaling device to detect excursions from the goal (the thermostat), and a response mechanism", "confidence": "high", "status": "verified", "page": 8}, {"source": "meadows-1999-leverage-points", "claim": "The thermostat setting is the obvious place to intervene to change the room temperature.", "quote": "If you want the room warmer, you know the thermostat setting is the place to intervene.", "confidence": "high", "status": "verified", "page": 14}]}, {"id": "furnace", "label": "Furnace", "type": "device", "column": 0, "band": "upper", "desc": "Adds heat to the room while the thermostat keeps it on.", "insight": "A bigger furnace helps less than you think: in a leaky house the leak can still win.", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "When the room falls below the setting, the thermostat turns on the furnace's heat flow.", "quote": "sends a signal that turns on the heat flow from the furnace, warming the room", "confidence": "high", "status": "verified", "page": 19}]}, {"id": "room", "label": "Room (heat stock)", "type": "stock", "column": 2, "band": "upper", "desc": "The heat stored in the room, which we feel as its temperature.", "insight": "The stock everything else tries to hold steady.", "evidence": [{"source": "meadows-1999-leverage-points", "claim": "The loop's purpose is to keep room temperature roughly constant at a desired level.", "quote": "keep the system state called \"room temperature\" fairly constant at a desired level", "confidence": "high", "status": "verified", "page": 8}]}, {"id": "outside", "label": "Outside air", "type": "environment", "column": 3, "band": "lower", "desc": "The cold outdoors that the room loses heat to.", "insight": "Outside the system's control, yet it decides which loop dominates.", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "Heat leaks from the room to the outside.", "quote": "Heat also leaks to the outside.", "confidence": "high", "status": "verified", "page": 19}]}, {"id": "v_room_temp", "label": "Room temperature", "type": "variable", "desc": "Causal variable.", "insight": "The stock both loops act on.", "evidence": []}, {"id": "v_gap", "label": "Gap below the setting", "type": "variable", "desc": "Causal variable: how far the room is below the thermostat setting.", "insight": "The bigger the gap, the harder the furnace works (B1).", "evidence": []}, {"id": "v_heat_in", "label": "Heat from the furnace", "type": "variable", "desc": "Causal variable.", "insight": "The corrective flow of B1.", "evidence": []}, {"id": "v_heat_out", "label": "Heat leaking outside", "type": "variable", "desc": "Causal variable.", "insight": "Grows as the room gets warmer than outside: the drain of B2.", "evidence": []}, {"id": "v_insulation", "label": "Insulation", "type": "variable", "desc": "Causal variable (a parameter, not a loop).", "insight": "A slower leak keeps the room comfortable even with a small furnace.", "evidence": []}], "edges": [{"id": "e1", "from": "thermostat", "to": "room", "rel": "measures", "desc": "The thermostat detects when the room falls below its setting.", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "The thermostat detects a discrepancy when the room is colder than the setting.", "quote": "Whenever the room temperature falls below the thermostat setting, the thermostat detects a discrepancy", "confidence": "high", "status": "verified", "page": 19}]}, {"id": "e2", "from": "thermostat", "to": "furnace", "rel": "signals", "desc": "It switches the furnace on.", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "The thermostat signals the furnace to turn on.", "quote": "sends a signal that turns on the heat flow from the furnace", "confidence": "high", "status": "verified", "page": 19}]}, {"id": "e3", "from": "furnace", "to": "room", "rel": "heats", "desc": "The furnace adds heat to the room.", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "The furnace's heat flow warms the room.", "quote": "turns on the heat flow from the furnace, warming the room", "confidence": "high", "status": "verified", "page": 19}]}, {"id": "e4", "from": "room", "to": "outside", "rel": "leaks_to", "desc": "Heat leaks out through walls and windows.", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "Heat leaks from the room to the outside.", "quote": "Heat also leaks to the outside.", "confidence": "high", "status": "verified", "page": 19}]}], "causal": [{"id": "c1", "from": "v_room_temp", "to": "v_gap", "polarity": "-", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "When the room falls below the setting the thermostat detects a discrepancy.", "quote": "Whenever the room temperature falls below the thermostat setting, the thermostat detects a discrepancy", "confidence": "high", "status": "verified", "page": 19}]}, {"id": "c2", "from": "v_gap", "to": "v_heat_in", "polarity": "+", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "The discrepancy turns on heat from the furnace.", "quote": "sends a signal that turns on the heat flow from the furnace", "confidence": "high", "status": "verified", "page": 19}]}, {"id": "c3", "from": "v_heat_in", "to": "v_room_temp", "polarity": "+", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "Furnace heat warms the room.", "quote": "warming the room", "confidence": "high", "status": "verified", "page": 19}]}, {"id": "c4", "from": "v_room_temp", "to": "v_heat_out", "polarity": "+", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "The warmer the room relative to outside, the faster heat flows out.", "quote": "As the room heats up, the heat flowing out of it increases, because there's a larger gap between inside and outside temperatures.", "confidence": "high", "status": "verified", "page": 20}]}, {"id": "c5", "from": "v_heat_out", "to": "v_room_temp", "polarity": "-", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "Heat leaking out lowers the room temperature.", "quote": "Heat also leaks to the outside.", "confidence": "medium", "status": "verified", "page": 19}]}, {"id": "c6", "from": "v_insulation", "to": "v_heat_out", "polarity": "-", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "Better insulation slows the leak and makes the house more comfortable than a bigger furnace would.", "quote": "In a well-insulated house, the leak will be slower and so the house more comfortable than a poorly insulated one, even a poorly insulated house with a big furnace.", "confidence": "high", "status": "verified", "page": 20}]}], "loops": [{"id": "B1", "type": "B", "name": "Thermostat", "archetype": "Goal seeking", "edges": ["c1", "c2", "c3"], "story": "The room cools, the gap grows, the furnace adds heat and the gap closes. This is the loop that pursues the goal set on the thermostat.", "computed_type": "B"}, {"id": "B2", "type": "B", "name": "Heat leak", "archetype": "Goal seeking (towards the outside temperature)", "edges": ["c4", "c5"], "story": "The warmer the room, the faster it loses heat. This loop pulls the room towards the outside temperature. On a mild day B1 dominates; on a very cold day, in a leaky house, B2 can overwhelm the furnace: shifting loop dominance.", "evidence": [{"source": "meadows-2008-thinking-in-systems", "claim": "When outside temperature fell, the leak overwhelmed the furnace: dominance shifted.", "quote": "shifting dominance in the thermostat system, when the outside temperature fell and the heat leaking out of the poorly insulated house overwhelmed the ability of the furnace", "confidence": "high"}, {"source": "meadows-1999-leverage-points", "claim": "Opening all the windows defeats the thermostat's corrective power.", "quote": "open all the windows and its corrective power will fail", "confidence": "high"}], "computed_type": "B"}], "constraints": []}, "sources": [{"id": "meadows-1999-leverage-points", "title": "Leverage Points: Places to Intervene in a System", "publisher": "Sustainability Institute", "authors": "Donella H. Meadows", "date": "1999", "kind": "academic", "url": "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/", "pdf_url": "", "get": "user-provided", "share": "private", "note": "Free to read online at the URL. Save it as PDF into sources/pdf/meadows-1999-leverage-points.pdf to verify the quotes.", "org": null}, {"id": "meadows-2008-thinking-in-systems", "title": "Thinking in Systems: A Primer", "publisher": "Chelsea Green", "authors": "Donella H. Meadows (ed. Diana Wright)", "date": "2008", "kind": "academic", "url": "https://scholar.google.com/scholar?q=Thinking+in+Systems:+A+Primer", "pdf_url": "", "get": "book", "share": "private", "note": "Chapter 2 (the thermostat). A book: use a library copy; never commit it.", "org": null}], "metrics": {"thermostat": {"degree": 2, "betweenness": 0.0, "downstream": []}, "furnace": {"degree": 2, "betweenness": 0.0, "downstream": ["outside", "room"]}, "room": {"degree": 3, "betweenness": 0.6667, "downstream": ["outside"]}, "outside": {"degree": 1, "betweenness": 0.0, "downstream": []}}, "pdfs": [], "cites": [], "links": [], "stats": {"meadows-1999-leverage-points": {"claims": 3, "verified": 3, "targets": ["room", "thermostat"], "cites": 0, "cited_by": [], "pdf": false, "terms": 1}, "meadows-2008-thinking-in-systems": {"claims": 12, "verified": 12, "targets": ["c1", "c2", "c3", "c4", "c5", "c6", "e1", "e2", "e3", "e4", "furnace", "outside"], "cites": 0, "cited_by": [], "pdf": false, "terms": 1}}, "orgs": {}, "glossary": [{"term": "Balancing loop", "group": "Feedback", "definition": "A feedback loop that pushes a stock towards a goal and resists change away from it. Marked B.", "in_map": "B1 (the thermostat) and B2 (the heat leak).", "map": ["B1", "B2"], "refs": [{"source": "meadows-1999-leverage-points", "locator": "Leverage point 8", "quote": "A thermostat loop is the classic example.", "status": "verified", "pdf_page": 8}], "kinds": {"B1": "loops", "B2": "loops"}}, {"term": "Loop dominance", "group": "Feedback", "definition": "Which loop drives a system's behaviour at a given moment. Dominance can shift as conditions change.", "in_map": "On a very cold day the heat leak (B2) can beat the thermostat (B1).", "map": ["B2"], "refs": [{"source": "meadows-2008-thinking-in-systems", "locator": "ch. 2", "quote": "shifting dominance in the thermostat system", "status": "verified", "pdf_page": 25}], "kinds": {"B2": "loops"}}]};
+const CFG = DATA.config, REPO = CFG.repo || "";
+const G = DATA.graph, M = DATA.metrics, PDFS = new Set(DATA.pdfs);
+const SRC = Object.fromEntries(DATA.sources.map(s => [s.id, s]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const short = l => l.split(" (")[0];
+const NODE = Object.fromEntries(G.nodes.map(n => [n.id, n]));
+const TYPES = CFG.node_types || {}, RELS = CFG.relations || {}, BANDS = CFG.layout?.bands || {}, NCOLS = CFG.layout?.columns || 1;
+const COLOR = Object.fromEntries(Object.entries(TYPES).map(([k,v]) => [k, v.color || "var(--var)"]));
+const TYPE_ES = Object.fromEntries(Object.entries(TYPES).map(([k,v]) => [k, v.label || k]));
+const REL_ES = Object.fromEntries(Object.entries(RELS).map(([k,v]) => [k, v.label || k.replace(/_/g," ")]));
+const FLOW = Object.keys(RELS).filter(k => RELS[k].flow);
+const relStyle = r => RELS[r]?.style || (RELS[r]?.flow ? "flow" : "plain");
+const STATS = DATA.stats, ORGS = DATA.orgs;
+const KIND_COLOR = {report:"var(--mint)", analysis:"var(--sky)", news:"#ff8a65", academic:"#b388ff"};
+const citedBy = {}; DATA.cites.forEach(c => { (citedBy[c.to] ??= new Set()).add(c.from); });
+const pubOf = {}; DATA.sources.forEach(s => { if (s.org) (pubOf[s.org] ??= []).push(s.id); });
+const srcLabel = s => (s.kind === "academic"
+  ? s.authors.replace(/\s*\([^)]*\)/g, "").split(",")[0].trim().split(" ").pop() + (s.authors.replace(/\s*\([^)]*\)/g, "").includes(",") ? " et al." : "")
+  : s.publisher.split(" (")[0].split(" &")[0]) + " '" + s.date.slice(2,4);
+function sourceGraph(){
+  // An organisation earns a square only if other sources cite it: at least two sources,
+  // or at least one when it also published a document in the map (then the square links the two).
+  const orgIds = new Set(Object.keys(ORGS).filter(o => (citedBy[o]?.size||0) >= 2 || (pubOf[o] && (citedBy[o]?.size||0) >= 1)));
+  const nodes = [...DATA.sources.map(s => ({id:s.id, label:srcLabel(s), type:"doc", kind:s.kind})),
+    ...[...orgIds].map(o => ({id:"o:"+o, label:ORGS[o].name, type:"org", org:o}))];
+  const links = [];
+  DATA.sources.forEach(s => { if (s.org && orgIds.has(s.org)) links.push({id:"p:"+s.id, from:s.id, to:"o:"+s.org, kind:"p", rel:"published"}); });
+  DATA.cites.forEach((c,i) => { if (orgIds.has(c.to)) links.push({id:"x"+i, from:c.from, to:"o:"+c.to, kind:"p", rel:c.kind, n:c.count, cite:c}); });
+  DATA.links.forEach((l,i) => links.push({id:"y"+i, from:l.from, to:l.to, kind:"p", rel:"links"}));
+  return {nodes, links};
+}
+const SG = sourceGraph();
+const STATUS = {verified:["ok","✓ verified"], "no-text":["pend","PDF pending"], "no-quote":["pend","no quote yet"], "not-found":["pend","quote not found"]};
+const targetName = o => o.label || o.name || short(NODE[o.from].label) + " → " + short(NODE[o.to].label);
+const quoteHTML = e => `<small>${e.quote ? `<span class="q">“${esc(e.quote)}”</span>` : ""}${e.page ? ` · p. ${e.page}` : ""} · <span class="${STATUS[e.status]?.[0]||""}">${STATUS[e.status]?.[1]||""}</span></small>`;
+
+let view = "structure", selected = null, active = null; // active = highlighted loop or constraint
+const svg = d3.select("#svg"), root = svg.append("g");
+svg.append("defs").html(["sky","pink","mute"].map(c => `<marker id="a-${c}" viewBox="0 -5 10 10" refX="10" refY="0" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,-4L10,0L0,4" fill="${c==="mute"?"#5f7f9f":"var(--"+c+")"}"/></marker>`).join(""));
+const zoom = d3.zoom().scaleExtent([.3, 3]).on("zoom", e => root.attr("transform", e.transform));
+svg.call(zoom);
+let sim;
+
+function linksFor(v){
+  if (v === "sources") return SG.links;
+  return v === "structure"
+    ? G.edges.map(e => ({...e, kind:"s"}))
+    : G.causal.map(e => ({...e, kind:"c"}));
+}
+function nodesFor(v){ if (v === "sources") return SG.nodes; return G.nodes.filter(n => v === "structure" ? n.type !== "variable" : n.type === "variable"); }
+function linkColor(l){
+  if (l.kind === "p") return l.rel === "cites" ? "var(--sky)" : l.rel === "published" ? "var(--lav)" : "#5f7f9f";
+  if (l.kind === "c") return l.polarity === "+" ? "var(--sky)" : "var(--pink)";
+  const st = relStyle(l.rel);
+  return st === "restrict" ? "var(--pink)" : st === "flow" || st === "fund" ? "var(--sky)" : "#5f7f9f";
+}
+function marker(l){ const c = linkColor(l); return `url(#a-${c.includes("pink")?"pink":c.includes("sky")?"sky":"mute"})`; }
+
+/* ---------- hover tooltip ---------- */
+const tip = document.getElementById("tip"), gbox = document.getElementById("graph");
+function tipHTML(n){
+  if (n.type === "doc") { const s = SRC[n.id], st = STATS[n.id];
+    return `<b>${esc(s.title)}</b><div class="t">${esc(s.publisher)} · ${esc(s.date)} · ${esc(s.kind)}</div>${s.perspective ? `<div>⚠ ${esc(s.perspective)}</div>` : ""}<div class="f">${st.claims} claims backed · ${st.verified} quotes verified · click for details</div>`; }
+  if (n.type === "org") return `<b>${esc(ORGS[n.org].name)}</b><div class="t">Organisation · ${esc(ORGS[n.org].kind)}</div><div>Cited or mentioned by ${citedBy[n.org]?.size || 0} sources in the map.</div><div class="f">Click to see who relies on it</div>`;
+  const N = NODE[n.id], srcs = new Set((N.evidence || []).map(e => e.source));
+  [...G.edges, ...G.causal].forEach(e => { if (e.from === n.id || e.to === n.id) e.evidence.forEach(x => srcs.add(x.source)); });
+  return `<b>${esc(N.label)}</b><div class="t">${esc(TYPE_ES[N.type])}${N.chokepoint ? ' · <span style="color:var(--pink)">bottleneck</span>' : ""}</div><div>${esc(N.insight || N.desc)}</div><div class="f">Backed by ${srcs.size} source${srcs.size === 1 ? "" : "s"} · click for evidence</div>`;
+}
+function moveTip(e){
+  const b = gbox.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX - b.left + 16, y = e.clientY - b.top + 16;
+  if (x + w > b.width - 8) x = e.clientX - b.left - w - 16;
+  if (y + h > b.height - 8) y = e.clientY - b.top - h - 16;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function showTip(e, n){ tip.innerHTML = tipHTML(n); tip.hidden = false; moveTip(e); }
+function hideTip(){ tip.hidden = true; }
+
+function draw(){
+  const box = document.getElementById("graph"), W = box.clientWidth, H = box.clientHeight;
+  root.selectAll("*").remove();
+  const nodes = nodesFor(view).map(n => ({...n}));
+  const links = linksFor(view).map(l => ({...l, source:l.from, target:l.to}));
+  const deg = {}; links.forEach(l => { deg[l.from] = (deg[l.from]||0)+1; deg[l.to] = (deg[l.to]||0)+1; });
+  const r = n => view === "sources" ? (n.type === "doc" ? 6 + Math.sqrt(STATS[n.id].claims) * 3.2 : 5 + (citedBy[n.org]?.size || 0) * 1.6) : view === "structure" ? 7 + Math.sqrt((M[n.id]?.betweenness||0)*900) : 9 + (deg[n.id]||0)*1.2;
+
+  const lg = root.append("g").selectAll("g").data(links).join("g").attr("class","lk");
+  const path = lg.append("path").attr("class","link").attr("stroke", linkColor).attr("marker-end", marker)
+    .attr("stroke-dasharray", l => l.rel==="published" ? "2 3" : l.rel==="mentions" ? "4 4" : (l.kind==="c" && l.polarity==="-") || (l.kind==="s" && relStyle(l.rel)==="restrict") ? "5 4" : l.kind==="s" && relStyle(l.rel)==="fund" ? "2 3" : null)
+    .attr("stroke-width", l => l.rel==="cites" ? 1 + Math.min(3, Math.log2(1 + l.n)) : l.contested ? 1.2 : 1.6);
+  const hitpath = lg.append("path").attr("stroke","transparent").attr("stroke-width",14).attr("fill","none").style("cursor","pointer")
+    .on("click", (e,l) => { e.stopPropagation(); select({edge:l.id}); });
+  const pol = view === "causal" ? lg.append("text").attr("fill", linkColor).attr("font-size",15).attr("font-weight",700).attr("text-anchor","middle").text(l => l.polarity === "+" ? "+" : "−") : null;
+  const dl = view === "causal" ? lg.filter(l => l.delay).append("text").attr("fill","var(--mute)").attr("font-size",11).attr("text-anchor","middle").text("‖ delay") : null;
+
+  const ng = root.append("g").selectAll("g").data(nodes).join("g")
+    .attr("class", n => "node" + (n.chokepoint ? " choke" : ""))
+    .on("click", (e,n) => { e.stopPropagation(); select({node:n.id}); })
+    .call(d3.drag().on("start",(e,d)=>{ hideTip(); if(!e.active) sim.alphaTarget(.2).restart(); d.fx=d.x; d.fy=d.y; })
+      .on("drag",(e,d)=>{ d.fx=e.x; d.fy=e.y; }).on("end",(e,d)=>{ if(!e.active) sim.alphaTarget(0); }));
+  ng.filter(n => n.type !== "org").append("circle").attr("r", r).attr("fill", n => n.type === "doc" ? KIND_COLOR[n.kind] || "var(--var)" : COLOR[n.type]);
+  ng.filter(n => n.type === "org").append("rect").attr("x", n => -r(n)).attr("y", n => -r(n)).attr("width", n => 2*r(n)).attr("height", n => 2*r(n)).attr("rx", 2).attr("fill", "#5f7f9f");
+  ng.append("text").attr("x", n => r(n) + 5).attr("y", 4).text(n => short(n.label));
+  ng.on("mouseenter", showTip).on("mousemove", moveTip).on("mouseleave", hideTip);
+
+  sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id(d => d.id).distance(view==="structure"?70:view==="sources"?80:140).strength(.35))
+    .force("charge", d3.forceManyBody().strength(view==="structure"?-320:view==="sources"?-240:-900))
+    .force("collide", d3.forceCollide().radius(n => r(n) + 26));
+  if (view === "structure") {
+    // Layout comes from the data: each node's column (left→right) and band (vertical lane, see config.layout).
+    sim.force("x", d3.forceX(n => 60 + (n.column ?? (NCOLS - 1) / 2) / Math.max(1, NCOLS - 1) * (W - 200)).strength(.55))
+       .force("y", d3.forceY(n => H * (BANDS[n.band] ?? .5)).strength(.25));
+  } else if (view === "sources") {
+    sim.force("center", d3.forceCenter(W/2, H/2)).force("x", d3.forceX(n => n.type === "org" ? W*.68 : W*.32).strength(.07)).force("y", d3.forceY(H/2).strength(.06));
+  } else {
+    sim.force("center", d3.forceCenter(W/2, H/2)).force("x", d3.forceX(W/2).strength(.04)).force("y", d3.forceY(H/2).strength(.06));
+  }
+  const geo = l => {
+    const s = l.source, t = l.target, dx = t.x - s.x, dy = t.y - s.y, d = Math.hypot(dx,dy) || 1;
+    const rt = r(t) + 3, ex = t.x - dx/d*rt, ey = t.y - dy/d*rt;
+    const bend = view === "causal" ? .18 : .06, mx = (s.x+ex)/2 - dy*bend, my = (s.y+ey)/2 + dx*bend;
+    return {d:`M${s.x},${s.y}Q${mx},${my} ${ex},${ey}`, mx:(s.x+2*mx+ex)/4, my:(s.y+2*my+ey)/4};
+  };
+  sim.on("tick", () => {
+    path.attr("d", l => geo(l).d); hitpath.attr("d", l => geo(l).d);
+    pol && pol.attr("x", l => geo(l).mx).attr("y", l => geo(l).my - 4);
+    dl && dl.attr("x", l => geo(l).mx).attr("y", l => geo(l).my + 12);
+    ng.attr("transform", n => `translate(${n.x},${n.y})`);
+  });
+  sim.on("end.fit", () => {   // fit the whole graph once it settles
+    sim.on("end.fit", null);
+    const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+    const x0 = Math.min(...xs) - 30, x1 = Math.max(...xs) + 170, y0 = Math.min(...ys) - 30, y1 = Math.max(...ys) + 30;
+    const k = Math.min(1.4, W / (x1 - x0), H / (y1 - y0));
+    svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate((W - k*(x0+x1))/2, (H - k*(y0+y1))/2).scale(k));
+  });
+  svg.on("click", () => select(null));
+  svg.call(zoom.transform, d3.zoomIdentity);
+  highlight();
+}
+
+function highlight(){
+  const ng = root.selectAll(".node"), lg = root.selectAll(".lk");
+  ng.classed("dim", false).classed("hit", false).classed("sel", false); lg.classed("dim", false);
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  let keepN = null, keepE = null, hit = new Set();
+  if (active?.kind) { keepN = new Set(SG.nodes.filter(n => n.kind === active.kind).map(n => n.id)); SG.links.forEach(l => { if (keepN.has(l.from) && l.rel !== "links") keepN.add(l.to); }); }
+  else if (active?.loop) { keepE = new Set(active.loop.edges); keepN = new Set(); G.causal.filter(c => keepE.has(c.id)).forEach(c => { keepN.add(c.from); keepN.add(c.to); }); }
+  else if (active?.constraint) { keepN = new Set(active.constraint.nodes); hit.add(active.constraint.binding); }
+  else if (selected?.node && active?.removal) { hit = new Set(M[selected.node]?.downstream || []); keepN = new Set([selected.node, ...hit]); }
+  else if (selected?.node) { keepN = new Set([selected.node]); keepE = new Set(); linksFor(view).forEach(l => { if (l.from===selected.node||l.to===selected.node){ keepE.add(l.id); keepN.add(l.from); keepN.add(l.to);} }); }
+  else if (selected?.edge) { const l = linksFor(view).find(x => x.id===selected.edge); if (l){ keepE = new Set([l.id]); keepN = new Set([l.from,l.to]); } }
+  if (q) { const pool = view === "sources" ? SG.nodes.map(n => ({id:n.id, label:n.label + " " + (SRC[n.id]?.title || "")})) : G.nodes;
+    keepN = new Set(pool.filter(n => n.label.toLowerCase().includes(q) || n.id.includes(q)).map(n => n.id)); keepE = new Set(); }
+  if (keepN) ng.classed("dim", n => !keepN.has(n.id));
+  if (keepN || keepE) lg.classed("dim", l => keepE ? !keepE.has(l.id) : !(keepN.has(l.from) && keepN.has(l.to)));
+  ng.classed("hit", n => hit.has(n.id));
+  if (selected?.node) ng.classed("sel", n => n.id === selected.node);
+}
+
+/* ---------- panel ---------- */
+function evHTML(list){
+  if (!list?.length) return `<p class="lede">No evidence of its own: it rests on its relationships.</p>`;
+  return list.map(e => { const s = SRC[e.source] || {};
+    const pdf = !PDFS.has(e.source) ? ` · <span class="pend">PDF pending</span>` : s.share === "public" && REPO ? ` · <a href="${REPO}/blob/main/${esc(CFG.path)}/sources/pdf/${esc(e.source)}.pdf">PDF</a>` : ` · PDF archived privately`;
+    return `<div class="ev conf-${esc(e.confidence)}">${esc(e.claim)}${quoteHTML(e)}<small><a href="#" data-src="${esc(e.source)}">${esc(s.publisher)}</a>, ${esc(s.date)} · ${esc(e.confidence)} confidence · <a href="${esc(s.url)}">source</a>${pdf}</small></div>`; }).join("");
+}
+function q(title, code){ return `<div class="qhead"><h3>${esc(title)}</h3><button data-copy>Copy</button></div><pre>${esc(code)}</pre>`; }
+
+function nodePanel(id){
+  const n = NODE[id], m = M[id];
+  const rels = [...G.edges, ...G.causal].filter(e => e.from===id || e.to===id);
+  const flowRel = FLOW.map(r => r.toUpperCase()).join("|"), sparqlFlow = FLOW.map(r => "cm:"+r).join("|");
+  return `<span class="tag">${esc(TYPE_ES[n.type])}</span>${n.region?`<span class="tag">${esc(n.region)}</span>`:""}${n.chokepoint?`<span class="tag hot">Bottleneck</span>`:""}
+  <h2>${esc(n.label)}</h2><p>${esc(n.desc)}</p>
+  ${m ? `<div class="cols" style="gap:12px;margin:14px 0"><div class="stat"><div class="big">${m.degree}</div><span>connections</span></div><div class="stat"><div class="big">${m.betweenness.toFixed(2)}</div><span>betweenness</span></div><div class="stat"><div class="big">${m.downstream.length}</div><span>downstream nodes</span></div></div>
+  <button id="removal" aria-pressed="${!!active?.removal}">${active?.removal?"Clear simulation":"Simulate its removal"}</button>
+  ${active?.removal ? `<p style="margin-top:10px">If <b>${esc(short(n.label))}</b> disappears, these lose supply: ${m.downstream.map(d => esc(short(NODE[d].label))).join(", ") || "nothing downstream"}.</p>` : ""}` : ""}
+  <h3>Relationships</h3>${rels.map(e => `<div class="ev"><a href="#" data-edge="${esc(e.id)}">${esc(short(NODE[e.from].label))} ${esc(e.rel ? REL_ES[e.rel] : (e.polarity==="+"?"increases →":"decreases →"))} ${esc(short(NODE[e.to].label))}</a></div>`).join("")}
+  <h3>Evidence</h3>${evHTML(n.evidence)}
+  ${q("Cypher query (Neo4j)", `// neighbours\nMATCH (n {id:'${id}'})-[r]-(m)\nRETURN n.label, type(r), m.label;\n\n// everything that depends on this node\nMATCH (n {id:'${id}'})-[:${flowRel}*1..]->(m)\nRETURN DISTINCT m.label;`)}
+  ${q("SPARQL query (RDF)", `PREFIX cm: <https://example.org/chipmap/>\nSELECT DISTINCT ?m WHERE {\n  cm:${id} (${sparqlFlow})+ ?m .\n}`)}`;
+}
+function edgePanel(id){
+  const e = [...G.edges, ...G.causal].find(x => x.id===id), a = NODE[e.from], b = NODE[e.to];
+  const verb = e.rel ? REL_ES[e.rel] : e.polarity === "+" ? "increases (+)" : "decreases (−)";
+  return `<span class="tag">${e.rel ? "Structural relationship" : "Causal link"}</span>${e.delay?`<span class="tag">Delayed</span>`:""}${e.contested?`<span class="tag hot">Contested</span>`:""}
+  <h2>${esc(short(a.label))} → ${esc(verb)} → ${esc(short(b.label))}</h2>${e.desc?`<p>${esc(e.desc)}</p>`:""}
+  ${e.polarity ? `<p class="lede">${e.polarity==="+" ? "Positive polarity: if the cause rises, the effect rises (and vice versa)" : "Negative polarity: if the cause rises, the effect falls"}.</p>` : ""}
+  <h3>Evidence</h3>${evHTML(e.evidence)}
+  ${q("As a triple (subject · predicate · object)", `cm:${e.from}  cm:${e.rel || (e.polarity==="+"?"increases":"decreases")}  cm:${e.to} .`)}
+  ${q("SPARQL query: what backs it?", `PREFIX cm: <https://example.org/chipmap/>\nPREFIX dct: <http://purl.org/dc/terms/>\nSELECT ?title WHERE {\n  cm:${e.id} cm:supportedBy ?s .\n  ?s dct:title ?title .\n}`)}`;
+}
+function loopPanel(l){
+  const chain = l.edges.map(i => G.causal.find(c => c.id===i));
+  const negs = chain.filter(c => c.polarity==="-").length;
+  return `<span class="tag ${l.type==="B"?"":"hot"}">${l.type==="R"?"Reinforcing (R)":"Balancing (B)"}</span><span class="tag">${esc(l.archetype)}</span>${l.evidence_status==="contested" ? `<span class="tag hot">Contested by evidence</span>` : l.evidence_status==="supported" ? `<span class="tag">Supported by causal evidence</span>` : ""}
+  <h2>${esc(l.id)} · ${esc(l.name)}</h2><p>${esc(l.story)}</p>
+  <h3>Path</h3>${chain.map(c => `<div class="ev"><a href="#" data-edge="${esc(c.id)}">${esc(short(NODE[c.from].label))} <b>${c.polarity==="+"?"+":"−"}</b>→ ${esc(short(NODE[c.to].label))}</a>${c.delay?` <small>delay</small>`:""}</div>`).join("")}
+  <p class="lede" style="margin-top:10px">${negs} negative link(s): ${negs%2===0?"even number → reinforcing":"odd number → balancing"}. The validation script checks this rule for every loop.</p>
+  ${q("Cypher: find loops through this variable", `MATCH p = (v {id:'${chain[0].from}'})-[:CAUSES*2..6]->(v)\nRETURN [n IN nodes(p) | n.label] AS loop,\n       [r IN relationships(p) | r.polarity] AS signs;`)}`;
+}
+function constraintPanel(k){
+  return `<span class="tag hot">Binding constraint</span><h2>${esc(k.name)}</h2><p>${esc(k.story)}</p>
+  <p>Current constraint: <b>${esc(short(NODE[k.binding].label))}</b> (highlighted in pink).</p><h3>Evidence</h3>${evHTML(k.evidence)}`;
+}
+function overview(){
+  const top = Object.entries(M).sort((a,b) => b[1].betweenness - a[1].betweenness).slice(0,6);
+  return `<h2>How to read the map</h2>
+  <p><b>Structure</b> shows who supplies, makes, funds or restricts whom. Node size is <i>betweenness</i>: how many paths in the system run through it. A pink ring marks a bottleneck.</p>
+  <p><b>Causal loops</b> shows variables and their influence: <span style="color:var(--sky)">+</span> they move together, <span style="color:var(--pink)">−</span> they move in opposite directions. Pick a loop above.</p>
+  <h3>Highest betweenness</h3>${top.map(([id,m]) => `<div class="ev"><a href="#" data-node="${esc(id)}">${esc(short(NODE[id].label))}</a> <small>${m.betweenness.toFixed(2)} · ${m.downstream.length} downstream nodes</small></div>`).join("")}`;
+}
+
+function sourcePanel(id){
+  const s = SRC[id], st = STATS[id], claims = [];
+  for (const kind of ["nodes","edges","causal","constraints"]) for (const o of G[kind]) for (const e of (o.evidence||[])) if (e.source === id) claims.push({o, kind, e});
+  const cs = DATA.cites.filter(c => c.from === id).sort((a,b) => (b.kind==="cites") - (a.kind==="cites") || b.count - a.count);
+  return `<span class="tag">${esc(s.kind)}</span><span class="tag">${s.share==="public" ? "Shareable" : "Private copy"}</span>${PDFS.has(id) ? `<span class="tag">PDF in repo</span>` : `<span class="tag hot">PDF pending</span>`}
+  <h2>${esc(s.title)}</h2>${s.perspective ? `<p class="pend">⚠ ${esc(s.perspective)}</p>` : ""}<p class="lede">${esc(s.publisher)} · ${esc(s.authors)} · ${esc(s.date)} · <a href="${esc(s.url)}">open original</a></p>
+  <div class="cols" style="gap:12px;margin:14px 0"><div class="stat"><div class="big">${st.claims}</div><span>claims backed</span></div><div class="stat"><div class="big">${st.verified}</div><span>quotes verified</span></div><div class="stat"><div class="big">${st.cited_by.length}</div><span>sources cite it</span></div></div>
+  <h3>Claims it backs</h3>${claims.map(c => `<div class="ev conf-${esc(c.e.confidence)}"><a href="#" data-goto="${esc(c.o.id)}" data-kind="${c.kind}">${esc(targetName(c.o))}</a>: ${esc(c.e.claim)}${quoteHTML(c.e)}</div>`).join("") || `<p class="lede">None yet.</p>`}
+  <h3>Whom it cites</h3>${cs.map(c => `<div class="ev"><a href="#" data-org="${esc(c.to)}">${esc(ORGS[c.to].name)}</a> <small>${c.kind} · ${c.count}×</small><small>${esc(c.example)}</small></div>`).join("") || `<p class="lede">No organisations detected.</p>`}
+  ${st.cited_by.length ? `<h3>Cited by</h3>${st.cited_by.map(b => `<div class="ev"><a href="#" data-src="${esc(b)}">${esc(SRC[b].title)}</a></div>`).join("")}` : ""}
+  ${q("SQL (exports/sources.sqlite)", `SELECT o.name, c.kind, c.n\nFROM citations c JOIN orgs o ON o.id = c.org_id\nWHERE c.source_id = '${id}'\nORDER BY c.n DESC;`)}`;
+}
+function orgPanel(o){
+  const docs = pubOf[o] || [];
+  return `<span class="tag">${esc(ORGS[o].kind)}</span><h2>${esc(ORGS[o].name)}</h2>
+  ${docs.length ? `<h3>Its documents in the map</h3>${docs.map(d => `<div class="ev"><a href="#" data-src="${esc(d)}">${esc(SRC[d].title)}</a> <small>${STATS[d].claims} claims</small></div>`).join("")}` : `<p class="lede">Not a registered source: it enters the map only through what other sources cite.</p>`}
+  <h3>Cited or mentioned by ${citedBy[o]?.size || 0} source(s)</h3>${DATA.cites.filter(c => c.to === o).sort((a,b) => b.count - a.count).map(c => `<div class="ev"><a href="#" data-src="${esc(c.from)}">${esc(SRC[c.from].title)}</a> <small>${c.kind} · ${c.count}×</small></div>`).join("")}
+  ${q("SQL: who relies on this organisation?", `SELECT s.title, c.kind, c.n\nFROM citations c JOIN sources s ON s.id = c.source_id\nWHERE c.org_id = '${o}'\nORDER BY c.n DESC;`)}`;
+}
+function citePanel(id){
+  const l = SG.links.find(x => x.id === id); if (!l) return sourcesOverview();
+  const s = SRC[l.from];
+  if (l.rel === "published") return `<h2>${esc(s.title)}</h2><p>Published by <b>${esc(ORGS[s.org].name)}</b>.</p>`;
+  if (l.rel === "links") return `<h2>${esc(s.title)}</h2><p>Links directly to <b>${esc(SRC[l.to].title)}</b>.</p>`;
+  return `<span class="tag">${l.rel === "cites" ? "Cites" : "Mentions"}</span><h2>${esc(srcLabel(s))} → ${esc(ORGS[l.cite.to].name)}</h2><p>${l.cite.count} occurrence(s) in the text. Example:</p><div class="ev"><small>${esc(l.cite.example)}</small></div>
+  <p class="lede">"Cites" means the name appears next to attribution words such as <i>according to</i>, <i>estimates</i> or <i>reported</i>; otherwise it counts as a mention.</p>`;
+}
+function sourcesOverview(){
+  const top = Object.entries(citedBy).sort((a,b) => b[1].size - a[1].size).slice(0,8);
+  const nv = Object.values(STATS).reduce((a,s) => a + s.verified, 0), nc = Object.values(STATS).reduce((a,s) => a + s.claims, 0);
+  return `<h2>How to read the source map</h2><p>Coloured circles are the documents behind the map, sized by how many claims they back. Grey squares are organisations those documents cite; when you highlight a kind of source, the squares that stay lit are the organisations it cites, not documents of that kind. A <span style="color:var(--lav)">dotted line</span> joins a document to its publisher, shown only when other sources cite that publisher; a <span style="color:var(--sky)">blue line</span> means it cites that organisation, thicker for more citations.</p>
+  ${CFG.html.sources_note ? `<p>${CFG.html.sources_note}</p>` : ""}
+  <div class="stat" style="margin:14px 0"><div class="big">${nv}/${nc}</div><span>claims whose quote was found in the PDF</span></div>
+  ${top.length ? "<h3>Most-cited organisations</h3>" : ""}${top.map(([o,s]) => `<div class="ev"><a href="#" data-org="${esc(o)}">${esc(ORGS[o].name)}</a> <small>${s.size} sources</small></div>`).join("")}`;
+}
+
+function select(sel){
+  if (!sel && active?.loop) return;   // clicking the background keeps the chosen loop
+  selected = sel; active = null; render();
+}
+function render(){
+  const p = document.getElementById("panel");
+  p.innerHTML = view === "sources"
+    ? (selected?.node ? (selected.node.startsWith("o:") ? orgPanel(selected.node.slice(2)) : sourcePanel(selected.node)) : selected?.edge ? citePanel(selected.edge) : sourcesOverview())
+    : active?.loop ? loopPanel(active.loop) : active?.constraint ? constraintPanel(active.constraint)
+    : selected?.node ? nodePanel(selected.node) : selected?.edge ? edgePanel(selected.edge) : overview();
+  p.scrollTop = 0;
+  document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === (active?.loop?.id || active?.constraint?.id || active?.kind)));
+  highlight();
+}
+function goTo(id, k){
+  if (k === "loops") { setView("causal"); active = {loop:G.loops.find(l => l.id === id)}; render(); }
+  else if (k === "constraints") { setView("structure"); active = {constraint:G.constraints.find(c => c.id === id)}; render(); }
+  else if (k === "causal") { setView("causal"); select({edge:id}); }
+  else if (k === "edges") { setView("structure"); select({edge:id}); }
+  else { setView(NODE[id].type === "variable" ? "causal" : "structure"); select({node:id}); }
+}
+document.getElementById("panel").addEventListener("click", e => {
+  const t = e.target.closest("[data-node],[data-edge],[data-src],[data-org],[data-goto],#removal,[data-copy]"); if (!t) return; e.preventDefault();
+  if (t.dataset.src) { if (view !== "sources") setView("sources"); select({node:t.dataset.src}); return; }
+  if (t.dataset.org) { if (view !== "sources") setView("sources"); select({node:"o:" + t.dataset.org}); return; }
+  if (t.dataset.goto) { goTo(t.dataset.goto, t.dataset.kind); return; }
+  if (t.dataset.node) { if (view!=="structure") setView("structure"); select({node:t.dataset.node}); }
+  else if (t.dataset.edge) { const isC = t.dataset.edge.startsWith("c"); if ((view==="causal")!==isC) setView(isC?"causal":"structure"); active=null; select({edge:t.dataset.edge}); }
+  else if (t.id==="removal") { active = active?.removal ? null : {removal:true}; render(); }
+  else if (t.dataset.copy!==undefined) { navigator.clipboard?.writeText(t.parentElement.nextElementSibling.textContent).then(()=>{t.textContent="Copiado";},()=>{t.textContent="No se pudo copiar";}); }
+});
+
+function chips(){
+  const items = view==="sources" ? [["report","Reports"],["analysis","Analysis"],["news","News"],["academic","Academic"]].filter(([k]) => DATA.sources.some(s => s.kind === k)).map(([k,t]) => ({k, t, a:{kind:k}})) : view==="causal" ? G.loops.map(l => ({k:l.id, t:`${l.id} · ${l.name}`, a:{loop:l}})) : G.constraints.map(k => ({k:k.id, t:`${k.id} · ${k.name}`, a:{constraint:k}}));
+  const el = document.getElementById("chips");
+  if (!items.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<span class="lede" style="font-size:14px;margin-right:4px">${view==="sources"?"Highlight:":view==="causal"?"Loops:":"Constraints:"}</span>` + items.map(i => `<button data-k="${esc(i.k)}" aria-pressed="false">${esc(i.t)}</button>`).join("");
+  el.querySelectorAll("button").forEach((b,i) => b.onclick = () => { const on = (active?.loop?.id||active?.constraint?.id||active?.kind)===items[i].k; active = on ? null : items[i].a; selected = null; render(); });
+}
+function setView(v){
+  view = v; active = null; selected = null;
+  document.getElementById("v-structure").setAttribute("aria-pressed", v==="structure");
+  document.getElementById("v-causal").setAttribute("aria-pressed", v==="causal");
+  document.getElementById("v-sources").setAttribute("aria-pressed", v==="sources");
+  chips(); legend(); draw(); render();
+}
+function legend(){
+  if (view === "sources") { document.getElementById("legend").innerHTML = Object.entries(KIND_COLOR).map(([k,c]) => `<span><i style="background:${c}"></i>${k[0].toUpperCase()+k.slice(1)}</span>`).join("") + `<span><i style="background:#5f7f9f;border-radius:2px"></i>Organisation cited (square)</span><span style="color:var(--lav)">· · · published by</span><span style="color:var(--sky)">── cites</span><span>- - mentions</span>`; return; }
+  const types = view==="structure" ? Object.keys(TYPES).filter(t => t !== "variable") : ["variable"];
+  const used = new Set(G.edges.map(e => relStyle(e.rel)));
+  document.getElementById("legend").innerHTML = types.map(t => `<span><i style="background:${COLOR[t]}"></i>${TYPE_ES[t]}</span>`).join("")
+   + (view==="structure"
+     ? `<span><i style="background:transparent;border:2px solid var(--pink)"></i>Bottleneck</span><span style="color:var(--sky)">── ${esc(CFG.layout?.flow_label || "flow")}</span>${used.has("restrict") ? `<span style="color:var(--pink)">- - restriction</span>` : ""}${used.has("fund") ? `<span>· · · funding</span>` : ""}`
+     : `<span style="color:var(--sky)">── + same direction</span><span style="color:var(--pink)">- - − opposite direction</span><span>‖ delay</span>`);
+}
+document.getElementById("v-structure").onclick = () => setView("structure");
+document.getElementById("v-causal").onclick = () => setView("causal");
+document.getElementById("v-sources").onclick = () => setView("sources");
+
+/* ---------- full-screen focus mode ---------- */
+const fsbtn = document.getElementById("fsbtn"), panelbtn = document.getElementById("panelbtn"), fbar = document.getElementById("focusbar");
+const barEl = document.querySelector("header .bar"), chipsEl = document.getElementById("chips"), barHome = barEl.parentNode;
+function setFocus(on){
+  document.body.classList.toggle("focus", on);
+  fsbtn.textContent = on ? "Exit full screen" : "⤢ Full screen"; fsbtn.setAttribute("aria-pressed", on);
+  if (on) {
+    fbar.append(barEl, chipsEl);
+    try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch (_) {}
+  } else {
+    barHome.append(barEl, chipsEl);
+    document.body.classList.remove("nopanel"); panelbtn.textContent = "Hide details"; panelbtn.setAttribute("aria-pressed", false);
+    try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (_) {}
+  }
+  hideTip();
+}
+fsbtn.onclick = () => setFocus(!document.body.classList.contains("focus"));
+panelbtn.onclick = () => { const off = document.body.classList.toggle("nopanel"); panelbtn.textContent = off ? "Show details" : "Hide details"; panelbtn.setAttribute("aria-pressed", off); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("focus")) setFocus(false); });
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("focus")) setFocus(false); });
+document.getElementById("q").addEventListener("input", highlight);
+
+/* ---------- bottom band ---------- */
+const nEv = [...G.edges, ...G.causal].reduce((a,e) => a + e.evidence.length, 0);
+document.getElementById("bottom").innerHTML = `
+ <div><h2>The model in numbers</h2><div class="cols" style="gap:14px">
+  <div class="stat"><div class="big">${G.nodes.filter(n=>n.type!=="variable").length}</div><span>actors, technologies and policies</span></div>
+  <div class="stat"><div class="big">${G.loops.length}</div><span>feedback loops</span></div>
+  <div class="stat"><div class="big">${nEv}</div><span>sourced claims</span></div>
+  <div class="stat"><div class="big">${PDFS.size}/${DATA.sources.length}</div><span>sources with a PDF in the repo</span></div>
+  <div class="stat"><div class="big">${Object.values(STATS).reduce((a,x) => a + x.verified, 0)}</div><span>quotes verified against the PDF</span></div></div>
+  <p class="lede" style="margin-top:16px">Data as of ${esc(G.meta.as_of)}. <span class="ok">High</span> confidence = institutional report or official data; <span style="color:var(--sky)">medium</span> = specialist analysis; <span class="pend">low</span> = estimate or industry rumour. Arrows marked as contested have evidence on both sides.</p></div>
+`;
+
+
+const STEPS = CFG.process?.steps || [];
+if (!STEPS.length && !CFG.html.process_intro) document.getElementById("how").hidden = true;
+document.getElementById("process").innerHTML = STEPS.map(([t,d],i) => `<div class="stat"><div class="big">${i+1}</div><h3 style="margin-top:6px">${t}</h3><p style="font-size:15px">${d}</p></div>`).join("");
+const GL = DATA.glossary;
+const mapLabel = (id, k) => k === "loops" ? id + " " + G.loops.find(l => l.id === id).name : k === "constraints" ? id : k === "nodes" ? short(NODE[id].label) : id;
+document.getElementById("gloss").innerHTML = [...new Set(GL.map(t => t.group))].map(gname => `<h3>${esc(gname)}</h3><div class="g">${GL.filter(t => t.group === gname).map(t => `<details><summary>${esc(t.term)}</summary>
+  <p style="font-size:15px;margin-top:6px">${esc(t.definition)}</p>
+  <p style="font-size:15px"><b>In this map:</b> ${esc(t.in_map)} ${(t.map||[]).map(m => `<a href="#graph" data-goto="${esc(m)}" data-kind="${esc(t.kinds[m])}">${esc(mapLabel(m, t.kinds[m]))}</a>`).join(" · ")}</p>
+  <p class="src">${t.refs.length ? t.refs.map(r => { const s = SRC[r.source]; return `<small>${esc(s.authors)} (${esc(s.date.slice(0,4))}). <a href="${esc(s.url)}">${esc(s.title)}</a>${r.locator ? ", " + esc(r.locator) : ""}${r.status === "verified" ? ` · <span class="ok">quote verified${r.pdf_page ? ", PDF p. " + r.pdf_page : ""}</span>` : ""}</small>`; }).join("") : `<small class="pend">No source yet: this term needs a citation.</small>`}</p></details>`).join("")}</div>`).join("");
+document.getElementById("gloss").addEventListener("click", e => {
+  const a = e.target.closest("[data-goto]"); if (!a) return; e.preventDefault();
+  goTo(a.dataset.goto, a.dataset.kind); document.getElementById("graph").scrollIntoView({behavior:"smooth"});
+});
+
+const COLS = [["title","Source"],["publisher","Publisher"],["kind","Kind"],["date","Date"],["claims","Claims"],["verified","Verified"],["cites","Cites"],["cited","Cited by"],["pdf","PDF"]];
+let sortKey = "claims", sortDir = -1;
+function table(){
+  const rows = DATA.sources.map(s => ({id:s.id, title:s.title, publisher:s.publisher, kind:s.kind, date:s.date, claims:STATS[s.id].claims, verified:STATS[s.id].verified, cites:STATS[s.id].cites, cited:STATS[s.id].cited_by.length, pdf:PDFS.has(s.id) ? "yes" : "pending"}))
+    .sort((a,b) => (a[sortKey] > b[sortKey] ? 1 : a[sortKey] < b[sortKey] ? -1 : 0) * sortDir);
+  document.getElementById("stable").innerHTML = `<thead><tr>${COLS.map(([k,t]) => `<th><button data-sort="${k}">${t}${k===sortKey ? (sortDir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("")}</tr></thead><tbody>${rows.map(x => `<tr><td><a href="#" data-src="${esc(x.id)}">${esc(x.title)}</a></td><td>${esc(x.publisher)}</td><td>${esc(x.kind)}</td><td>${esc(x.date)}</td><td class="num">${x.claims}</td><td class="num">${x.verified}</td><td class="num">${x.cites}</td><td class="num">${x.cited}</td><td class="${x.pdf==="yes" ? "ok" : "pend"}">${x.pdf}</td></tr>`).join("")}</tbody>`;
+}
+document.getElementById("stable").addEventListener("click", e => {
+  const b = e.target.closest("[data-sort]");
+  if (b) { const k = b.dataset.sort; sortDir = k === sortKey ? -sortDir : (["title","publisher","kind"].includes(k) ? 1 : -1); sortKey = k; table(); return; }
+  const a = e.target.closest("[data-src]");
+  if (a) { e.preventDefault(); setView("sources"); select({node:a.dataset.src}); document.getElementById("graph").scrollIntoView({behavior:"smooth"}); }
+});
+table();
+
+new ResizeObserver(() => { clearTimeout(window.__rz); window.__rz = setTimeout(draw, 150); }).observe(document.getElementById("graph"));
+setView("structure");
+select(CFG.start?.node && NODE[CFG.start.node] ? {node:CFG.start.node} : null);
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+</body></html>

@@ -1,0 +1,394 @@
+{
+ "title": "Chip and AI systems map",
+ "search_description": "Interactive systems map of the global semiconductor supply chain for AI: actors, bottlenecks, export controls and feedback loops, plus a citation map and sortable database of its sources. Every node shows a key insight on hover and its evidence, verbatim quote, page and the equivalent Cypher and SPARQL query. Deep blue background with sky, mint and pink nodes.",
+ "meta": "An open, evidence-backed systems map · data as of 15 December 2026",
+ "headline": "AI runs on half a dozen bottlenecks",
+ "lede": "An interactive map of the global chip supply chain behind artificial intelligence: who makes what, who depends on whom, where the chokepoints are, and the feedback loops driving the US–China contest. Every arrow is backed by a public source, with the exact quote and page.",
+ "intro": {
+  "What you can learn": [
+   "Where the real bottlenecks are (EUV lithography, HBM memory, CoWoS packaging, critical minerals) and who controls them",
+   "How export controls ripple through the system, including effects nobody intended",
+   "How to read and build a systems map: feedback loops, archetypes, knowledge graphs and evidence"
+  ],
+  "What you can do here": [
+   "**Full screen**: explore the map on its own; hover any node for its key insight",
+   "**Structure**: click an actor to see its evidence, or simulate what happens if it disappears",
+   "**Causal loops**: pick a loop to see how it reinforces or balances the system",
+   "**Sources**: check which document backs each claim and whom it cites"
+  ],
+  "Go further": [
+   "Look up any term in the [glossary](#glossary)",
+   "Read [how this map was built](#how), step by step",
+   "Get the [repository on GitHub]({repo}) to add sources or build a map of your own"
+  ]
+ },
+ "start": {
+  "node": "cowos",
+  "note": "Start below, or press **Full screen** on the map to focus on it. It opens on **CoWoS packaging**, the bottleneck that limited AI chip supply."
+ },
+ "repo": "https://github.com/eresuntomatito/chip-systems-map",
+ "namespace": "https://example.org/chipmap/",
+ "featured": true,
+ "layout": {
+  "columns": 7,
+  "bands": {
+   "top": 0.1,
+   "upper": 0.32,
+   "middle": 0.5,
+   "lower": 0.72,
+   "bottom": 0.9
+  },
+  "note": "Structure view: column = position along the supply chain (inputs left, users right); band = vertical lane (top: US/allied policy, upper: Western actors, lower: Chinese actors, bottom: Chinese policy).",
+  "flow_label": "flow of inputs"
+ },
+ "node_types": {
+  "company": {
+   "label": "Company",
+   "color": "var(--sky)"
+  },
+  "technology": {
+   "label": "Technology / capability",
+   "color": "var(--mint)"
+  },
+  "resource": {
+   "label": "Resource",
+   "color": "var(--lav)"
+  },
+  "policy": {
+   "label": "Policy",
+   "color": "var(--rose)"
+  },
+  "government": {
+   "label": "Government",
+   "color": "var(--gov)"
+  },
+  "variable": {
+   "label": "Causal variable",
+   "color": "var(--var)"
+  }
+ },
+ "relations": {
+  "supplies": {
+   "label": "supplies",
+   "flow": true
+  },
+  "produces": {
+   "label": "produces",
+   "flow": true
+  },
+  "enables": {
+   "label": "enables",
+   "flow": true
+  },
+  "input_to": {
+   "label": "is an input to",
+   "flow": true
+  },
+  "funds": {
+   "label": "funds",
+   "flow": true,
+   "style": "fund"
+  },
+  "designs_for": {
+   "label": "designs for (fab)"
+  },
+  "restricts": {
+   "label": "restricts",
+   "style": "restrict"
+  },
+  "enacts": {
+   "label": "enacts"
+  },
+  "licenses": {
+   "label": "licenses"
+  },
+  "pressures": {
+   "label": "pressures",
+   "style": "restrict"
+  }
+ },
+ "organisations": {
+  "semianalysis": {
+   "name": "SemiAnalysis",
+   "kind": "analyst",
+   "pattern": "semianalysis"
+  },
+  "epoch": {
+   "name": "Epoch AI",
+   "kind": "research",
+   "pattern": "epoch ai"
+  },
+  "usgs": {
+   "name": "US Geological Survey",
+   "kind": "agency",
+   "pattern": "(?-i:\\bUSGS\\b)|geological survey"
+  },
+  "bis": {
+   "name": "BIS (US Commerce)",
+   "kind": "agency",
+   "pattern": "bureau of industry and security|(?-i:\\bBIS\\b)"
+  },
+  "fedreg": {
+   "name": "Federal Register",
+   "kind": "agency",
+   "pattern": "federal register"
+  },
+  "uscc": {
+   "name": "US-China Commission (USCC)",
+   "kind": "agency",
+   "pattern": "(?-i:\\bUSCC\\b)|economic and security review commission"
+  },
+  "crs": {
+   "name": "Congressional Research Service",
+   "kind": "agency",
+   "pattern": "congressional research service|(?-i:\\bCRS\\b)"
+  },
+  "mofcom": {
+   "name": "China MOFCOM",
+   "kind": "agency",
+   "pattern": "(?-i:\\bMOFCOM\\b)|china's ministry of commerce"
+  },
+  "csis": {
+   "name": "CSIS",
+   "kind": "think-tank",
+   "pattern": "(?-i:\\bCSIS\\b)|center for strategic and international studies"
+  },
+  "cset": {
+   "name": "CSET",
+   "kind": "think-tank",
+   "pattern": "(?-i:\\bCSET\\b)|center for security and emerging technology"
+  },
+  "rand": {
+   "name": "RAND",
+   "kind": "think-tank",
+   "pattern": "(?-i:\\bRAND\\b)"
+  },
+  "brookings": {
+   "name": "Brookings",
+   "kind": "think-tank",
+   "pattern": "brookings"
+  },
+  "carnegie": {
+   "name": "Carnegie Endowment",
+   "kind": "think-tank",
+   "pattern": "carnegie endowment|(?-i:\\bCarnegie\\b)"
+  },
+  "rusi": {
+   "name": "RUSI",
+   "kind": "think-tank",
+   "pattern": "(?-i:\\bRUSI\\b)|royal united services"
+  },
+  "ui": {
+   "name": "Swedish Inst. of Int'l Affairs",
+   "kind": "think-tank",
+   "pattern": "swedish institute of international affairs"
+  },
+  "sia": {
+   "name": "Semiconductor Industry Assoc.",
+   "kind": "industry",
+   "pattern": "semiconductor industry association|(?-i:\\bSIA\\b)"
+  },
+  "bcg": {
+   "name": "BCG",
+   "kind": "consultancy",
+   "pattern": "boston consulting group|(?-i:\\bBCG\\b)"
+  },
+  "semi": {
+   "name": "SEMI",
+   "kind": "industry",
+   "pattern": "(?-i:\\bSEMI\\b)"
+  },
+  "gartner": {
+   "name": "Gartner",
+   "kind": "analyst",
+   "pattern": "gartner"
+  },
+  "trendforce": {
+   "name": "TrendForce",
+   "kind": "analyst",
+   "pattern": "trendforce"
+  },
+  "techinsights": {
+   "name": "TechInsights",
+   "kind": "analyst",
+   "pattern": "techinsights"
+  },
+  "counterpoint": {
+   "name": "Counterpoint",
+   "kind": "analyst",
+   "pattern": "counterpoint research"
+  },
+  "futurum": {
+   "name": "Futurum Group",
+   "kind": "analyst",
+   "pattern": "futurum"
+  },
+  "bloomberg": {
+   "name": "Bloomberg",
+   "kind": "media",
+   "pattern": "bloomberg"
+  },
+  "reuters": {
+   "name": "Reuters",
+   "kind": "media",
+   "pattern": "reuters"
+  },
+  "nikkei": {
+   "name": "Nikkei",
+   "kind": "media",
+   "pattern": "nikkei"
+  },
+  "ft": {
+   "name": "Financial Times",
+   "kind": "media",
+   "pattern": "financial times"
+  },
+  "wsj": {
+   "name": "Wall Street Journal",
+   "kind": "media",
+   "pattern": "wall street journal|(?-i:\\bWSJ\\b)"
+  },
+  "nyt": {
+   "name": "New York Times",
+   "kind": "media",
+   "pattern": "new york times|nytimes"
+  },
+  "scmp": {
+   "name": "South China Morning Post",
+   "kind": "media",
+   "pattern": "south china morning post|(?-i:\\bSCMP\\b)"
+  },
+  "digitimes": {
+   "name": "DIGITIMES",
+   "kind": "media",
+   "pattern": "digitimes"
+  },
+  "tomshardware": {
+   "name": "Tom's Hardware",
+   "kind": "media",
+   "pattern": "tom.s hardware"
+  },
+  "techcrunch": {
+   "name": "TechCrunch",
+   "kind": "media",
+   "pattern": "techcrunch"
+  },
+  "cnbc": {
+   "name": "CNBC",
+   "kind": "media",
+   "pattern": "(?-i:\\bCNBC\\b)"
+  },
+  "taipeitimes": {
+   "name": "Taipei Times",
+   "kind": "media",
+   "pattern": "taipei times"
+  },
+  "theregister": {
+   "name": "The Register",
+   "kind": "media",
+   "pattern": "the register"
+  },
+  "spglobal": {
+   "name": "S&P Global",
+   "kind": "media",
+   "pattern": "s&p global"
+  },
+  "washtimes": {
+   "name": "Washington Times",
+   "kind": "media",
+   "pattern": "washington times"
+  },
+  "fortune": {
+   "name": "Fortune",
+   "kind": "media",
+   "pattern": "(?-i:\\bFortune\\b)"
+  },
+  "benzinga": {
+   "name": "Benzinga",
+   "kind": "media",
+   "pattern": "benzinga"
+  },
+  "wccftech": {
+   "name": "Wccftech",
+   "kind": "media",
+   "pattern": "wccftech"
+  },
+  "comsoc": {
+   "name": "IEEE ComSoc",
+   "kind": "media",
+   "pattern": "comsoc"
+  },
+  "substrate": {
+   "name": "The Substrate",
+   "kind": "media",
+   "pattern": "the substrate"
+  },
+  "isec": {
+   "name": "International Security (journal)",
+   "kind": "academic",
+   "pattern": "international security"
+  },
+  "foreignaffairs": {
+   "name": "Foreign Affairs",
+   "kind": "media",
+   "pattern": "foreign affairs"
+  },
+  "newyorker": {
+   "name": "The New Yorker",
+   "kind": "media",
+   "pattern": "new yorker"
+  },
+  "cts": {
+   "name": "Center for Technology and Statecraft",
+   "kind": "think-tank",
+   "pattern": "center for technology and statecraft"
+  },
+  "telegeography": {
+   "name": "TeleGeography",
+   "kind": "analyst",
+   "pattern": "telegeography"
+  },
+  "sayari": {
+   "name": "Sayari",
+   "kind": "analyst",
+   "pattern": "sayari"
+  },
+  "bloomberg_econ": {
+   "name": "Bloomberg Economics",
+   "kind": "analyst",
+   "pattern": "bloomberg economics"
+  }
+ },
+ "notes": {
+  "sources": "Watch for organisations many sources lean on: two sources that agree only because both repeat the same analyst are not independent evidence. The HBM bottleneck (K1) is an example: The Substrate cites SemiAnalysis seven times."
+ },
+ "process": {
+  "intro": "Built in one session by Luis Aaron Avilés working with Claude as an AI agent: the human set the scope and supplied the sources, the agent researched, modelled, coded and verified. Full write-up in [docs/how-it-was-built.md]({repo}/blob/main/docs/how-it-was-built.md); code, data and guides in the [GitHub repository]({repo}).",
+  "steps": [
+   [
+    "Frame",
+    "A voice conversation set the question and three rules: public evidence only, a shareable repository, and a learning project."
+   ],
+   [
+    "Model",
+    "Web research fed a small ontology (actors, technologies, policies, causal variables). Every edge needs evidence; a validator checks loop signs and caught a mislabelled loop."
+   ],
+   [
+    "Back up",
+    "Every source is saved as a PDF with a pinned hash. Two downloads turned out to be dead pages and were replaced."
+   ],
+   [
+    "Verify",
+    "Every claim carries a verbatim quote, checked against the PDF with its page number. This caught claims attributed to the wrong source."
+   ],
+   [
+    "Map sources",
+    "Each text is scanned for the organisations it cites, revealing evidence that looked independent but was not."
+   ],
+   [
+    "Revise",
+    "Journalism and academic papers changed the model: the substitution spiral is now supported, revenue erosion is contested."
+   ]
+  ]
+ }
+}

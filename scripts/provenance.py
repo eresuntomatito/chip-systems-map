@@ -6,80 +6,34 @@ import json, re, shutil, sqlite3, subprocess
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-PDF_DIR, TEXT_DIR = ROOT / "sources" / "pdf", ROOT / "sources" / "text"
+ROOT = Path(__file__).resolve().parent.parent   # the repository (engine) root
+MAP_DIR = PDF_DIR = TEXT_DIR = None              # set per map by configure()
+ORGS = {}                                        # id -> (name, kind, regex), from the map's config
 
-# --------------------------------------------------------------- organisations
-# Organisations that sources cite or mention. `pattern` is a case-insensitive
-# regex; (?-i:...) marks a case-sensitive part (e.g. acronyms that are also words).
-ORGS = {
-    "semianalysis": ("SemiAnalysis", "analyst", r"semianalysis"),
-    "epoch": ("Epoch AI", "research", r"epoch ai"),
-    "usgs": ("US Geological Survey", "agency", r"(?-i:\bUSGS\b)|geological survey"),
-    "bis": ("BIS (US Commerce)", "agency", r"bureau of industry and security|(?-i:\bBIS\b)"),
-    "fedreg": ("Federal Register", "agency", r"federal register"),
-    "uscc": ("US-China Commission (USCC)", "agency", r"(?-i:\bUSCC\b)|economic and security review commission"),
-    "crs": ("Congressional Research Service", "agency", r"congressional research service|(?-i:\bCRS\b)"),
-    "mofcom": ("China MOFCOM", "agency", r"(?-i:\bMOFCOM\b)|china's ministry of commerce"),
-    "csis": ("CSIS", "think-tank", r"(?-i:\bCSIS\b)|center for strategic and international studies"),
-    "cset": ("CSET", "think-tank", r"(?-i:\bCSET\b)|center for security and emerging technology"),
-    "rand": ("RAND", "think-tank", r"(?-i:\bRAND\b)"),
-    "brookings": ("Brookings", "think-tank", r"brookings"),
-    "carnegie": ("Carnegie Endowment", "think-tank", r"carnegie endowment|(?-i:\bCarnegie\b)"),
-    "rusi": ("RUSI", "think-tank", r"(?-i:\bRUSI\b)|royal united services"),
-    "ui": ("Swedish Inst. of Int'l Affairs", "think-tank", r"swedish institute of international affairs"),
-    "sia": ("Semiconductor Industry Assoc.", "industry", r"semiconductor industry association|(?-i:\bSIA\b)"),
-    "bcg": ("BCG", "consultancy", r"boston consulting group|(?-i:\bBCG\b)"),
-    "semi": ("SEMI", "industry", r"(?-i:\bSEMI\b)"),
-    "gartner": ("Gartner", "analyst", r"gartner"),
-    "trendforce": ("TrendForce", "analyst", r"trendforce"),
-    "techinsights": ("TechInsights", "analyst", r"techinsights"),
-    "counterpoint": ("Counterpoint", "analyst", r"counterpoint research"),
-    "futurum": ("Futurum Group", "analyst", r"futurum"),
-    "bloomberg": ("Bloomberg", "media", r"bloomberg"),
-    "reuters": ("Reuters", "media", r"reuters"),
-    "nikkei": ("Nikkei", "media", r"nikkei"),
-    "ft": ("Financial Times", "media", r"financial times"),
-    "wsj": ("Wall Street Journal", "media", r"wall street journal|(?-i:\bWSJ\b)"),
-    "nyt": ("New York Times", "media", r"new york times|nytimes"),
-    "scmp": ("South China Morning Post", "media", r"south china morning post|(?-i:\bSCMP\b)"),
-    "digitimes": ("DIGITIMES", "media", r"digitimes"),
-    "tomshardware": ("Tom's Hardware", "media", r"tom.s hardware"),
-    "techcrunch": ("TechCrunch", "media", r"techcrunch"),
-    "cnbc": ("CNBC", "media", r"(?-i:\bCNBC\b)"),
-    "taipeitimes": ("Taipei Times", "media", r"taipei times"),
-    "theregister": ("The Register", "media", r"the register"),
-    "spglobal": ("S&P Global", "media", r"s&p global"),
-    "washtimes": ("Washington Times", "media", r"washington times"),
-    "fortune": ("Fortune", "media", r"(?-i:\bFortune\b)"),
-    "benzinga": ("Benzinga", "media", r"benzinga"),
-    "wccftech": ("Wccftech", "media", r"wccftech"),
-    "comsoc": ("IEEE ComSoc", "media", r"comsoc"),
-    "substrate": ("The Substrate", "media", r"the substrate"),
-    "isec": ("International Security (journal)", "academic", r"international security"),
-    "foreignaffairs": ("Foreign Affairs", "media", r"foreign affairs"),
-    "newyorker": ("The New Yorker", "media", r"new yorker"),
-    "cts": ("Center for Technology and Statecraft", "think-tank", r"center for technology and statecraft"),
-    "telegeography": ("TeleGeography", "analyst", r"telegeography"),
-    "sayari": ("Sayari", "analyst", r"sayari"),
-    "bloomberg_econ": ("Bloomberg Economics", "analyst", r"bloomberg economics"),
-}
-# Which organisation published each registered source (by id prefix).
-PUBLISHER = {
-    "cset": "cset", "sia-bcg": "sia", "crs": "crs", "carnegie": "carnegie", "ui-": "ui", "spglobal": "spglobal",
-    "toms": "tomshardware", "semianalysis": "semianalysis", "substrate": "substrate", "comsoc": "comsoc",
-    "digitimes": "digitimes", "futurum": "futurum", "taipeitimes": "taipeitimes", "rusi": "rusi",
-    "register": "theregister", "fortune": "fortune", "techcrunch": "techcrunch", "cnbc": "reuters",
-    "washtimes": "washtimes", "rand": "rand", "brookings": "brookings", "csis": "csis", "benzinga": "benzinga",
-    "wccftech": "wccftech", "farrell": "isec", "nyt": "nyt", "newyorker": "newyorker", "foreignaffairs": "foreignaffairs",
-}
 ATTRIB = re.compile(r"according to|estimat|report|cit(?:ed|ing|es)|data from|analys|said|says|figures|survey|research|note[sd]?\b|study|per\b", re.I)
 
 
+def configure(map_dir, config):
+    """Points the provenance layer at one map folder and its config.
+    Organisations to detect in citations come from config["organisations"]:
+    {id: {name, kind, pattern}}; `pattern` is a case-insensitive regex, and
+    (?-i:...) marks a case-sensitive part (acronyms that are also words)."""
+    global MAP_DIR, PDF_DIR, TEXT_DIR, ORGS
+    MAP_DIR = Path(map_dir)
+    PDF_DIR, TEXT_DIR = MAP_DIR / "sources" / "pdf", MAP_DIR / "sources" / "text"
+    ORGS = {k: (v["name"], v.get("kind", ""), v["pattern"]) for k, v in config.get("organisations", {}).items()}
+
+
+def find_maps(args):
+    """Map folders named on the command line, or every maps/*/ with a config.json."""
+    if args:
+        return [Path(a).resolve() for a in args]
+    return sorted(p.parent for p in (ROOT / "maps").glob("*/config.json"))
+
+
 def publisher_of(src):
-    if src.get("org"):
-        return src["org"]
-    return next((o for p, o in PUBLISHER.items() if src["id"].startswith(p)), None)
+    """The organisation that published a source: its `org` field in sources.json."""
+    return src.get("org")
 
 
 # --------------------------------------------------------------- text
@@ -268,12 +222,12 @@ def write_gitignore(sources):
     for s in sources:
         if s.get("share") == "public":
             lines += [f"!pdf/{s['id']}.pdf", f"!text/{s['id']}.txt"]
-    (ROOT / "sources" / ".gitignore").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (MAP_DIR / "sources" / ".gitignore").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 # --------------------------------------------------------------- glossary
 def glossary(terms, sources, texts, g, errors):
-    """Validates the glossary, verifies any quotes, and writes learn/00-glossary.md.
+    """Validates the glossary, verifies any quotes, and writes the map's GLOSSARY.md.
     Returns the terms with `kinds` (where each map link points) and quote status."""
     src = {s["id"]: s for s in sources}
     kinds = {}
@@ -306,7 +260,7 @@ def glossary(terms, sources, texts, g, errors):
     L = ["# Glossary", "",
          "Key terms for reading this map and for building maps like it. Each definition is written in plain",
          "words and cites where the concept comes from; *In this map* points to where you can see it.",
-         "Generated from `data/glossary.json` by `scripts/build.py`; edit the JSON, not this file.", ""]
+         "Generated from the map's `data/glossary.json` by `scripts/build.py`; edit the JSON, not this file.", ""]
     groups = []
     for t in terms:
         if t["group"] not in groups:
@@ -325,5 +279,5 @@ def glossary(terms, sources, texts, g, errors):
     for sid in used:
         s = src[sid]
         L.append(f"- {s['authors']} ({s['date'][:4]}). *{s['title']}*. {s['publisher']}. {s['url']}")
-    (ROOT / "learn" / "00-glossary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (MAP_DIR / "GLOSSARY.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     return terms

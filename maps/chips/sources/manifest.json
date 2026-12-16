@@ -1,0 +1,27 @@
+{
+ "cset-2021-supply-chain": {
+  "file": "sources/pdf/cset-2021-supply-chain.pdf",
+  "sha256": "319d942ba53468a6d5af97c9e46f6134fda2bf03958237e966bdc8c9cc8098ff",
+  "bytes": 4379560
+ },
+ "sia-bcg-2021-uncertain-era": {
+  "file": "sources/pdf/sia-bcg-2021-uncertain-era.pdf",
+  "sha256": "b33c40ebcb5756f76e887ba2664f97736252e68ba7bfbedc2d628ce2d7cbc08d",
+  "bytes": 10731975
+ },
+ "sia-bcg-2024-emerging-resilience": {
+  "file": "sources/pdf/sia-bcg-2024-emerging-resilience.pdf",
+  "sha256": "27040f69e8e036c927a193a8477e7d975a2ae35fb7e7cf37f759553fc14ff9cf",
+  "bytes": 10999253
+ },
+ "crs-r48642-export-controls": {
+  "file": "sources/pdf/crs-r48642-export-controls.pdf",
+  "sha256": "1b07af2a1cb31af03eee9c26784eee99161bfb2912d137903c1765989aed2e12",
+  "bytes": 1116706
+ },
+ "ui-2025-mineral-export-restrictions": {
+  "file": "sources/pdf/ui-2025-mineral-export-restrictions.pdf",
+  "sha256": "336f20b90da7550b1602940e9429162a359e12aa5ce8d6002dc486f496984e69",
+  "bytes": 4998158
+ }
+}

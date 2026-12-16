@@ -152,6 +152,15 @@ Pick a system you know well and spend one hour on steps 1–7:
 5. Find one source for each link, with a quote.
 6. Mark which link you are least sure of, and what evidence would change your mind.
 
+Then turn it into a working map in this repository:
+
+```bash
+python3 scripts/new_map.py "My system"     # copies maps/starter/ to maps/my-system/
+python3 scripts/build.py maps/my-system    # builds it; open maps/my-system/site/index.html
+```
+
+Read `maps/starter/` first: it is the thermostat from Meadows, the whole method in nine nodes and two loops. Replace its `config.json` vocabulary, then its sources and graph, rebuilding after each step so the validator catches mistakes early.
+
 ## References
 
 - Sterman, J. D. (2000). *Business Dynamics*, ch. 3 (the modelling process) and ch. 5 (causal loop diagrams). McGraw-Hill.

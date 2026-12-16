@@ -11,9 +11,9 @@ The process is itself an example of the ideas in [`learn/03-agentic-systems.md`]
 ```mermaid
 flowchart LR
     subgraph Inputs
-      A[data/sources.json<br>source registry] 
-      B[data/graph.json<br>nodes · edges · causal links<br>loops · constraints]
-      C[sources/pdf/*.pdf<br>evidence backups]
+      A[maps/&lt;map&gt;/data/sources.json<br>source registry] 
+      B[maps/&lt;map&gt;/data/graph.json<br>nodes · edges · causal links<br>loops · constraints]
+      C[maps/&lt;map&gt;/sources/pdf/*.pdf<br>evidence backups]
     end
     subgraph Build["scripts/build.py"]
       D[validate<br>ids · evidence · loop signs]
@@ -21,7 +21,7 @@ flowchart LR
       F[metrics<br>degree · betweenness<br>downstream reach]
     end
     subgraph Outputs
-      G[viz/index.html<br>interactive map, D3.js]
+      G[maps/&lt;map&gt;/site/index.html<br>interactive map, D3.js]
       H[exports/<br>RDF Turtle · Cypher · CSV<br>sources.sqlite]
       I[EVIDENCE_GAPS.md<br>SOURCES_TO_DOWNLOAD.md]
     end
@@ -30,18 +30,19 @@ flowchart LR
     B --> D --> E --> F --> G
     F --> H
     E --> I
-    J[sources/inbox/] -->|scripts/ingest.py| A
+    J[maps/&lt;map&gt;/sources/inbox/] -->|scripts/ingest.py| A
 ```
 
-**One source of truth, many views.** Everything a person might edit lives in two JSON files. Everything else (the visualization, the database, the RDF and Neo4j exports, the to-do lists) is *generated* by `scripts/build.py`, so it can never drift out of sync with the data.
+**One engine, many maps; one source of truth, many views.** Each map lives in its own folder under `maps/`, and everything a person might edit there lives in JSON files: `config.json` for the map's vocabulary and texts, `data/graph.json` and `data/sources.json` for the model and its evidence. Everything else (the visualization, the database, the RDF and Neo4j exports, the to-do lists) is *generated* by `scripts/build.py`, so it can never drift out of sync with the data.
 
 ### Data layer
 
 | File | Role |
 |---|---|
+| `config.json` | The map's vocabulary and presentation: node types and colours, relations (and which are flows), layout columns and bands, organisations to detect in citations, header texts and process steps. The engine has no topic of its own. |
 | `data/graph.json` | The model: 51 nodes (companies, governments, technologies, resources, policies and causal variables), 48 structural relationships, 28 causal links with polarity, 7 feedback loops and 2 binding constraints. Every node and relationship carries `evidence`: `{source, claim, quote, confidence}`. |
 | `data/sources.json` | The source registry: title, publisher, authors, date, kind (report, analysis, news, academic), URL, how to obtain the PDF, whether it may be shared, and, for interested parties, a `perspective` warning. |
-| `sources/pdf/` | One PDF per source, named `<id>.pdf`. A SHA-256 hash of each is pinned in `sources/manifest.json`. |
+| `sources/pdf/` (per map) | One PDF per source, named `<id>.pdf`. A SHA-256 hash of each is pinned in `sources/manifest.json`. |
 | `sources/text/` | Text extracted from each PDF; the raw material for quote checking and citation mapping. |
 
 The schema is documented in [`ontology.md`](ontology.md).
@@ -57,7 +58,7 @@ Pure Python standard library, so it runs anywhere with Python 3.9+.
 5. **Compute graph metrics.** Degree, betweenness centrality (Brandes' algorithm, implemented from scratch) and downstream reach over "flow" relationships (supplies, produces, enables, input_to, funds) for the "Simulate its removal" button.
 6. **Write outputs.** The SQLite database, the RDF/Turtle, Cypher and CSV exports, the gap report, the download checklist (deleted once complete), a `.gitignore` that keeps private PDFs out of git, and the visualization.
 
-### Visualization (`viz/template.html` → `viz/index.html`)
+### Visualization (`viz/template.html` → `maps/<map>/site/index.html`)
 
 A single self-contained HTML file: the build injects the data into the template, so the page works offline, from GitHub Pages (`docs/index.html`) or as a published web page. It uses **D3.js v7** force-directed layouts, with three views:
 
@@ -144,6 +145,14 @@ Luis asked that the project teach not only the content of the map but how to bui
 - **An orientation header** on the page and README: what this is, what you can learn, what you can do.
 - **Full-screen exploration with hover insights**: a focus mode that gives the map the whole screen, and a one-sentence `insight` on every node (a new field in the data, required by the validator) shown as a tooltip on hover: the "details on demand" principle applied one level earlier than the click.
 
+### Stage 9. Making it reusable
+
+Luis asked how much of the repository someone could reuse for a different topic. The honest answer was "the engine, but not without surgery": the chip map's title, colours, relation names, layout and even the list of organisations to detect were written into the code. The refactor separated the two:
+- **Engine from content.** Everything topic-specific moved into `maps/chips/config.json` or onto the nodes themselves (`column`, `band`). The template, scripts and guides no longer mention chips. The config doubles as the ontology: an undefined node type or relation is now a build error.
+- **A starter map and a scaffold.** `maps/starter/` is the smallest complete example, Meadows' thermostat (two balancing loops and shifting dominance, 15 verified quotes), and `scripts/new_map.py` copies it to start a new map.
+- **An agent contract.** `AGENTS.md` tells an AI agent the rules of the repository: the evidence rule, the build as the gate, and never committing private sources.
+- **Proof of no regression.** The chip map was rendered before and after in a headless browser: identical text, links and node positions.
+
 ## 3. Design decisions and why
 
 | Decision | Why |
@@ -154,6 +163,7 @@ Luis asked that the project teach not only the content of the map but how to bui
 | Separate "documents" from "organisations" | Makes citation chains and non-independent evidence visible. |
 | Public vs. private sources | Institutional reports are shared; copyrighted articles stay local. The map, quotes and hashes are always shareable. |
 | Git exclusion as an allowlist, not a blocklist | The first rule listed private files by name, so eight newly added PDFs with unfamiliar filenames slipped into a commit. Before publishing, the rule was inverted (everything private unless marked public) and the history was rewritten to remove them. |
+| Engine separate from content (`maps/<name>/config.json`) | The same code builds any map; a new topic is a new folder, not a fork of the code. Data-driven layout (`column`, `band`) replaced hand-written coordinates. |
 | Standard library only, single HTML file | Anyone can clone and run it without installing a stack. |
 | One commit per milestone | The git history doubles as a record of how the model evolved. |
 
@@ -161,5 +171,5 @@ Luis asked that the project teach not only the content of the map but how to bui
 
 - Citation detection is heuristic (pattern matching on organisation names), so it can over-count mentions and cannot tell *which* claim was copied.
 - Polarities are qualitative; the model explains structure, not magnitudes.
-- Open evidence gaps are listed in `EVIDENCE_GAPS.md`, and missing PDFs in `SOURCES_TO_DOWNLOAD.md`.
+- Open evidence gaps are listed in each map's `EVIDENCE_GAPS.md`, and missing PDFs in its `SOURCES_TO_DOWNLOAD.md`.
 - Possible next steps: pull academic citation data from OpenAlex; import sources from Zotero; turn the extraction step into an agent that proposes new claims for human review.

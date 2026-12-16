@@ -1,5 +1,5 @@
-<title>Chip and AI systems map</title>
-<meta name="claude:search" content="Interactive systems map of the global semiconductor supply chain for AI: actors, bottlenecks, export controls and feedback loops, plus a citation map and sortable database of its sources. Every node and arrow shows its evidence, verbatim quote, page and the equivalent Cypher and SPARQL query. Deep blue background with sky, mint and pink nodes.">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -17,6 +17,7 @@ h3{font-size:17px;margin:18px 0 6px}
 p{margin:0 0 10px;max-width:70ch}
 .lede{color:var(--mute);font-size:17px}
 .meta{color:var(--mute);font-size:14px;margin-bottom:8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:4px}
 .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 28px;margin:22px 0 6px}
 .intro h3{margin:0 0 6px;color:var(--sky)}.intro ul{margin:0;padding-left:18px;font-size:15px}.intro li{margin:0 0 5px}
 .start{font-size:15px;margin:14px 0 0}
@@ -88,25 +89,7 @@ body.focus.nopanel .stage{grid-template-columns:minmax(0,1fr)}body.focus.nopanel
 </style>
 
 <header class="band"><div class="wrap">
-  <p class="meta">An open, evidence-backed systems map · data as of 15 December 2026</p>
-  <h1>AI runs on half a dozen bottlenecks</h1>
-  <p class="lede">An interactive map of the global chip supply chain behind artificial intelligence: who makes what, who depends on whom, where the chokepoints are, and the feedback loops driving the US–China contest. Every arrow is backed by a public source, with the exact quote and page.</p>
-  <div class="intro">
-    <div><h3>What you can learn</h3><ul>
-      <li>Where the real bottlenecks are (EUV lithography, HBM memory, CoWoS packaging, critical minerals) and who controls them</li>
-      <li>How export controls ripple through the system, including effects nobody intended</li>
-      <li>How to read and build a systems map: feedback loops, archetypes, knowledge graphs and evidence</li></ul></div>
-    <div><h3>What you can do here</h3><ul>
-      <li><b>Full screen</b>: explore the map on its own; hover any node for its key insight</li>
-      <li><b>Structure</b>: click an actor to see its evidence, or simulate what happens if it disappears</li>
-      <li><b>Causal loops</b>: pick a loop to see how it reinforces or balances the system</li>
-      <li><b>Sources</b>: check which document backs each claim and whom it cites</li></ul></div>
-    <div><h3>Go further</h3><ul>
-      <li>Look up any term in the <a href="#glossary">glossary</a></li>
-      <li>Read <a href="#how">how this map was built</a>, step by step</li>
-      <li>Get the <a href="https://github.com/eresuntomatito/chip-systems-map">repository on GitHub</a> to add sources or build a map of your own</li></ul></div>
-  </div>
-  <p class="start">Start below, or press <b>Full screen</b> on the map to focus on it. It opens on <b>CoWoS packaging</b>, the bottleneck that limited AI chip supply.</p>
+  <!--{{HEADER}}-->
   <div class="bar" role="toolbar" aria-label="View">
     <button id="v-structure" aria-pressed="true">Structure</button>
     <button id="v-causal" aria-pressed="false">Causal loops</button>
@@ -146,7 +129,7 @@ body.focus.nopanel .stage{grid-template-columns:minmax(0,1fr)}body.focus.nopanel
 
 <section class="band" id="how"><div class="wrap">
   <h2>How this map was built</h2>
-  <p class="lede">Built in one session by Luis Aaron Avilés working with Claude as an AI agent: the human set the scope and supplied the sources, the agent researched, modelled, coded and verified. Full write-up in <a href="https://github.com/eresuntomatito/chip-systems-map/blob/main/docs/how-it-was-built.md">docs/how-it-was-built.md</a>; code, data and guides in the <a href="https://github.com/eresuntomatito/chip-systems-map">GitHub repository</a>.</p>
+  <p class="lede"><!--{{PROCESS_INTRO}}--></p>
   <div class="cols" id="process"></div>
 </div></section>
 
@@ -154,24 +137,24 @@ body.focus.nopanel .stage{grid-template-columns:minmax(0,1fr)}body.focus.nopanel
 <script>
 {
 const DATA = /*__DATA__*/null;
-const REPO = "https://github.com/eresuntomatito/chip-systems-map";
+const CFG = DATA.config, REPO = CFG.repo || "";
 const G = DATA.graph, M = DATA.metrics, PDFS = new Set(DATA.pdfs);
 const SRC = Object.fromEntries(DATA.sources.map(s => [s.id, s]));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const short = l => l.split(" (")[0];
 const NODE = Object.fromEntries(G.nodes.map(n => [n.id, n]));
-const COLOR = {company:"var(--sky)", technology:"var(--mint)", resource:"var(--lav)", policy:"var(--rose)", government:"var(--gov)", variable:"var(--var)"};
-const TYPE_ES = {company:"Company", technology:"Technology / capability", resource:"Resource", policy:"Policy", government:"Government", variable:"Causal variable"};
-const REL_ES = {supplies:"supplies", produces:"produces", enables:"enables", input_to:"is an input to", designs_for:"designs for (fab)", restricts:"restricts", enacts:"enacts", funds:"funds", licenses:"licenses", pressures:"pressures"};
-const FLOW = ["supplies","produces","enables","input_to","funds"];
-const COL = {zeiss:0,wafers:1,west_capital:5,servers:5,third_gov:6,minerals:0,eda:0,cn_mineral_controls:0, asml:1,equip_us_jp:1,nl_gov:1,match_act:1, euv:2,duv:2,nvidia:2,huawei:2,big_fund:2,cn_gov:2, tsmc:3,smic:3,hbm_makers:3,cxmt:3,chips_act:3,us_gov:3, logic:4,hbm:4,cowos:4,us_controls:4, accelerators:5,ascend:5, hyperscalers:6,remote:6,cn_labs:6};
-const CN = new Set(["CN"]);
+const TYPES = CFG.node_types || {}, RELS = CFG.relations || {}, BANDS = CFG.layout?.bands || {}, NCOLS = CFG.layout?.columns || 1;
+const COLOR = Object.fromEntries(Object.entries(TYPES).map(([k,v]) => [k, v.color || "var(--var)"]));
+const TYPE_ES = Object.fromEntries(Object.entries(TYPES).map(([k,v]) => [k, v.label || k]));
+const REL_ES = Object.fromEntries(Object.entries(RELS).map(([k,v]) => [k, v.label || k.replace(/_/g," ")]));
+const FLOW = Object.keys(RELS).filter(k => RELS[k].flow);
+const relStyle = r => RELS[r]?.style || (RELS[r]?.flow ? "flow" : "plain");
 const STATS = DATA.stats, ORGS = DATA.orgs;
 const KIND_COLOR = {report:"var(--mint)", analysis:"var(--sky)", news:"#ff8a65", academic:"#b388ff"};
 const citedBy = {}; DATA.cites.forEach(c => { (citedBy[c.to] ??= new Set()).add(c.from); });
 const pubOf = {}; DATA.sources.forEach(s => { if (s.org) (pubOf[s.org] ??= []).push(s.id); });
 const srcLabel = s => (s.kind === "academic"
-  ? s.authors.split(",")[0].trim().split(" ").pop() + (s.authors.includes(",") ? " et al." : "")
+  ? s.authors.replace(/\s*\([^)]*\)/g, "").split(",")[0].trim().split(" ").pop() + (s.authors.replace(/\s*\([^)]*\)/g, "").includes(",") ? " et al." : "")
   : s.publisher.split(" (")[0].split(" &")[0]) + " '" + s.date.slice(2,4);
 function sourceGraph(){
   // An organisation earns a square only if other sources cite it: at least two sources,
@@ -207,7 +190,8 @@ function nodesFor(v){ if (v === "sources") return SG.nodes; return G.nodes.filte
 function linkColor(l){
   if (l.kind === "p") return l.rel === "cites" ? "var(--sky)" : l.rel === "published" ? "var(--lav)" : "#5f7f9f";
   if (l.kind === "c") return l.polarity === "+" ? "var(--sky)" : "var(--pink)";
-  return ["restricts","pressures"].includes(l.rel) ? "var(--pink)" : FLOW.includes(l.rel) ? "var(--sky)" : "#5f7f9f";
+  const st = relStyle(l.rel);
+  return st === "restrict" ? "var(--pink)" : st === "flow" || st === "fund" ? "var(--sky)" : "#5f7f9f";
 }
 function marker(l){ const c = linkColor(l); return `url(#a-${c.includes("pink")?"pink":c.includes("sky")?"sky":"mute"})`; }
 
@@ -241,7 +225,7 @@ function draw(){
 
   const lg = root.append("g").selectAll("g").data(links).join("g").attr("class","lk");
   const path = lg.append("path").attr("class","link").attr("stroke", linkColor).attr("marker-end", marker)
-    .attr("stroke-dasharray", l => l.rel==="published" ? "2 3" : l.rel==="mentions" ? "4 4" : (l.kind==="c" && l.polarity==="-") || l.rel==="restricts" ? "5 4" : l.rel==="funds" ? "2 3" : null)
+    .attr("stroke-dasharray", l => l.rel==="published" ? "2 3" : l.rel==="mentions" ? "4 4" : (l.kind==="c" && l.polarity==="-") || (l.kind==="s" && relStyle(l.rel)==="restrict") ? "5 4" : l.kind==="s" && relStyle(l.rel)==="fund" ? "2 3" : null)
     .attr("stroke-width", l => l.rel==="cites" ? 1 + Math.min(3, Math.log2(1 + l.n)) : l.contested ? 1.2 : 1.6);
   const hitpath = lg.append("path").attr("stroke","transparent").attr("stroke-width",14).attr("fill","none").style("cursor","pointer")
     .on("click", (e,l) => { e.stopPropagation(); select({edge:l.id}); });
@@ -263,8 +247,9 @@ function draw(){
     .force("charge", d3.forceManyBody().strength(view==="structure"?-320:view==="sources"?-240:-900))
     .force("collide", d3.forceCollide().radius(n => r(n) + 26));
   if (view === "structure") {
-    sim.force("x", d3.forceX(n => 60 + (COL[n.id] ?? 3) / 6 * (W - 200)).strength(.55))
-       .force("y", d3.forceY(n => n.type==="policy"||n.type==="government" ? H*(n.region==="CN"?.9:.1) : CN.has(n.region) ? H*.72 : n.region ? H*.32 : H*.5).strength(.25));
+    // Layout comes from the data: each node's column (left→right) and band (vertical lane, see config.layout).
+    sim.force("x", d3.forceX(n => 60 + (n.column ?? (NCOLS - 1) / 2) / Math.max(1, NCOLS - 1) * (W - 200)).strength(.55))
+       .force("y", d3.forceY(n => H * (BANDS[n.band] ?? .5)).strength(.25));
   } else if (view === "sources") {
     sim.force("center", d3.forceCenter(W/2, H/2)).force("x", d3.forceX(n => n.type === "org" ? W*.68 : W*.32).strength(.07)).force("y", d3.forceY(H/2).strength(.06));
   } else {
@@ -317,7 +302,7 @@ function highlight(){
 function evHTML(list){
   if (!list?.length) return `<p class="lede">No evidence of its own: it rests on its relationships.</p>`;
   return list.map(e => { const s = SRC[e.source] || {};
-    const pdf = !PDFS.has(e.source) ? ` · <span class="pend">PDF pending</span>` : s.share === "public" ? ` · <a href="${REPO}/blob/main/sources/pdf/${esc(e.source)}.pdf">PDF</a>` : ` · PDF archived privately`;
+    const pdf = !PDFS.has(e.source) ? ` · <span class="pend">PDF pending</span>` : s.share === "public" && REPO ? ` · <a href="${REPO}/blob/main/${esc(CFG.path)}/sources/pdf/${esc(e.source)}.pdf">PDF</a>` : ` · PDF archived privately`;
     return `<div class="ev conf-${esc(e.confidence)}">${esc(e.claim)}${quoteHTML(e)}<small><a href="#" data-src="${esc(e.source)}">${esc(s.publisher)}</a>, ${esc(s.date)} · ${esc(e.confidence)} confidence · <a href="${esc(s.url)}">source</a>${pdf}</small></div>`; }).join("");
 }
 function q(title, code){ return `<div class="qhead"><h3>${esc(title)}</h3><button data-copy>Copy</button></div><pre>${esc(code)}</pre>`; }
@@ -398,9 +383,9 @@ function sourcesOverview(){
   const top = Object.entries(citedBy).sort((a,b) => b[1].size - a[1].size).slice(0,8);
   const nv = Object.values(STATS).reduce((a,s) => a + s.verified, 0), nc = Object.values(STATS).reduce((a,s) => a + s.claims, 0);
   return `<h2>How to read the source map</h2><p>Coloured circles are the documents behind the map, sized by how many claims they back. Grey squares are organisations those documents cite; when you highlight a kind of source, the squares that stay lit are the organisations it cites, not documents of that kind. A <span style="color:var(--lav)">dotted line</span> joins a document to its publisher, shown only when other sources cite that publisher; a <span style="color:var(--sky)">blue line</span> means it cites that organisation, thicker for more citations.</p>
-  <p>Watch for organisations many sources lean on: two sources that agree only because both repeat the same analyst are not independent evidence. The HBM bottleneck (K1) is an example: The Substrate cites SemiAnalysis seven times.</p>
+  ${CFG.html.sources_note ? `<p>${CFG.html.sources_note}</p>` : ""}
   <div class="stat" style="margin:14px 0"><div class="big">${nv}/${nc}</div><span>claims whose quote was found in the PDF</span></div>
-  <h3>Most-cited organisations</h3>${top.map(([o,s]) => `<div class="ev"><a href="#" data-org="${esc(o)}">${esc(ORGS[o].name)}</a> <small>${s.size} sources</small></div>`).join("")}`;
+  ${top.length ? "<h3>Most-cited organisations</h3>" : ""}${top.map(([o,s]) => `<div class="ev"><a href="#" data-org="${esc(o)}">${esc(ORGS[o].name)}</a> <small>${s.size} sources</small></div>`).join("")}`;
 }
 
 function select(sel){
@@ -436,8 +421,9 @@ document.getElementById("panel").addEventListener("click", e => {
 });
 
 function chips(){
-  const items = view==="sources" ? [["report","Reports"],["analysis","Analysis"],["news","News"],["academic","Academic"]].map(([k,t]) => ({k, t, a:{kind:k}})) : view==="causal" ? G.loops.map(l => ({k:l.id, t:`${l.id} · ${l.name}`, a:{loop:l}})) : G.constraints.map(k => ({k:k.id, t:`${k.id} · ${k.name}`, a:{constraint:k}}));
+  const items = view==="sources" ? [["report","Reports"],["analysis","Analysis"],["news","News"],["academic","Academic"]].filter(([k]) => DATA.sources.some(s => s.kind === k)).map(([k,t]) => ({k, t, a:{kind:k}})) : view==="causal" ? G.loops.map(l => ({k:l.id, t:`${l.id} · ${l.name}`, a:{loop:l}})) : G.constraints.map(k => ({k:k.id, t:`${k.id} · ${k.name}`, a:{constraint:k}}));
   const el = document.getElementById("chips");
+  if (!items.length) { el.innerHTML = ""; return; }
   el.innerHTML = `<span class="lede" style="font-size:14px;margin-right:4px">${view==="sources"?"Highlight:":view==="causal"?"Loops:":"Constraints:"}</span>` + items.map(i => `<button data-k="${esc(i.k)}" aria-pressed="false">${esc(i.t)}</button>`).join("");
   el.querySelectorAll("button").forEach((b,i) => b.onclick = () => { const on = (active?.loop?.id||active?.constraint?.id||active?.kind)===items[i].k; active = on ? null : items[i].a; selected = null; render(); });
 }
@@ -450,10 +436,11 @@ function setView(v){
 }
 function legend(){
   if (view === "sources") { document.getElementById("legend").innerHTML = Object.entries(KIND_COLOR).map(([k,c]) => `<span><i style="background:${c}"></i>${k[0].toUpperCase()+k.slice(1)}</span>`).join("") + `<span><i style="background:#5f7f9f;border-radius:2px"></i>Organisation cited (square)</span><span style="color:var(--lav)">· · · published by</span><span style="color:var(--sky)">── cites</span><span>- - mentions</span>`; return; }
-  const types = view==="structure" ? ["company","technology","resource","policy","government"] : ["variable"];
+  const types = view==="structure" ? Object.keys(TYPES).filter(t => t !== "variable") : ["variable"];
+  const used = new Set(G.edges.map(e => relStyle(e.rel)));
   document.getElementById("legend").innerHTML = types.map(t => `<span><i style="background:${COLOR[t]}"></i>${TYPE_ES[t]}</span>`).join("")
    + (view==="structure"
-     ? `<span><i style="background:transparent;border:2px solid var(--pink)"></i>Bottleneck</span><span style="color:var(--sky)">── flow of inputs</span><span style="color:var(--pink)">- - restriction</span><span>· · · funding</span>`
+     ? `<span><i style="background:transparent;border:2px solid var(--pink)"></i>Bottleneck</span><span style="color:var(--sky)">── ${esc(CFG.layout?.flow_label || "flow")}</span>${used.has("restrict") ? `<span style="color:var(--pink)">- - restriction</span>` : ""}${used.has("fund") ? `<span>· · · funding</span>` : ""}`
      : `<span style="color:var(--sky)">── + same direction</span><span style="color:var(--pink)">- - − opposite direction</span><span>‖ delay</span>`);
 }
 document.getElementById("v-structure").onclick = () => setView("structure");
@@ -495,13 +482,8 @@ document.getElementById("bottom").innerHTML = `
 `;
 
 
-const STEPS = [
-  ["Frame","A voice conversation set the question and three rules: public evidence only, a shareable repository, and a learning project."],
-  ["Model","Web research fed a small ontology (actors, technologies, policies, causal variables). Every edge needs evidence; a validator checks loop signs and caught a mislabelled loop."],
-  ["Back up","Every source is saved as a PDF with a pinned hash. Two downloads turned out to be dead pages and were replaced."],
-  ["Verify","Every claim carries a verbatim quote, checked against the PDF with its page number. This caught claims attributed to the wrong source."],
-  ["Map sources","Each text is scanned for the organisations it cites, revealing evidence that looked independent but was not."],
-  ["Revise","Journalism and academic papers changed the model: the substitution spiral is now supported, revenue erosion is contested."]];
+const STEPS = CFG.process?.steps || [];
+if (!STEPS.length && !CFG.html.process_intro) document.getElementById("how").hidden = true;
 document.getElementById("process").innerHTML = STEPS.map(([t,d],i) => `<div class="stat"><div class="big">${i+1}</div><h3 style="margin-top:6px">${t}</h3><p style="font-size:15px">${d}</p></div>`).join("");
 const GL = DATA.glossary;
 const mapLabel = (id, k) => k === "loops" ? id + " " + G.loops.find(l => l.id === id).name : k === "constraints" ? id : k === "nodes" ? short(NODE[id].label) : id;
@@ -531,7 +513,7 @@ table();
 
 new ResizeObserver(() => { clearTimeout(window.__rz); window.__rz = setTimeout(draw, 150); }).observe(document.getElementById("graph"));
 setView("structure");
-select({node:"cowos"});
+select(CFG.start?.node && NODE[CFG.start.node] ? {node:CFG.start.node} : null);
 }
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>

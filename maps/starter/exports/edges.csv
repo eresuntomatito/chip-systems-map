@@ -1,0 +1,11 @@
+id,from,to,type,polarity,sources
+e1,thermostat,room,measures,,meadows-2008-thinking-in-systems
+e2,thermostat,furnace,signals,,meadows-2008-thinking-in-systems
+e3,furnace,room,heats,,meadows-2008-thinking-in-systems
+e4,room,outside,leaks_to,,meadows-2008-thinking-in-systems
+c1,v_room_temp,v_gap,causes,-,meadows-2008-thinking-in-systems
+c2,v_gap,v_heat_in,causes,+,meadows-2008-thinking-in-systems
+c3,v_heat_in,v_room_temp,causes,+,meadows-2008-thinking-in-systems
+c4,v_room_temp,v_heat_out,causes,+,meadows-2008-thinking-in-systems
+c5,v_heat_out,v_room_temp,causes,-,meadows-2008-thinking-in-systems
+c6,v_insulation,v_heat_out,causes,-,meadows-2008-thinking-in-systems

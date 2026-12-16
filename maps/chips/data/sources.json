@@ -9,7 +9,8 @@
   "url": "https://cset.georgetown.edu/publication/the-semiconductor-supply-chain/",
   "pdf_url": "https://cset.georgetown.edu/wp-content/uploads/The-Semiconductor-Supply-Chain-Issue-Brief-1.pdf",
   "get": "direct-pdf",
-  "share": "public"
+  "share": "public",
+  "org": "cset"
  },
  {
   "id": "sia-bcg-2021-uncertain-era",
@@ -22,7 +23,8 @@
   "pdf_url": "",
   "get": "pdf-from-landing-page",
   "note": "The landing page links the full report PDF.",
-  "share": "public"
+  "share": "public",
+  "org": "sia"
  },
  {
   "id": "sia-bcg-2024-emerging-resilience",
@@ -34,7 +36,8 @@
   "url": "https://www.semiconductors.org/resources/emerging-resilience-in-the-semiconductor-supply-chain/",
   "pdf_url": "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf",
   "get": "direct-pdf",
-  "share": "public"
+  "share": "public",
+  "org": "sia"
  },
  {
   "id": "crs-r48642-export-controls",
@@ -47,7 +50,8 @@
   "pdf_url": "",
   "get": "pdf-from-landing-page",
   "note": "Official PDF on congress.gov (search R48642) or print the EveryCRSReport page to PDF.",
-  "share": "public"
+  "share": "public",
+  "org": "crs"
  },
  {
   "id": "carnegie-2025-rocks-vs-chips",
@@ -59,7 +63,8 @@
   "url": "https://carnegieendowment.org/research/2025/02/rocks-vs-chips?lang=en",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "carnegie"
  },
  {
   "id": "ui-2025-mineral-export-restrictions",
@@ -71,7 +76,8 @@
   "url": "https://ui.se/globalassets/ui.se-eng/publications/other-publications/chinas-mineral-export-restrictions_market-impacts-and-implications_nkk_2025.pdf",
   "pdf_url": "https://ui.se/globalassets/ui.se-eng/publications/other-publications/chinas-mineral-export-restrictions_market-impacts-and-implications_nkk_2025.pdf",
   "get": "direct-pdf",
-  "share": "public"
+  "share": "public",
+  "org": "ui"
  },
  {
   "id": "spglobal-2026-minerals-pause",
@@ -83,7 +89,8 @@
   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/112426-china-extends-pause-on-us-minerals-ban-to-january-2027",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "spglobal"
  },
  {
   "id": "toms-2025-gallium-share",
@@ -96,7 +103,8 @@
   "pdf_url": "",
   "get": "print-to-pdf",
   "note": "Cites USGS: China ~99% of global gallium supply in 2024.",
-  "share": "private"
+  "share": "private",
+  "org": "tomshardware"
  },
  {
   "id": "semianalysis-ascend-ramp",
@@ -109,7 +117,8 @@
   "pdf_url": "",
   "get": "print-to-pdf",
   "note": "Partly paywalled; save the public part.",
-  "share": "private"
+  "share": "private",
+  "org": "semianalysis"
  },
  {
   "id": "substrate-2026-china-compute",
@@ -121,7 +130,8 @@
   "url": "https://www.the-substrate.net/p/where-will-china-get-its-compute",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "substrate"
  },
  {
   "id": "comsoc-2026-huawei-barriers",
@@ -134,7 +144,8 @@
   "pdf_url": "",
   "get": "print-to-pdf",
   "note": "Summarises Epoch AI estimates on HBM as a constraint.",
-  "share": "private"
+  "share": "private",
+  "org": "comsoc"
  },
  {
   "id": "semianalysis-cowos",
@@ -146,7 +157,8 @@
   "url": "https://newsletter.semianalysis.com/p/ai-expansion-supply-chain-analysis",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "semianalysis"
  },
  {
   "id": "toms-2023-tsmc-cowos-shortage",
@@ -158,7 +170,8 @@
   "url": "https://www.tomshardware.com/news/tsmc-shortage-of-nvidias-ai-gpus-to-persist-for-15-years",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "tomshardware"
  },
  {
   "id": "futurum-advanced-packaging",
@@ -170,7 +183,8 @@
   "url": "https://futurumgroup.com/press-release/too-important-to-ignore-unpacking-advanced-packaging-for-ai-semiconductor/",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "futurum"
  },
  {
   "id": "digitimes-2026-cowos-cagr",
@@ -183,7 +197,8 @@
   "pdf_url": "",
   "get": "print-to-pdf",
   "note": "May be paywalled.",
-  "share": "private"
+  "share": "private",
+  "org": "digitimes"
  },
  {
   "id": "taipeitimes-2026-match-act",
@@ -195,7 +210,8 @@
   "url": "https://taipeitimes.com/News/biz/archives/2026/11/27/2003868456",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "taipeitimes"
  },
  {
   "id": "rusi-2026-asml",
@@ -207,7 +223,8 @@
   "url": "https://www.rusi.org/explore-our-research/publications/commentary/why-netherlands-must-hold-line-asml",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "rusi"
  },
  {
   "id": "register-2023-dutch-duv",
@@ -219,7 +236,8 @@
   "url": "https://www.theregister.com/on-prem/2023/03/10/netherlands-joins-us-blockade-of-chinese-chip-industry/576876",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "theregister"
  },
  {
   "id": "fortune-2024-big-fund-iii",
@@ -232,7 +250,8 @@
   "pdf_url": "",
   "get": "print-to-pdf",
   "note": "Replaces the Reuters/AOL link, which returns 404. Expected to state: led by the Ministry of Finance; the fund has backed SMIC.",
-  "share": "private"
+  "share": "private",
+  "org": "fortune"
  },
  {
   "id": "toms-2025-big-fund-spending",
@@ -244,7 +263,8 @@
   "url": "https://www.tomshardware.com/tech-industry/china-starts-big-fund-iii-spending-usd47-billion-for-ecosystem-and-fab-tools",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "tomshardware"
  },
  {
   "id": "techcrunch-2026-remote-access-rule",
@@ -257,7 +277,8 @@
   "pdf_url": "",
   "get": "print-to-pdf",
   "note": "Primary source: the BIS interim final rule in the Federal Register (Nov 2026).",
-  "share": "private"
+  "share": "private",
+  "org": "techcrunch"
  },
  {
   "id": "cnbc-2026-nvidia-halts-china",
@@ -269,7 +290,8 @@
   "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "reuters"
  },
  {
   "id": "washtimes-2026-uscc",
@@ -282,7 +304,8 @@
   "pdf_url": "",
   "get": "print-to-pdf",
   "note": "Primary source: USCC 2026 Annual Report to Congress (uscc.gov), the better PDF to keep.",
-  "share": "private"
+  "share": "private",
+  "org": "washtimes"
  },
  {
   "id": "rand-2025-rise-of-deepseek",
@@ -294,7 +317,8 @@
   "url": "https://www.rand.org/pubs/commentary/2025/01/the-rise-of-deepseek-what-the-headlines-miss.html",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "rand"
  },
  {
   "id": "rand-2025-smarter-controls",
@@ -306,7 +330,8 @@
   "url": "https://www.rand.org/pubs/commentary/2025/02/deepseeks-lesson-america-needs-smarter-export-controls.html",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "rand"
  },
  {
   "id": "brookings-2025-deepseek-limits",
@@ -318,7 +343,8 @@
   "url": "https://www.brookings.edu/articles/deepseek-shows-the-limits-of-us-export-controls-on-ai-chips",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "brookings"
  },
  {
   "id": "csis-2025-deepseek-deep-dive",
@@ -331,7 +357,8 @@
   "pdf_url": "",
   "get": "print-to-pdf",
   "note": "The House testimony PDF link returns 404; print the CSIS page to PDF instead.",
-  "share": "private"
+  "share": "private",
+  "org": "csis"
  },
  {
   "id": "benzinga-2026-asml-match",
@@ -343,7 +370,8 @@
   "url": "https://www.webull.com/news/15994842051535872",
   "pdf_url": "",
   "get": "print-to-pdf",
-  "share": "private"
+  "share": "private",
+  "org": "benzinga"
  },
  {
   "id": "wccftech-cowos-price",
@@ -356,7 +384,8 @@
   "pdf_url": "",
   "get": "print-to-pdf",
   "note": "Industry rumour; low confidence.",
-  "share": "private"
+  "share": "private",
+  "org": "wccftech"
  },
  {
   "id": "farrell-newman-2019",
@@ -369,7 +398,8 @@
   "pdf_url": "",
   "get": "pdf-from-landing-page",
   "note": "Theory behind 'chokepoints' as coercive power in networks.",
-  "share": "private"
+  "share": "private",
+  "org": "isec"
  },
  {
   "id": "nyt-2026-china-loophole-nvidia",
@@ -382,7 +412,8 @@
   "pdf_url": "",
   "get": "user-provided",
   "share": "private",
-  "note": "Provided by the user (subscription). Full article URL is truncated in the saved PDF."
+  "note": "Provided by the user (subscription). Full article URL is truncated in the saved PDF.",
+  "org": "nyt"
  },
  {
   "id": "newyorker-2026-computer-chips",
@@ -395,7 +426,8 @@
   "pdf_url": "",
   "get": "user-provided",
   "share": "private",
-  "note": "Provided by the user (subscription). Long-form feature; full article URL is truncated in the saved PDF."
+  "note": "Provided by the user (subscription). Long-form feature; full article URL is truncated in the saved PDF.",
+  "org": "newyorker"
  },
  {
   "id": "foreignaffairs-2026-ai-ambitions-taiwan",
@@ -409,7 +441,8 @@
   "get": "user-provided",
   "share": "private",
   "perspective": "Interested party: written by Taiwan's foreign minister to argue for US-Taiwan partnership.",
-  "note": "Provided by the user. Advocacy essay; treat its figures as claims by an interested party and corroborate. Full URL truncated in the saved PDF."
+  "note": "Provided by the user. Advocacy essay; treat its figures as claims by an interested party and corroborate. Full URL truncated in the saved PDF.",
+  "org": "foreignaffairs"
  },
  {
   "id": "liu-2026-export-controls-innovation-sanctioned",

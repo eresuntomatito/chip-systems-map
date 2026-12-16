@@ -26,7 +26,7 @@ The key idea: **the ontology and the validator are the agent's contract.** An ag
 
 In classic RAG, the agent retrieves text chunks by similarity. In **GraphRAG** (Edge et al., 2024), you first build an entity graph from the documents, cluster it into communities and summarise each community. That makes it possible to answer global questions ("what are the main themes?") that chunk-based RAG handles poorly.
 
-You can try something similar with this repo: the PDFs in `sources/pdf/` are the corpus, and `graph.json` is the curated graph to compare an agent's extraction against.
+You can try something similar with this repo: the PDFs in `maps/chips/sources/pdf/` are the corpus, and `graph.json` is the curated graph to compare an agent's extraction against.
 
 ## The graph as an agent's memory
 
@@ -34,7 +34,7 @@ Agents with long-term memory usually store facts as loose text. Storing them as 
 
 ## Suggested exercises
 
-1. **Assisted extraction:** give Claude a PDF from `sources/pdf/` and the ontology in `docs/ontology.md`. Ask for new claims in the `graph.json` format. Run the result through `build.py`.
+1. **Assisted extraction:** give Claude a PDF from `maps/chips/sources/pdf/` and the ontology in `docs/ontology.md`. Ask for new claims in the `graph.json` format. Run the result through `build.py`.
 2. **Contradiction detection:** ask an agent to find edges whose evidence conflicts (example: c26). How many does it find?
 3. **Periodic updates:** schedule a monthly task that searches for news on export controls and proposes changes to the graph as a pull request.
 4. **Natural-language question:** "What would happen to Chinese accelerator output if CXMT doubled its HBM?". The agent should use constraint K1, not just give an opinion.

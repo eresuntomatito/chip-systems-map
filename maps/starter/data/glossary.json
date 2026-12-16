@@ -1,0 +1,35 @@
+[
+ {
+  "term": "Balancing loop",
+  "group": "Feedback",
+  "definition": "A feedback loop that pushes a stock towards a goal and resists change away from it. Marked B.",
+  "in_map": "B1 (the thermostat) and B2 (the heat leak).",
+  "map": [
+   "B1",
+   "B2"
+  ],
+  "refs": [
+   {
+    "source": "meadows-1999-leverage-points",
+    "locator": "Leverage point 8",
+    "quote": "A thermostat loop is the classic example."
+   }
+  ]
+ },
+ {
+  "term": "Loop dominance",
+  "group": "Feedback",
+  "definition": "Which loop drives a system's behaviour at a given moment. Dominance can shift as conditions change.",
+  "in_map": "On a very cold day the heat leak (B2) can beat the thermostat (B1).",
+  "map": [
+   "B2"
+  ],
+  "refs": [
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 2",
+    "quote": "shifting dominance in the thermostat system"
+   }
+  ]
+ }
+]

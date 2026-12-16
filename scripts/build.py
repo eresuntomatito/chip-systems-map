@@ -1,29 +1,44 @@
 #!/usr/bin/env python3
-"""Validates the graph, computes metrics, checks the source PDFs,
-exports to RDF/Turtle, Cypher and CSV, and builds the visualization.
+"""Builds one or more systems maps. For each map folder it validates the graph
+against the map's own config (node types, relations, layout), computes metrics,
+checks the source PDFs, verifies quotes, maps citations, exports to RDF/Turtle,
+Cypher, CSV and SQLite, and renders the interactive page.
 
-Usage:  python3 scripts/build.py          (standard library only)
+Usage:  python3 scripts/build.py                 build every maps/*/ folder
+        python3 scripts/build.py maps/chips      build one map
+Standard library only.
 """
-import csv, hashlib, json, sys
+import csv, hashlib, html, json, re, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import provenance as P
 from collections import defaultdict, deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA, EXPORTS, VIZ = ROOT / "data", ROOT / "exports", ROOT / "viz"
-PDF_DIR = ROOT / "sources" / "pdf"
+TEMPLATE = ROOT / "viz" / "template.html"
 
-# Relationships through which something "flows" (material, capacity, money).
-# Used to compute the blast radius of removing a node.
-FLOW_RELS = {"supplies", "produces", "enables", "input_to", "funds"}
-
+# Set per map by use_map().
+MAP = DATA = EXPORTS = PDF_DIR = None
+CFG = {}
+FLOW_RELS = set()   # relations through which something flows (config: "flow": true); used for downstream reach
 errors, warnings = [], []
+
+
+def use_map(map_dir):
+    global MAP, DATA, EXPORTS, PDF_DIR, CFG, FLOW_RELS
+    MAP = Path(map_dir)
+    DATA, EXPORTS, PDF_DIR = MAP / "data", MAP / "exports", MAP / "sources" / "pdf"
+    CFG = json.loads((MAP / "config.json").read_text(encoding="utf-8"))
+    FLOW_RELS = {r for r, v in CFG.get("relations", {}).items() if v.get("flow")}
+    P.configure(MAP, CFG)
+    errors.clear(); warnings.clear()
 
 
 def load():
     g = json.loads((DATA / "graph.json").read_text(encoding="utf-8"))
     s = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
+    for k in ("nodes", "edges", "causal", "loops", "constraints"):
+        g.setdefault(k, [])
     return g, s
 
 
@@ -44,12 +59,26 @@ def validate(g, sources):
             if e.get("confidence") not in {"high", "medium", "low"}:
                 errors.append(f"{owner}: invalid confidence")
 
+    # The map's config is its ontology: node types, relation types and layout lanes.
+    types, rels = CFG.get("node_types", {}), CFG.get("relations", {})
+    layout = CFG.get("layout", {})
+    ncols, bands = layout.get("columns", 1), layout.get("bands", {})
     for n in g["nodes"]:
         check_ev(f"node {n['id']}", n.get("evidence", []), required=False)
+        if n["type"] not in types:
+            errors.append(f"node {n['id']}: type '{n['type']}' is not defined in config.json node_types")
         if not n.get("insight"):
             warnings.append(f"node {n['id']}: no key insight (shown in the hover tooltip)")
-        if n["type"] not in {"variable", "government"} and not n.get("evidence") and n["id"] != "accelerators":
-            warnings.append(f"node {n['id']}: no evidence of its own")
+        if n["type"] != "variable":
+            if not isinstance(n.get("column"), int) or not 0 <= n["column"] < ncols:
+                warnings.append(f"node {n['id']}: column should be 0–{ncols - 1} (layout.columns in config.json)")
+            if n.get("band") not in bands:
+                warnings.append(f"node {n['id']}: band should be one of {sorted(bands)}")
+            if not n.get("evidence") and not n.get("evidence_optional") and n["type"] != "government":
+                warnings.append(f"node {n['id']}: no evidence of its own")
+    for e in g["edges"]:
+        if e["rel"] not in rels:
+            errors.append(f"{e['id']}: relation '{e['rel']}' is not defined in config.json relations")
     for e in g["edges"] + g["causal"]:
         for end in (e["from"], e["to"]):
             if end not in nodes:
@@ -135,7 +164,7 @@ def check_pdfs(sources):
                 warnings.append(f"{f.name} exists but does not look like a PDF")
             if s.get("get") != "book":
                 missing.append(s)
-    (ROOT / "sources" / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    (MAP / "sources" / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
 
     how = {"direct-pdf": "Direct PDF download",
            "pdf-from-landing-page": "Open the page and download the PDF it links to",
@@ -153,7 +182,7 @@ def check_pdfs(sources):
                   f"  - {how[s['get']]}: {link}"]
         if s.get("note"):
             lines.append(f"  - Note: {s['note']}")
-    todo = ROOT / "SOURCES_TO_DOWNLOAD.md"
+    todo = MAP / "SOURCES_TO_DOWNLOAD.md"
     if missing:
         todo.write_text("\n".join(lines) + "\n", encoding="utf-8")
     else:
@@ -167,7 +196,7 @@ def ttl_str(s):
 
 
 def export_turtle(g, sources):
-    L = ["@prefix cm: <https://example.org/chipmap/> .",
+    L = [f"@prefix cm: <{CFG.get('namespace', 'https://example.org/map/')}> .",
          "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
          "@prefix dct: <http://purl.org/dc/terms/> .", ""]
     for n in g["nodes"]:
@@ -224,19 +253,51 @@ def export_csv(g, m):
 
 
 # ---------------------------------------------------------------- visualization
+def md(text):
+    """Tiny, safe Markdown for config strings: **bold**, `code`, [text](url) and {repo}."""
+    t = html.escape(str(text).replace("{repo}", CFG.get("repo", "")), quote=True)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', t)
+
+
+def header_html():
+    intro = "".join(f'<div><h3>{html.escape(h)}</h3><ul>' + "".join(f"<li>{md(x)}</li>" for x in items) + "</ul></div>"
+                    for h, items in CFG.get("intro", {}).items())
+    start = CFG.get("start", {}).get("note")
+    return (f'<p class="meta">{md(CFG.get("meta", ""))}</p>\n  <h1>{html.escape(CFG.get("headline", CFG["title"]))}</h1>\n'
+            f'  <p class="lede">{md(CFG.get("lede", ""))}</p>\n'
+            + (f'  <div class="intro">{intro}</div>\n' if intro else "")
+            + (f'  <p class="start">{md(start)}</p>' if start else ""))
+
+
 def build_viz(g, sources, m, manifest, prov):
-    payload = json.dumps({"graph": g, "sources": sources, "metrics": m, "pdfs": sorted(manifest), **prov},
+    cfg = {k: v for k, v in CFG.items() if k not in ("organisations", "intro", "search_description")}
+    cfg["path"] = MAP.relative_to(ROOT).as_posix() if MAP.is_relative_to(ROOT) else MAP.name
+    cfg["html"] = {"sources_note": md(CFG.get("notes", {}).get("sources", "")),
+                   "process_intro": md(CFG.get("process", {}).get("intro", ""))}
+    payload = json.dumps({"config": cfg, "graph": g, "sources": sources, "metrics": m, "pdfs": sorted(manifest), **prov},
                          ensure_ascii=False).replace("</", "<\\/")
-    body = (VIZ / "template.html").read_text(encoding="utf-8").replace("/*__DATA__*/null", payload)
-    (VIZ / "content.html").write_text(body, encoding="utf-8")   # body without <html>, for publishing as an artifact
+    body = (TEMPLATE.read_text(encoding="utf-8")
+            .replace("{{TITLE}}", html.escape(CFG["title"]))
+            .replace("{{SEARCH}}", html.escape(CFG.get("search_description", CFG.get("lede", "")), quote=True))
+            .replace("<!--{{HEADER}}-->", header_html())
+            .replace("<!--{{PROCESS_INTRO}}-->", cfg["html"]["process_intro"])
+            .replace("/*__DATA__*/null", payload))
+    site = MAP / "site"
+    site.mkdir(exist_ok=True)
+    (site / "content.html").write_text(body, encoding="utf-8")   # body without <html>, for publishing as an artifact
     page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1"></head><body>\n' + body + "\n</body></html>\n")
-    (VIZ / "index.html").write_text(page, encoding="utf-8")
-    (ROOT / "docs").mkdir(exist_ok=True)
-    (ROOT / "docs" / "index.html").write_text(page, encoding="utf-8")  # GitHub Pages
+    (site / "index.html").write_text(page, encoding="utf-8")
+    if CFG.get("featured"):   # the featured map is also the repository's GitHub Pages site and glossary
+        (ROOT / "docs").mkdir(exist_ok=True)
+        (ROOT / "docs" / "index.html").write_text(page, encoding="utf-8")
 
 
-def main():
+def build_map(map_dir):
+    use_map(map_dir)
+    print(f"\n=== {CFG['title']}  ({Path(map_dir).relative_to(ROOT) if Path(map_dir).is_relative_to(ROOT) else map_dir})")
     g, sources = load()
     validate(g, sources)
     m = metrics(g)
@@ -244,7 +305,10 @@ def main():
 
     # provenance: verify quotes, map citations, write database and gap report
     texts = P.load_texts(sources, warnings)
-    terms = P.glossary(json.loads((DATA / "glossary.json").read_text(encoding="utf-8")), sources, texts, g, errors)
+    gpath = DATA / "glossary.json"
+    terms = P.glossary(json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else [], sources, texts, g, errors)
+    if CFG.get("featured") and (MAP / "GLOSSARY.md").exists():
+        (ROOT / "learn" / "00-glossary.md").write_text((MAP / "GLOSSARY.md").read_text(encoding="utf-8"), encoding="utf-8")
     status = P.verify(g, texts)
     cites, links = P.citations(sources, texts)
     stats = P.source_stats(g, sources, cites, links, set(manifest))
@@ -255,7 +319,7 @@ def main():
         s["org"] = P.publisher_of(s)
     EXPORTS.mkdir(exist_ok=True)
     P.write_sqlite(EXPORTS / "sources.sqlite", g, sources, cites, links, stats)
-    P.write_gaps(ROOT / "EVIDENCE_GAPS.md", g, sources, stats, cites)
+    P.write_gaps(MAP / "EVIDENCE_GAPS.md", g, sources, stats, cites)
     P.write_gitignore(sources)
     for kind in ("nodes", "edges", "causal", "constraints"):
         for o in g[kind]:
@@ -270,14 +334,22 @@ def main():
     for w in warnings: print("warning:", w)
     for e in errors: print("ERROR:", e)
     top = sorted(m.items(), key=lambda kv: -kv[1]["betweenness"])[:5]
-    print(f"\n{len(g['nodes'])} nodes · {len(g['edges'])} relationships · {len(g['causal'])} causal links · {len(g['loops'])} loops")
+    print(f"{len(g['nodes'])} nodes · {len(g['edges'])} relationships · {len(g['causal'])} causal links · {len(g['loops'])} loops")
     print("Loops:", ", ".join(f"{l['id']}={l['computed_type']}" for l in g["loops"]))
     print("Highest betweenness:", ", ".join(f"{k} ({v['betweenness']})" for k, v in top))
     print(f"PDFs present: {len(manifest)}/{len(sources)}  → see SOURCES_TO_DOWNLOAD.md")
     print("Evidence:", ", ".join(f"{v} {k}" for k, v in sorted(status.items())), " → see EVIDENCE_GAPS.md")
-    print(f"Glossary: {len(terms)} terms, {sum(1 for t in terms if not t['refs'])} without a source → learn/00-glossary.md")
+    print(f"Glossary: {len(terms)} terms, {sum(1 for t in terms if not t['refs'])} without a source → GLOSSARY.md")
     print(f"Citation network: {len(cites)} source→organisation links, {len(links)} source→source links → exports/sources.sqlite")
-    sys.exit(1 if errors else 0)
+    return len(errors)
+
+
+def main():
+    maps = P.find_maps(sys.argv[1:])
+    if not maps:
+        sys.exit("No maps found: expected maps/<name>/config.json (or pass a map folder).")
+    failed = sum(build_map(m) > 0 for m in maps)
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":

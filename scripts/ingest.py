@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Registers new PDFs as sources.
 
-Drop PDFs into sources/inbox/ (or sources/pdf/ with any name) and run:
-    python3 scripts/ingest.py
+Drop PDFs into maps/<map>/sources/inbox/ (or its sources/pdf/ with any name) and run:
+    python3 scripts/ingest.py maps/<map>
 Each unknown PDF gets an id (publisher-year-slug), is renamed to sources/pdf/<id>.pdf,
-its text is extracted to sources/text/<id>.txt, and a stub entry is appended to
-data/sources.json with "status": "unreviewed" and "share": "private".
+its text is extracted to sources/text/<id>.txt, and a stub entry is appended to the
+map's data/sources.json with "status": "unreviewed" and "share": "private".
 Then fill in the stub (title, publisher, date, url, kind) and add claims that cite it.
 """
 import json, re, subprocess, shutil, sys
@@ -15,9 +15,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import provenance as P
 
-ROOT = P.ROOT
-SRC = ROOT / "data" / "sources.json"
-INBOX = ROOT / "sources" / "inbox"
 
 
 def meta(pdf):
@@ -35,6 +32,12 @@ def slug(s, n=5):
 
 
 def main():
+    if len(sys.argv) != 2:
+        sys.exit("Usage: python3 scripts/ingest.py maps/<map>")
+    map_dir = Path(sys.argv[1]).resolve()
+    P.configure(map_dir, json.loads((map_dir / "config.json").read_text(encoding="utf-8")))
+    SRC, INBOX = map_dir / "data" / "sources.json", map_dir / "sources" / "inbox"
+    P.TEXT_DIR.mkdir(parents=True, exist_ok=True)
     sources = json.loads(SRC.read_text(encoding="utf-8"))
     known = {s["id"] for s in sources}
     INBOX.mkdir(parents=True, exist_ok=True)
@@ -62,7 +65,7 @@ def main():
                         "status": "unreviewed", "note": f"Ingested from '{pdf.name}'. Check title, publisher, date, url and kind."})
         print(f"+ {sid}  ←  {pdf.name}")
     SRC.write_text(json.dumps(sources, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print("Registered. Review the new entries in data/sources.json, then run scripts/build.py.")
+    print(f"Registered. Review the new entries in {SRC.relative_to(Path.cwd()) if SRC.is_relative_to(Path.cwd()) else SRC}, then run scripts/build.py {sys.argv[1]}.")
 
 
 if __name__ == "__main__":

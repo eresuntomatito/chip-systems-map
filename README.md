@@ -1,6 +1,6 @@
 # Global chip & AI supply chain: a systems map
 
-**What this is.** An interactive, evidence-backed map of the global chip supply chain behind artificial intelligence: who makes what, who depends on whom, where the chokepoints are, and the feedback loops driving the US–China contest. Every arrow is backed by a public source, with the exact quote and page, checked automatically against the PDF.
+**What this is.** Two things in one repository: a reusable **engine** for building evidence-backed systems maps, and its featured map, an interactive, evidence-backed map of the global chip supply chain behind artificial intelligence: who makes what, who depends on whom, where the chokepoints are, and the feedback loops driving the US–China contest. Every arrow is backed by a public source, with the exact quote and page, checked automatically against the PDF.
 
 **What you can learn**
 - Where the real bottlenecks are (EUV lithography, HBM memory, CoWoS packaging, AI servers, critical minerals) and who controls them.
@@ -8,11 +8,12 @@
 - How to read *and build* a systems map: feedback loops, archetypes, knowledge graphs, evidence and provenance.
 
 **What you can do with it**
-- **Explore** the map: open `viz/index.html` (or the published page) and switch between Structure, Causal loops and Sources.
+- **Explore** the map: open `maps/chips/site/index.html` (or the published page) and switch between Structure, Causal loops and Sources.
 - **Check** any claim: every node and arrow shows its source, quote, page and verification status.
-- **Query** it: SQL (`exports/sources.sqlite`), Cypher for Neo4j, SPARQL for RDF.
-- **Extend** it: drop a PDF in `sources/inbox/`, run two scripts, and the new evidence is verified and mapped.
-- **Learn** to build your own: follow the guides below.
+- **Query** it: SQL (`maps/chips/exports/sources.sqlite`), Cypher for Neo4j, SPARQL for RDF.
+- **Extend** it: drop a PDF in `maps/chips/sources/inbox/`, run two scripts, and the new evidence is verified and mapped.
+- **Build your own map** on any topic: `python3 scripts/new_map.py "Your topic"` (see [Make your own map](#make-your-own-map)).
+- **Learn** how: follow the guides below.
 
 ## Learning path
 
@@ -27,32 +28,54 @@
 
 ## What's inside
 
+The repository separates the **engine** (code, template, guides), which is the same for every map, from the **maps** (content), one folder each.
+
 ```
-data/graph.json        nodes, relationships, causal links, loops and constraints
-data/sources.json      source registry with URLs, publisher, kind and share (public/private)
-sources/pdf/           PDF backup of every source  →  see SOURCES_TO_DOWNLOAD.md
-sources/text/          text extracted from each PDF (used to verify quotes and map citations)
-sources/inbox/         drop new PDFs here, then run scripts/ingest.py
-scripts/build.py       validates, verifies quotes, maps citations, exports, builds the visualization
-scripts/provenance.py  the provenance layer: quote verification, citation network, SQLite, gap report
-scripts/ingest.py      registers new PDFs as sources
-scripts/queries.sql    example SQL over the source database
-EVIDENCE_GAPS.md       generated list of weak, unverified or non-independent evidence
-viz/index.html         interactive visualization (D3.js), a single file
-exports/               the graph as Turtle (RDF), Cypher (Neo4j) and CSV, plus sources.sqlite
-docs/ontology.md       node types, relations and validator rules
-docs/how-it-was-built.md  architecture, tools and the process followed
-data/glossary.json     glossary terms with citations (generates learn/00-glossary.md)
+scripts/build.py         validates, verifies quotes, maps citations, exports, renders each map's page
+scripts/provenance.py    the provenance layer: quote verification, citation network, SQLite, gap report
+scripts/ingest.py        registers new PDFs as sources of a map
+scripts/new_map.py       creates a new map folder from the starter map
+scripts/queries.sql      example SQL over a map's source database
+viz/template.html        the page engine (D3.js): Structure, Causal loops and Sources views
+learn/                   guides: glossary, systems thinking, knowledge graphs, agents, method
+docs/                    ontology, how it was built, and the published page (GitHub Pages)
+AGENTS.md                the contract for AI agents working in this repo
+
+maps/<name>/             one map: everything specific to a topic lives here
+  config.json            title, texts, node types, relations, layout, organisations to detect
+  data/graph.json        nodes, relationships, causal links, loops and constraints
+  data/sources.json      source registry with URLs, publisher, kind and share (public/private)
+  data/glossary.json     glossary terms with citations (generates GLOSSARY.md)
+  sources/pdf/           PDF backup of every source (private ones stay on your computer)
+  sources/text/          text extracted from each PDF (used to verify quotes and map citations)
+  sources/inbox/         drop new PDFs here, then run scripts/ingest.py
+  site/index.html        the generated interactive page, a single file
+  exports/               the graph as Turtle (RDF), Cypher (Neo4j) and CSV, plus sources.sqlite
+  EVIDENCE_GAPS.md       generated list of weak, unverified or non-independent evidence
+
+maps/chips/              the featured map: the global chip and AI supply chain
+maps/starter/            the smallest complete example: Meadows' thermostat, to copy
 ```
 
 ## Usage
 
 ```bash
-python3 scripts/build.py      # Python 3.9+ standard library only
-open viz/index.html           # or publish docs/ with GitHub Pages
+python3 scripts/build.py              # builds every map; Python 3.9+ standard library only
+python3 scripts/build.py maps/chips   # builds one map
+open maps/chips/site/index.html
 ```
 
-The build verifies that every claim's quote appears in its source PDF and records the page, extracts which organisations each source cites, writes `exports/sources.sqlite`, and regenerates `EVIDENCE_GAPS.md`. It stops with an error if an edge has no evidence, if a source is not registered, or if a loop declared as reinforcing (R) actually has balancing (B) polarity.
+The build verifies that every claim's quote appears in its source PDF and records the page, extracts which organisations each source cites, writes `exports/sources.sqlite`, and regenerates `EVIDENCE_GAPS.md`. It stops with an error if an edge has no evidence, if a source is not registered, if a node type or relation is not defined in the map's `config.json`, or if a loop declared as reinforcing (R) actually has balancing (B) polarity. The featured map (`"featured": true`) is also written to `docs/index.html` for GitHub Pages and its glossary to `learn/00-glossary.md`.
+
+## Make your own map
+
+1. **Start from a copy.** Click **Use this template** on GitHub (or fork or clone), then run `python3 scripts/new_map.py "Your topic"`. It copies the starter map to `maps/your-topic/`, which builds straight away.
+2. **Define your vocabulary** in `config.json`: the node types (with colours), the relations (and which ones are flows), the layout columns and bands, and the header texts. This is your ontology: the build rejects anything not defined here.
+3. **Register sources** in `data/sources.json`, and put their PDFs in `sources/pdf/` (or in `sources/inbox/` and run `scripts/ingest.py maps/your-topic`).
+4. **Model** in `data/graph.json`: nodes with a `column` and `band`, relationships, causal links with a polarity, and loops. Every relationship needs evidence: a source id and a short verbatim quote.
+5. **Build and fix** with `python3 scripts/build.py maps/your-topic`, then read `EVIDENCE_GAPS.md`.
+
+The [method guide](learn/04-building-a-systems-map.md) explains each step, and [`docs/ontology.md`](docs/ontology.md) every field. Working with an AI agent? Point it at [`AGENTS.md`](AGENTS.md).
 
 ## Views
 
@@ -65,10 +88,10 @@ Every selection shows its evidence and the equivalent Cypher, SPARQL or SQL quer
 
 ## Adding your own sources
 
-1. Save the PDF in `sources/inbox/` (any file name). Subscription articles (NYT, New Yorker, FT) and academic papers are welcome.
-2. Run `python3 scripts/ingest.py`: it gives the PDF an id, extracts its text and adds a stub to `data/sources.json`.
+1. Save the PDF in `maps/<map>/sources/inbox/` (any file name). Subscription articles (NYT, New Yorker, FT) and academic papers are welcome.
+2. Run `python3 scripts/ingest.py maps/<map>`: it gives the PDF an id, extracts its text and adds a stub to the map's `data/sources.json`.
 3. Fill in the stub (title, publisher, date, URL, kind) and add claims in `data/graph.json` with a short **verbatim quote**.
-4. Run `python3 scripts/build.py`: the quote is checked against the PDF and the page recorded.
+4. Run `python3 scripts/build.py maps/<map>`: the quote is checked against the PDF and the page recorded.
 
 `EVIDENCE_GAPS.md` tells you where new sources would help most: claims with only low-confidence or news support, and claims whose sources may be repeating each other.
 
@@ -76,9 +99,9 @@ Text extraction uses `pdftotext` (`brew install poppler`) or, as a fallback, `pi
 
 ## Source backups
 
-Each source is saved as `sources/pdf/<id>.pdf`. The build records its SHA-256 hash in `sources/manifest.json`, pinning the exact version that backs the map even if the original page changes. The list of missing PDFs is regenerated in `SOURCES_TO_DOWNLOAD.md`.
+Each source is saved as `maps/<map>/sources/pdf/<id>.pdf`. The build records its SHA-256 hash in the map's `sources/manifest.json`, pinning the exact version that backs the map even if the original page changes. The list of missing PDFs is regenerated in `SOURCES_TO_DOWNLOAD.md`.
 
-> Sharing: each source has `"share": "public"` or `"private"`. The build writes `sources/.gitignore` so the PDFs and full texts of private sources (news articles, subscription content, journal papers) never reach git; only public reports (CRS, CSET, SIA/BCG, UI) are committed. The map itself, quotes and hashes are always shareable.
+> Sharing: each source has `"share": "public"` or `"private"`. The build writes each map's `sources/.gitignore` so the PDFs and full texts of private sources (news articles, subscription content, journal papers) never reach git; only public reports (CRS, CSET, SIA/BCG, UI) are committed. The map itself, quotes and hashes are always shareable.
 
 ## Confidence and limits
 

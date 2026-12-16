@@ -1,6 +1,6 @@
 # 1 · Systems thinking: the concepts behind the map
 
-This repository uses a precise vocabulary. Each concept below comes with its academic origin and a concrete example in `data/graph.json`.
+This repository uses a precise vocabulary. Each concept below comes with its academic origin and a concrete example in the chip map (`maps/chips/data/graph.json`).
 
 ## System, structure and behaviour
 

@@ -1,5 +1,5 @@
--- Example queries for exports/sources.sqlite
--- Run with:  sqlite3 exports/sources.sqlite < scripts/queries.sql
+-- Example queries for a map's exports/sources.sqlite
+-- Run with:  sqlite3 maps/chips/exports/sources.sqlite < scripts/queries.sql
 -- or open the file in DB Browser for SQLite / Datasette / VS Code SQLite extension.
 .headers on
 .mode column

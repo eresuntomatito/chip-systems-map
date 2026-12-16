@@ -1,0 +1,21 @@
+// Paste this into Neo4j Browser or Neo4j Aura (free tier). Creates the full graph.
+MATCH (n) DETACH DELETE n;
+CREATE (:Device {id:'thermostat', label:'Thermostat', chokepoint:false});
+CREATE (:Device {id:'furnace', label:'Furnace', chokepoint:false});
+CREATE (:Stock {id:'room', label:'Room (heat stock)', chokepoint:false});
+CREATE (:Environment {id:'outside', label:'Outside air', chokepoint:false});
+CREATE (:Variable {id:'v_room_temp', label:'Room temperature', chokepoint:false});
+CREATE (:Variable {id:'v_gap', label:'Gap below the setting', chokepoint:false});
+CREATE (:Variable {id:'v_heat_in', label:'Heat from the furnace', chokepoint:false});
+CREATE (:Variable {id:'v_heat_out', label:'Heat leaking outside', chokepoint:false});
+CREATE (:Variable {id:'v_insulation', label:'Insulation', chokepoint:false});
+MATCH (a {id:'thermostat'}),(b {id:'room'}) CREATE (a)-[:MEASURES {id:'e1', sources:["meadows-2008-thinking-in-systems"]}]->(b);
+MATCH (a {id:'thermostat'}),(b {id:'furnace'}) CREATE (a)-[:SIGNALS {id:'e2', sources:["meadows-2008-thinking-in-systems"]}]->(b);
+MATCH (a {id:'furnace'}),(b {id:'room'}) CREATE (a)-[:HEATS {id:'e3', sources:["meadows-2008-thinking-in-systems"]}]->(b);
+MATCH (a {id:'room'}),(b {id:'outside'}) CREATE (a)-[:LEAKS_TO {id:'e4', sources:["meadows-2008-thinking-in-systems"]}]->(b);
+MATCH (a {id:'v_room_temp'}),(b {id:'v_gap'}) CREATE (a)-[:CAUSES {id:'c1', polarity:'-', sources:["meadows-2008-thinking-in-systems"]}]->(b);
+MATCH (a {id:'v_gap'}),(b {id:'v_heat_in'}) CREATE (a)-[:CAUSES {id:'c2', polarity:'+', sources:["meadows-2008-thinking-in-systems"]}]->(b);
+MATCH (a {id:'v_heat_in'}),(b {id:'v_room_temp'}) CREATE (a)-[:CAUSES {id:'c3', polarity:'+', sources:["meadows-2008-thinking-in-systems"]}]->(b);
+MATCH (a {id:'v_room_temp'}),(b {id:'v_heat_out'}) CREATE (a)-[:CAUSES {id:'c4', polarity:'+', sources:["meadows-2008-thinking-in-systems"]}]->(b);
+MATCH (a {id:'v_heat_out'}),(b {id:'v_room_temp'}) CREATE (a)-[:CAUSES {id:'c5', polarity:'-', sources:["meadows-2008-thinking-in-systems"]}]->(b);
+MATCH (a {id:'v_insulation'}),(b {id:'v_heat_out'}) CREATE (a)-[:CAUSES {id:'c6', polarity:'-', sources:["meadows-2008-thinking-in-systems"]}]->(b);

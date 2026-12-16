@@ -1,0 +1,54 @@
+@prefix cm: <https://example.org/starter/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+cm:thermostat a cm:Device ; rdfs:label "Thermostat" .
+cm:furnace a cm:Device ; rdfs:label "Furnace" .
+cm:room a cm:Stock ; rdfs:label "Room (heat stock)" .
+cm:outside a cm:Environment ; rdfs:label "Outside air" .
+cm:v_room_temp a cm:Variable ; rdfs:label "Room temperature" .
+cm:v_gap a cm:Variable ; rdfs:label "Gap below the setting" .
+cm:v_heat_in a cm:Variable ; rdfs:label "Heat from the furnace" .
+cm:v_heat_out a cm:Variable ; rdfs:label "Heat leaking outside" .
+cm:v_insulation a cm:Variable ; rdfs:label "Insulation" .
+
+cm:src_meadows_1999_leverage_points a cm:Source ; dct:title "Leverage Points: Places to Intervene in a System" ; dct:publisher "Sustainability Institute" ; dct:date "1999" ; cm:url <https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/> .
+cm:src_meadows_2008_thinking_in_systems a cm:Source ; dct:title "Thinking in Systems: A Primer" ; dct:publisher "Chelsea Green" ; dct:date "2008" ; cm:url <https://scholar.google.com/scholar?q=Thinking+in+Systems:+A+Primer> .
+
+cm:thermostat cm:measures cm:room .
+cm:e1 a cm:Claim ; cm:subject cm:thermostat ; cm:predicate cm:measures ; cm:object cm:room ;
+    cm:supportedBy cm:src_meadows_2008_thinking_in_systems .
+cm:thermostat cm:signals cm:furnace .
+cm:e2 a cm:Claim ; cm:subject cm:thermostat ; cm:predicate cm:signals ; cm:object cm:furnace ;
+    cm:supportedBy cm:src_meadows_2008_thinking_in_systems .
+cm:furnace cm:heats cm:room .
+cm:e3 a cm:Claim ; cm:subject cm:furnace ; cm:predicate cm:heats ; cm:object cm:room ;
+    cm:supportedBy cm:src_meadows_2008_thinking_in_systems .
+cm:room cm:leaks_to cm:outside .
+cm:e4 a cm:Claim ; cm:subject cm:room ; cm:predicate cm:leaks_to ; cm:object cm:outside ;
+    cm:supportedBy cm:src_meadows_2008_thinking_in_systems .
+cm:v_room_temp cm:decreases cm:v_gap .
+cm:c1 a cm:Claim ; cm:subject cm:v_room_temp ; cm:predicate cm:decreases ; cm:object cm:v_gap ;
+    cm:supportedBy cm:src_meadows_2008_thinking_in_systems .
+cm:v_gap cm:increases cm:v_heat_in .
+cm:c2 a cm:Claim ; cm:subject cm:v_gap ; cm:predicate cm:increases ; cm:object cm:v_heat_in ;
+    cm:supportedBy cm:src_meadows_2008_thinking_in_systems .
+cm:v_heat_in cm:increases cm:v_room_temp .
+cm:c3 a cm:Claim ; cm:subject cm:v_heat_in ; cm:predicate cm:increases ; cm:object cm:v_room_temp ;
+    cm:supportedBy cm:src_meadows_2008_thinking_in_systems .
+cm:v_room_temp cm:increases cm:v_heat_out .
+cm:c4 a cm:Claim ; cm:subject cm:v_room_temp ; cm:predicate cm:increases ; cm:object cm:v_heat_out ;
+    cm:supportedBy cm:src_meadows_2008_thinking_in_systems .
+cm:v_heat_out cm:decreases cm:v_room_temp .
+cm:c5 a cm:Claim ; cm:subject cm:v_heat_out ; cm:predicate cm:decreases ; cm:object cm:v_room_temp ;
+    cm:supportedBy cm:src_meadows_2008_thinking_in_systems .
+cm:v_insulation cm:decreases cm:v_heat_out .
+cm:c6 a cm:Claim ; cm:subject cm:v_insulation ; cm:predicate cm:decreases ; cm:object cm:v_heat_out ;
+    cm:supportedBy cm:src_meadows_2008_thinking_in_systems .
+cm:loop_B1 a cm:FeedbackLoop ; rdfs:label "Thermostat" ; cm:loopType "B" ;
+    cm:hasLink cm:c1 ;
+    cm:hasLink cm:c2 ;
+    cm:hasLink cm:c3 .
+cm:loop_B2 a cm:FeedbackLoop ; rdfs:label "Heat leak" ; cm:loopType "B" ;
+    cm:hasLink cm:c4 ;
+    cm:hasLink cm:c5 .

@@ -1,0 +1,10 @@
+id,label,type,region,chokepoint,degree,betweenness
+thermostat,Thermostat,device,,False,2,0.0
+furnace,Furnace,device,,False,2,0.0
+room,Room (heat stock),stock,,False,3,0.6667
+outside,Outside air,environment,,False,1,0.0
+v_room_temp,Room temperature,variable,,False,,
+v_gap,Gap below the setting,variable,,False,,
+v_heat_in,Heat from the furnace,variable,,False,,
+v_heat_out,Heat leaking outside,variable,,False,,
+v_insulation,Insulation,variable,,False,,

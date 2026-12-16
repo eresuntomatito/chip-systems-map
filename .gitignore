@@ -1,5 +1,3 @@
 __pycache__/
 .DS_Store
-viz/content.html
-# Uncomment if the repo is public and you cannot redistribute the news-article PDFs:
-# sources/pdf/*.pdf
+maps/*/site/content.html

@@ -18,7 +18,7 @@ A knowledge graph (KG) is a graph of data meant to accumulate knowledge about th
 | Strong at | Interoperability, shared vocabularies, reasoning | Path queries, fast development |
 | Properties on edges | Needs reification or RDF-star | Native |
 
-`scripts/build.py` exports the same graph to both formats (`exports/graph.ttl` and `exports/graph.cypher`) so you can compare them.
+`scripts/build.py` exports the same graph to both formats (`maps/<map>/exports/graph.ttl` and `graph.cypher`) so you can compare them.
 
 **A concrete case:** we want to say "CoWoS produces accelerators, according to Tom's Hardware, with high confidence".
 - In Cypher it is a property of the relationship: `(cowos)-[:PRODUCES {sources:[...]}]->(accelerators)`.
@@ -30,7 +30,7 @@ See `docs/ontology.md`. In short:
 - **Node types:** `company`, `government`, `technology`, `resource`, `policy`, `variable`.
 - **Structural relations:** `supplies`, `produces`, `enables`, `input_to`, `designs_for`, `funds`, `restricts`, `enacts`, `licenses`, `pressures`.
 - **Causal relation:** `causes` with polarity `+/−`.
-- **Evidence:** every edge carries `[{source, claim, confidence}]`, and every `source` has a PDF in `sources/pdf/`.
+- **Evidence:** every edge carries `[{source, claim, confidence}]`, and every `source` has a PDF in the map's `sources/pdf/`.
 
 This is an important design decision: **no edge without evidence**. The validator fails if it finds one.
 
@@ -78,7 +78,7 @@ A KG is only as trustworthy as its provenance. This repo uses three layers, loos
 2. **Source → organisation.** A second graph records whom each source cites. This is classic citation analysis (Garfield, 1955), applied to grey literature: think-tank reports and news.
 3. **Independence.** Two agreeing sources are only corroboration if they are independent. When one simply repeats the other, you get *circular reporting*. The map's HBM bottleneck (K1) is a live example: The Substrate's estimate leans on SemiAnalysis, so the two count as roughly one line of evidence, not two.
 
-`EVIDENCE_GAPS.md` turns these checks into a to-do list, and `exports/sources.sqlite` lets you query them with SQL (see `scripts/queries.sql`). Notice that the same facts are now available as a graph (Cypher, SPARQL) and as relational tables (SQL). Choosing between them is a modelling decision: graphs shine at paths and neighbourhoods, tables at aggregation.
+Each map's `EVIDENCE_GAPS.md` turns these checks into a to-do list, and its `exports/sources.sqlite` lets you query them with SQL (see `scripts/queries.sql`). Notice that the same facts are now available as a graph (Cypher, SPARQL) and as relational tables (SQL). Choosing between them is a modelling decision: graphs shine at paths and neighbourhoods, tables at aggregation.
 
 ## References
 

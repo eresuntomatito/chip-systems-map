@@ -1,0 +1,106 @@
+{
+ "title": "Starter map: a thermostat",
+ "search_description": "A minimal example systems map, a room heated by a thermostat and furnace, built from Donella Meadows' classic example. A template for building your own evidence-backed systems map.",
+ "meta": "Starter map · the smallest complete example in this repository",
+ "headline": "A room, a thermostat and a leak",
+ "lede": "The classic first systems map, from Donella Meadows: a thermostat keeps a room warm while heat leaks outside. Two balancing loops compete, and which one wins depends on the weather. Copy this map to start your own.",
+ "intro": {
+  "What you can learn": [
+   "How a **balancing loop** pursues a goal",
+   "Why two loops can fight, and what **loop dominance** means",
+   "How every arrow is tied to a source, a quote and a page"
+  ],
+  "What you can do here": [
+   "**Structure**: click a part of the system to see its evidence",
+   "**Causal loops**: pick B1 or B2 to see each loop",
+   "**Sources**: see which document backs which claim"
+  ],
+  "Make your own": [
+   "Run `python3 scripts/new_map.py \"My topic\"` to copy this map",
+   "Read the [guide to building a systems map]({repo}/blob/main/learn/04-building-a-systems-map.md)"
+  ]
+ },
+ "start": {
+  "node": "thermostat",
+  "note": "It opens on the **thermostat**, the device that compares the room with its goal."
+ },
+ "repo": "https://github.com/eresuntomatito/chip-systems-map",
+ "namespace": "https://example.org/starter/",
+ "featured": false,
+ "layout": {
+  "columns": 4,
+  "bands": {
+   "upper": 0.35,
+   "lower": 0.65
+  },
+  "flow_label": "flow of heat",
+  "note": "Structure view: column = where heat comes from (left) and goes (right); band = inside (upper) or outside (lower) the house."
+ },
+ "node_types": {
+  "device": {
+   "label": "Device",
+   "color": "var(--sky)"
+  },
+  "stock": {
+   "label": "Stock",
+   "color": "var(--mint)"
+  },
+  "environment": {
+   "label": "Environment",
+   "color": "var(--lav)"
+  },
+  "variable": {
+   "label": "Causal variable",
+   "color": "var(--var)"
+  }
+ },
+ "relations": {
+  "heats": {
+   "label": "heats",
+   "flow": true
+  },
+  "leaks_to": {
+   "label": "leaks heat to",
+   "flow": true
+  },
+  "signals": {
+   "label": "switches on"
+  },
+  "measures": {
+   "label": "measures"
+  }
+ },
+ "organisations": {},
+ "notes": {
+  "sources": "Both sources are by the same author, so they are not independent evidence: fine for a teaching example, not for a contested claim."
+ },
+ "process": {
+  "intro": "This map is a template. Copy it with `scripts/new_map.py`, then replace the nodes, loops and sources with your own topic. The steps below are the same ones used to build the chip map.",
+  "steps": [
+   [
+    "Scope",
+    "Write the question the map answers and draw its boundary: here, one room on a cold day."
+   ],
+   [
+    "Sources",
+    "Register each document in data/sources.json and keep its PDF in sources/pdf/."
+   ],
+   [
+    "Structure",
+    "Add the actors and parts as nodes, and how they connect as relationships, each with a quote."
+   ],
+   [
+    "Causal loops",
+    "Add causal variables and signed links (+ or −), then name the loops they form."
+   ],
+   [
+    "Build",
+    "Run scripts/build.py: it validates, verifies quotes against the PDFs and draws the page."
+   ],
+   [
+    "Check",
+    "Read EVIDENCE_GAPS.md and fix what it flags before sharing."
+   ]
+  ]
+ }
+}
