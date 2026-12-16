@@ -1,5 +1,7 @@
 # Global chip & AI supply chain: a systems map
 
+**[Open the interactive map →](https://eresuntomatito.github.io/chip-systems-map/)** · no install, works on phone and desktop
+
 **What this is.** Two things in one repository: a reusable **engine** for building evidence-backed systems maps, and its featured map, an interactive, evidence-backed map of the global chip supply chain behind artificial intelligence: who makes what, who depends on whom, where the chokepoints are, and the feedback loops driving the US–China contest. Every arrow is backed by a public source, with the exact quote and page, checked automatically against the PDF.
 
 **What you can learn**
@@ -8,7 +10,7 @@
 - How to read *and build* a systems map: feedback loops, archetypes, knowledge graphs, evidence and provenance.
 
 **What you can do with it**
-- **Explore** the map: open `maps/chips/site/index.html` (or the published page) and switch between Structure, Causal loops and Sources.
+- **Explore** the map: [open it online](https://eresuntomatito.github.io/chip-systems-map/), or open `maps/chips/site/index.html` locally, and switch between Structure, Causal loops and Sources.
 - **Check** any claim: every node and arrow shows its source, quote, page and verification status.
 - **Query** it: SQL (`maps/chips/exports/sources.sqlite`), Cypher for Neo4j, SPARQL for RDF.
 - **Extend** it: drop a PDF in `maps/chips/sources/inbox/`, run two scripts, and the new evidence is verified and mapped.
