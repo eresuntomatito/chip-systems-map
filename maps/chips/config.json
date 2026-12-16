@@ -27,6 +27,10 @@
   "note": "Start below, or press **Full screen** on the map to focus on it. It opens on **CoWoS packaging**, the bottleneck that limited AI chip supply."
  },
  "repo": "https://github.com/eresuntomatito/chip-systems-map",
+ "author": {
+  "name": "Luis Aarón Avilés",
+  "url": "https://www.linkedin.com/in/luisaaronaviles/"
+ },
  "namespace": "https://example.org/chipmap/",
  "featured": true,
  "layout": {
@@ -363,7 +367,7 @@
   "sources": "Watch for organisations many sources lean on: two sources that agree only because both repeat the same analyst are not independent evidence. The HBM bottleneck (K1) is an example: The Substrate cites SemiAnalysis seven times."
  },
  "process": {
-  "intro": "Built in one session by Luis Aaron Avilés working with Claude as an AI agent: the human set the scope and supplied the sources, the agent researched, modelled, coded and verified. Full write-up in [docs/how-it-was-built.md]({repo}/blob/main/docs/how-it-was-built.md); code, data and guides in the [GitHub repository]({repo}).",
+  "intro": "Built in one session by [Luis Aarón Avilés](https://www.linkedin.com/in/luisaaronaviles/) working with Claude as an AI agent: the human set the scope and supplied the sources, the agent researched, modelled, coded and verified. Full write-up in [docs/how-it-was-built.md]({repo}/blob/main/docs/how-it-was-built.md); code, data and guides in the [GitHub repository]({repo}).",
   "steps": [
    [
     "Frame",

@@ -114,6 +114,7 @@ Warnings (not errors): a node without an `insight`, a structural node without `c
 | `meta`, `headline`, `lede` | the header: small line, big headline, one-paragraph summary |
 | `intro` | header columns: `{"Column title": ["item", …]}` |
 | `start` | `{"node": "<id>", "note": "…"}`: the node selected on load and a line about it |
+| `author` | `{"name", "url"}`: shown as a quiet "Made by" line at the bottom of the page |
 | `repo` | the GitHub URL; used for PDF links and `{repo}` in texts |
 | `namespace` | the RDF namespace for the Turtle export |
 | `featured` | `true` for the one map also written to `docs/index.html` and `learn/00-glossary.md` |

@@ -123,6 +123,10 @@ Each source is saved as `maps/<map>/sources/pdf/<id>.pdf`. The build records its
 - Polarities are qualitative: the map explains structure; it does not predict magnitudes.
 - Data as of 15 December 2026.
 
+## Author
+
+Made by [Luis Aarón Avilés](https://www.linkedin.com/in/luisaaronaviles/), working with Claude as an AI agent.
+
 ## License
 
 Data and text under CC BY 4.0; code under MIT. Cited sources belong to their authors.

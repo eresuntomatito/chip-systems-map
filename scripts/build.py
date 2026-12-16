@@ -311,6 +311,17 @@ def header_html():
             + (f'  <p class="start">{md(start)}</p>' if start else ""))
 
 
+def footer_html():
+    """A quiet line at the very bottom: who made the map, if config.author is set."""
+    a = CFG.get("author")
+    if not a:
+        return ""
+    name = html.escape(a["name"])
+    who = f'<a href="{html.escape(a["url"], quote=True)}" rel="author">{name}</a>' if a.get("url") else name
+    repo = f' · <a href="{html.escape(CFG["repo"], quote=True)}">Source on GitHub</a>' if CFG.get("repo") else ""
+    return f'<footer class="wrap foot">Made by {who}{repo}</footer>'
+
+
 def build_viz(g, sources, m, manifest, prov):
     cfg = {k: v for k, v in CFG.items() if k not in ("organisations", "intro", "search_description")}
     cfg["path"] = MAP.relative_to(ROOT).as_posix() if MAP.is_relative_to(ROOT) else MAP.name
@@ -324,6 +335,7 @@ def build_viz(g, sources, m, manifest, prov):
             .replace("{{SEARCH}}", html.escape(CFG.get("search_description", CFG.get("lede", "")), quote=True))
             .replace("<!--{{HEADER}}-->", header_html())
             .replace("<!--{{PROCESS_INTRO}}-->", cfg["html"]["process_intro"])
+            .replace("<!--{{FOOTER}}-->", footer_html())
             .replace("/*__DATA__*/null", payload))
     site = MAP / "site"
     site.mkdir(exist_ok=True)

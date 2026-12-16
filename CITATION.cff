@@ -4,7 +4,7 @@ type: software
 title: "Chip systems map: an evidence-backed systems map of the global chip and AI supply chain, and an engine for building maps like it"
 authors:
   - family-names: "Avilés"
-    given-names: "Luis Aaron"
+    given-names: "Luis Aarón"
 repository-code: "https://github.com/eresuntomatito/chip-systems-map"
 license:
   - MIT

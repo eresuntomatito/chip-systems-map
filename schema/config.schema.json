@@ -173,6 +173,21 @@
      }
     }
    }
+  },
+  "author": {
+   "type": "object",
+   "required": [
+    "name"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string",
+     "description": "Link to the author's profile or site, shown in the page footer."
+    }
+   }
   }
  }
 }
