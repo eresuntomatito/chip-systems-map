@@ -13,6 +13,7 @@
    "type": "resource",
    "region": "CN",
    "desc": "Inputs to compound semiconductors, optics and equipment. China dominates refining and production.",
+   "insight": "China produces ~99% of the world's gallium and over half of US demand for 24 critical minerals: Beijing's counter-lever to chip controls.",
    "chokepoint": true,
    "evidence": [
     {
@@ -35,6 +36,7 @@
    "type": "company",
    "region": "US",
    "desc": "Electronic design automation tools, without which no modern chip can be designed. Heavily concentrated in the US.",
+   "insight": "US firms hold ~96% of chip-design software. No modern chip can be designed without it, which is why EDA sits inside the export controls.",
    "chokepoint": true,
    "evidence": [
     {
@@ -51,6 +53,7 @@
    "type": "company",
    "region": "NL",
    "desc": "The only commercial maker of EUV lithography; also the leader in immersion DUV.",
+   "insight": "The world's only maker of EUV machines. Without them, leading-edge chips can't be made economically; China is about a fifth of its revenue.",
    "chokepoint": true,
    "evidence": [
     {
@@ -73,6 +76,7 @@
    "type": "company",
    "region": "US/JP",
    "desc": "Deposition, etch, inspection and metrology. Together with ASML, the core of fab equipment.",
+   "insight": "US and Japanese toolmakers dominate deposition, etch and inspection: the other half of the equipment chokepoint besides lithography.",
    "chokepoint": false,
    "evidence": [
     {
@@ -88,6 +92,7 @@
    "label": "EUV lithography",
    "type": "technology",
    "desc": "Needed to produce the most advanced logic nodes economically.",
+   "insight": "The gate to the most advanced chips. China has no EUV, so SMIC pays a yield and cost penalty working around it with older DUV machines.",
    "chokepoint": true,
    "evidence": [
     {
@@ -109,6 +114,7 @@
    "label": "Immersion DUV lithography",
    "type": "technology",
    "desc": "The previous generation; with multi-patterning it reaches 7nm at lower yield and higher cost.",
+   "insight": "China's workaround: older lithography plus multi-patterning reaches 7nm-class chips, at lower yield and higher cost. Restricted since 2023.",
    "chokepoint": false,
    "evidence": [
     {
@@ -125,6 +131,7 @@
    "type": "company",
    "region": "US",
    "desc": "Dominant designer of AI accelerators (GPUs) and of the CUDA ecosystem. Fabless: depends on TSMC.",
+   "insight": "Designs the dominant AI chips but makes none: it depends on TSMC for fabrication and CoWoS packaging, and on US licences to sell to China.",
    "chokepoint": false,
    "evidence": [
     {
@@ -141,6 +148,7 @@
    "type": "company",
    "region": "US",
    "desc": "Google, Microsoft, Amazon, Meta, OpenAI, Anthropic and others. They buy compute and design their own chips (TPU, etc.).",
+   "insight": "The buyers of compute. More chips mean more experiments and faster deployment; their demand is the engine of the R1 flywheel.",
    "chokepoint": false,
    "evidence": [
     {
@@ -157,6 +165,7 @@
    "type": "company",
    "region": "TW",
    "desc": "Leading foundry for advanced logic and CoWoS packaging.",
+   "insight": "Taiwan holds ~92% of sub-10nm chipmaking capacity, and TSMC makes both the logic dies and the packaging: a single point of failure.",
    "chokepoint": true,
    "evidence": [
     {
@@ -184,6 +193,7 @@
    "label": "Advanced logic fabrication (≤7nm)",
    "type": "technology",
    "desc": "The capacity to produce the compute dies inside accelerators.",
+   "insight": "The compute die itself. In over 50 points of the chain one region holds >65% share; leading-edge logic is the sharpest concentration.",
    "chokepoint": true,
    "evidence": [
     {
@@ -200,6 +210,7 @@
    "type": "company",
    "region": "KR/US",
    "desc": "Producers of HBM memory, a critical input to every accelerator.",
+   "insight": "Three firms make the high-bandwidth memory every AI accelerator needs. Sales of HBM to China have been controlled since December 2024.",
    "chokepoint": true,
    "evidence": [
     {
@@ -215,6 +226,7 @@
    "label": "HBM memory",
    "type": "technology",
    "desc": "High-bandwidth memory stacked next to the compute die.",
+   "insight": "Each Ascend chip needs eight HBM stacks. Memory, not logic, is the binding constraint on China's AI-chip output (see K1).",
    "chokepoint": true,
    "evidence": [
     {
@@ -230,6 +242,7 @@
    "label": "Advanced packaging (CoWoS)",
    "type": "technology",
    "desc": "Integrates the logic die and HBM on an interposer. Without it, the chip does not ship.",
+   "insight": "The packaging step that joins logic and memory. It, not chip design, caused the GPU shortage, and may stay a bottleneck through 2028.",
    "chokepoint": true,
    "evidence": [
     {
@@ -251,6 +264,7 @@
    "label": "AI accelerators (Western)",
    "type": "technology",
    "desc": "Finished GPUs and ASICs: the product that turns into compute.",
+   "insight": "Finished GPUs and ASICs. They reach users through servers, and reach China through 'compliant' chips or rented compute abroad.",
    "chokepoint": false,
    "evidence": []
   },
@@ -260,6 +274,7 @@
    "type": "company",
    "region": "CN",
    "desc": "China's national champion in AI accelerator design (Ascend) and large-scale systems.",
+   "insight": "China's AI-chip champion (Ascend). It can design competitive chips; it is held back by fabrication without EUV and, above all, by HBM.",
    "chokepoint": false,
    "evidence": [
     {
@@ -276,6 +291,7 @@
    "type": "company",
    "region": "CN",
    "desc": "China's largest foundry. Produces 7nm-class chips with DUV, at limited yields.",
+   "insight": "China's leading foundry: ~45k advanced wafers a month in 2025, heading to ~80k by 2027, yet still behind even ASML's older technology.",
    "chokepoint": false,
    "evidence": [
     {
@@ -298,6 +314,7 @@
    "type": "company",
    "region": "CN",
    "desc": "China's main DRAM maker and domestic HBM producer.",
+   "insight": "China's best hope for domestic HBM. Volumes and yields are unverified: estimates for 2026 range from about 2 to 7 million stacks.",
    "chokepoint": false,
    "evidence": [
     {
@@ -314,6 +331,7 @@
    "type": "technology",
    "region": "CN",
    "desc": "China's finished product. Output = the minimum of available logic dies and HBM.",
+   "insight": "Output is the minimum of dies and memory. Building more dies does nothing while HBM is short: a textbook binding constraint.",
    "chokepoint": false,
    "evidence": [
     {
@@ -330,6 +348,7 @@
    "type": "company",
    "region": "CN",
    "desc": "Model developers relying on domestic, imported or remote compute.",
+   "insight": "Train on domestic chips, licensed imports, stockpiles and compute rented abroad. DeepSeek trained on export-compliant H800s.",
    "chokepoint": false,
    "evidence": [
     {
@@ -345,6 +364,7 @@
    "label": "Third-country data centers (remote access)",
    "type": "company",
    "desc": "A route to restricted compute without importing chips into China.",
+   "insight": "Southeast Asian data centers rent compute to Chinese firms, which use an estimated 60% of the region's computing power. Controlled since Nov 2026.",
    "chokepoint": false,
    "evidence": [
     {
@@ -373,6 +393,7 @@
    "type": "government",
    "region": "US",
    "desc": "Designs and enforces export controls on chips, equipment and compute.",
+   "insight": "Sets the export controls. Each round (2022→2026) answers workarounds and Chinese progress: the engine behind loops R2, R5 and B2.",
    "chokepoint": false,
    "evidence": []
   },
@@ -382,6 +403,7 @@
    "type": "government",
    "region": "NL",
    "desc": "Controls ASML's export licences; torn between aligning with the US and protecting its champion.",
+   "insight": "Licenses ASML's exports. Joined US controls on advanced DUV in 2023, but resists the MATCH Act's reach into Dutch decisions.",
    "chokepoint": false,
    "evidence": [
     {
@@ -398,6 +420,7 @@
    "type": "government",
    "region": "CN",
    "desc": "Funds self-sufficiency (Big Fund) and uses controls on minerals and technologies.",
+   "insight": "China's chip self-sufficiency drive predates the controls (Ding 2018). It funds substitution and retaliates through minerals.",
    "chokepoint": false,
    "evidence": [
     {
@@ -414,6 +437,7 @@
    "type": "policy",
    "region": "US",
    "desc": "Oct 2022, Oct 2023, Dec 2024 (incl. HBM), Nov 2026 (remote access). Restrict chips, equipment and services.",
+   "insight": "The most connected node in the map. Compute can be controlled because it is detectable, excludable and made by a concentrated supply chain.",
    "chokepoint": false,
    "evidence": [
     {
@@ -442,6 +466,7 @@
    "type": "policy",
    "region": "US",
    "desc": "Bill that would require allies to match US controls on equipment.",
+   "insight": "A proposed US law forcing allies to match American equipment controls: the next escalation step, opposed by the Dutch government.",
    "chokepoint": false,
    "evidence": [
     {
@@ -458,6 +483,7 @@
    "type": "policy",
    "region": "CN",
    "desc": "State fund of ~USD 47.5 bn for self-sufficiency: equipment, materials, fabrication and HBM.",
+   "insight": "¥344bn (~$47bn) for self-sufficiency, mostly chipmaking equipment. Money turns into capability slowly and unevenly ('paper tigers').",
    "chokepoint": false,
    "evidence": [
     {
@@ -480,6 +506,7 @@
    "type": "policy",
    "region": "CN",
    "desc": "Gallium and germanium (2023), antimony (2024), rare earths (2025). Ban on exports to the US suspended until Jan 2027.",
+   "insight": "China's counter-lever: gallium, germanium, antimony, rare earths. The ban on exports to the US is suspended until January 2027.",
    "chokepoint": false,
    "evidence": [
     {
@@ -496,6 +523,7 @@
    "type": "policy",
    "region": "US",
    "desc": "Incentives to bring fabrication to the US.",
+   "insight": "$39bn to rebuild US chipmaking; TSMC alone has pledged $265bn in Arizona. It diversifies geography, but over years, not months.",
    "chokepoint": false,
    "evidence": [
     {
@@ -512,6 +540,7 @@
    "type": "company",
    "region": "DE",
    "desc": "German optics maker whose mirrors are inside every ASML EUV machine: a chokepoint within a chokepoint.",
+   "insight": "Makes the mirrors inside every EUV machine: a chokepoint within a chokepoint.",
    "chokepoint": true,
    "evidence": [
     {
@@ -528,6 +557,7 @@
    "type": "resource",
    "region": "JP/TW",
    "desc": "Ultra-pure silicon wafers, the substrate of every chip. Dominated by a few Japanese and Taiwanese firms.",
+   "insight": "Every chip starts as a silicon wafer, supplied mostly by one Taiwanese and two Japanese firms (Japan ~56% of the market).",
    "chokepoint": true,
    "evidence": [
     {
@@ -550,6 +580,7 @@
    "type": "company",
    "region": "US",
    "desc": "Wall Street banks, hedge funds and pension funds financing Southeast Asian data centers with Chinese ties.",
+   "insight": "Nearly $7.5bn of US investor money went into China-linked Southeast Asian data centers: commerce pulling against security policy.",
    "chokepoint": false,
    "evidence": [
     {
@@ -566,6 +597,7 @@
    "type": "company",
    "region": "TW",
    "desc": "Accelerators become usable compute only once built into servers and racks; Taiwanese contract manufacturers dominate.",
+   "insight": "Taiwanese firms assemble ~90% of AI servers (Foxconn ~40%): a chokepoint most maps miss. Source is Taiwan's foreign minister, an interested party.",
    "chokepoint": true,
    "evidence": [
     {
@@ -588,6 +620,7 @@
    "type": "government",
    "region": "SEA",
    "desc": "Host states decide which superpower's data centers they attract; their choices shape the remote-access route.",
+   "insight": "Malaysia, Singapore and others choose whose data centers to host. Their choices shape the remote-access route to compute.",
    "chokepoint": false,
    "evidence": [
     {
@@ -603,6 +636,7 @@
    "label": "Demand for AI compute",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "The engine of R1: rising demand drives revenue and investment, until it runs into the packaging limit (B1).",
    "evidence": []
   },
   {
@@ -610,6 +644,7 @@
    "label": "AI compute available (West)",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "Grows with capacity investment, but with a delay of years: the source of the boom-and-shortage cycles.",
    "evidence": []
   },
   {
@@ -617,6 +652,7 @@
    "label": "AI model capability",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "Rises with compute and with algorithmic efficiency, and in turn pushes demand for compute higher.",
    "evidence": []
   },
   {
@@ -624,6 +660,7 @@
    "label": "Supplier revenue (Nvidia, TSMC, HBM)",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "Fed by demand, by scarcity pricing and even by workaround channels (c28): an incentive pulling against controls.",
    "evidence": []
   },
   {
@@ -631,6 +668,7 @@
    "label": "Capacity investment (CoWoS, HBM, fabs)",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "The real lever on shortages (c7), but new packaging and memory capacity takes years to arrive.",
    "evidence": []
   },
   {
@@ -638,6 +676,7 @@
    "label": "Bottleneck shortage",
    "type": "variable",
    "desc": "Gap between demand and CoWoS/HBM capacity.",
+   "insight": "The gap between demand and CoWoS/HBM capacity. It raises prices and rations who gets chips (B1).",
    "evidence": []
   },
   {
@@ -645,6 +684,7 @@
    "label": "Capacity price and allocation",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "Scarcity pricing: it dampens demand and boosts supplier revenue at the same time.",
    "evidence": []
   },
   {
@@ -652,6 +692,7 @@
    "label": "AI compute available to China",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "What the controls aim to reduce, pushed back up by domestic capability and by workarounds.",
    "evidence": []
   },
   {
@@ -659,6 +700,7 @@
    "label": "Perceived threat in the US",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "Rises with Chinese progress and retaliation, and drives each new round of controls (R2, R4).",
    "evidence": []
   },
   {
@@ -666,6 +708,7 @@
    "label": "Export control severity",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "The hub of five loops: controls cut China's compute but also spur substitution, workarounds and retaliation.",
    "evidence": []
   },
   {
@@ -673,6 +716,7 @@
    "label": "Chinese domestic substitution effort",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "The best-evidenced response in the map: controls caused targeted Chinese firms to innovate more, for years (Liu et al. 2026).",
    "evidence": []
   },
   {
@@ -680,6 +724,7 @@
    "label": "Chinese domestic capability (SMIC, CXMT, tools)",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "Builds slowly and unevenly: more patents, not necessarily better ones; state money is no guarantee.",
    "evidence": []
   },
   {
@@ -687,6 +732,7 @@
    "label": "Western revenue from China",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "Falls as controls tighten. Whether that hurts Western R&D is contested (R3).",
    "evidence": []
   },
   {
@@ -694,6 +740,7 @@
    "label": "Western incumbents' R&D",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "No measurable drop after the 2022 controls so far; booming AI demand may have offset lost China sales.",
    "evidence": []
   },
   {
@@ -701,6 +748,7 @@
    "label": "Workarounds (smuggling, remote access, 'compliant' chips)",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "Compliant chips, smuggling, remote access: policy resistance in action (R5).",
    "evidence": []
   },
   {
@@ -708,6 +756,7 @@
    "label": "Chinese retaliation (minerals, technologies)",
    "type": "variable",
    "desc": "Causal variable.",
+   "insight": "China announced mineral controls a day after new US chip rules: tit for tat (R4).",
    "evidence": []
   },
   {
@@ -715,6 +764,7 @@
    "label": "Algorithmic efficiency",
    "type": "variable",
    "desc": "Compute needed for a given level of capability.",
+   "insight": "The compute needed for a given capability halves roughly every 8 months anyway; whether scarcity speeds that up is contested.",
    "evidence": []
   },
   {
@@ -722,6 +772,7 @@
    "label": "Gap between US goal and actual Chinese compute",
    "type": "variable",
    "desc": "Discrepancy variable in a goal-seeking loop.",
+   "insight": "The distance between what the US will accept and what China actually gets: it triggers each new round of controls (B2).",
    "evidence": []
   }
  ],

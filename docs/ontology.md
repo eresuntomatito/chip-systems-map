@@ -6,10 +6,11 @@ Main file: `data/graph.json`. Sources: `data/sources.json`. Everything is valida
 
 ```json
 {"id": "cowos", "label": "Advanced packaging (CoWoS)", "type": "technology",
- "region": "TW", "desc": "…", "chokepoint": true,
+ "region": "TW", "desc": "…", "insight": "One sentence: the key takeaway, shown on hover.", "chokepoint": true,
  "evidence": [{"source": "<id from sources.json>", "claim": "…", "quote": "verbatim words from the source", "confidence": "high|medium|low"}]}
 ```
 
+`desc` says what the node *is*; `insight` says why it *matters*, in one sentence drawn from its evidence (the build warns if it is missing).
 `claim` is our paraphrase; `quote` is a short verbatim passage from the source (under ~25 words). The build
 checks the quote against the PDF text, ignoring spacing, punctuation and case, and adds `status`
 (`verified`, `not-found`, `no-quote`, `no-text`) and `page` in the generated outputs.

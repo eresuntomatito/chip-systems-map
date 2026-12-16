@@ -46,6 +46,8 @@ def validate(g, sources):
 
     for n in g["nodes"]:
         check_ev(f"node {n['id']}", n.get("evidence", []), required=False)
+        if not n.get("insight"):
+            warnings.append(f"node {n['id']}: no key insight (shown in the hover tooltip)")
         if n["type"] not in {"variable", "government"} and not n.get("evidence") and n["id"] != "accelerators":
             warnings.append(f"node {n['id']}: no evidence of its own")
     for e in g["edges"] + g["causal"]:

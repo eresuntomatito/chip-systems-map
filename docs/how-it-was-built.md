@@ -142,6 +142,7 @@ Luis asked that the project teach not only the content of the map but how to bui
 - **A glossary as data** (`data/glossary.json` → `learn/00-glossary.md` and a section of the page): 36 terms on systems, causal loops, archetypes, constraints, method and knowledge graphs. Each term is cited, its sources are registered like any other evidence, quotes are verified when the PDF is available, and every term links to where it appears in the map. A term without a source is flagged.
 - **A method guide** (`learn/04-building-a-systems-map.md`): ten steps from question to sharing, with this repository as the worked example.
 - **An orientation header** on the page and README: what this is, what you can learn, what you can do.
+- **Full-screen exploration with hover insights**: a focus mode that gives the map the whole screen, and a one-sentence `insight` on every node (a new field in the data, required by the validator) shown as a tooltip on hover: the "details on demand" principle applied one level earlier than the click.
 
 ## 3. Design decisions and why
 

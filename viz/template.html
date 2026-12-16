@@ -68,6 +68,21 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 10px;
 th button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}th button:focus-visible{outline:2px solid var(--pink)}td.num{text-align:right}
 .scroll{overflow-x:auto}.q{font-style:italic;color:#d6e8f8}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+#tip{position:absolute;z-index:6;max-width:300px;pointer-events:none;background:#071a2e;border:1px solid var(--sky);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#tip b{display:block;font-size:15px;margin-bottom:2px}#tip .t{color:var(--mute);font-size:12px;margin-bottom:6px}#tip .f{color:var(--mute);font-size:12px;margin-top:6px}
+#gtools{position:absolute;top:12px;right:12px;z-index:5;display:flex;gap:8px}
+#gtools button,body.focus #focusbar button{font-size:14px;min-height:40px;padding:6px 14px}
+#gtools button:not([aria-pressed=true]),body.focus #focusbar button:not([aria-pressed=true]){background:rgba(10,37,64,.9)}
+#gtools button[aria-pressed=true]{background:var(--sky);color:var(--bg)}
+#focusbar{display:none}#panelbtn{display:none}
+body.focus{overflow:hidden}
+body.focus .stage{position:fixed;inset:0;z-index:50;background:var(--bg);border:0;grid-template-columns:minmax(0,1fr) minmax(0,380px)}
+body.focus #graph,body.focus #panel{height:100vh;min-height:0}
+body.focus #focusbar{display:block;position:absolute;top:12px;left:12px;right:320px;z-index:5}
+body.focus #focusbar .bar{margin:0}body.focus #focusbar .grow{flex:0 1 240px}body.focus #focusbar .chips{margin-top:6px}
+body.focus #focusbar .chips .lede{display:none}body.focus #panelbtn{display:inline-block}
+body.focus.nopanel .stage{grid-template-columns:minmax(0,1fr)}body.focus.nopanel #panel{display:none}
+@media(max-width:900px){body.focus .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 38vh}body.focus #graph{height:auto}body.focus #panel{height:38vh;border-top:1px solid var(--line)}body.focus #focusbar{right:12px;top:60px}#gtools{left:12px;right:auto}body.focus #focusbar .grow,body.focus #focusbar .chips,body.focus #hint{display:none}}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}#panel{border-left:0;border-top:1px solid var(--line);height:auto;min-height:0}#graph{height:62vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -82,6 +97,7 @@ th button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}th button:fo
       <li>How export controls ripple through the system, including effects nobody intended</li>
       <li>How to read and build a systems map: feedback loops, archetypes, knowledge graphs and evidence</li></ul></div>
     <div><h3>What you can do here</h3><ul>
+      <li><b>Full screen</b>: explore the map on its own; hover any node for its key insight</li>
       <li><b>Structure</b>: click an actor to see its evidence, or simulate what happens if it disappears</li>
       <li><b>Causal loops</b>: pick a loop to see how it reinforces or balances the system</li>
       <li><b>Sources</b>: check which document backs each claim and whom it cites</li></ul></div>
@@ -90,7 +106,7 @@ th button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}th button:fo
       <li>Read <a href="#how">how this map was built</a>, step by step</li>
       <li>Get the repository to add sources or build a map of your own</li></ul></div>
   </div>
-  <p class="start">Start below: the map opens on <b>CoWoS packaging</b>, the bottleneck that limited AI chip supply.</p>
+  <p class="start">Start below, or press <b>Full screen</b> on the map to focus on it. It opens on <b>CoWoS packaging</b>, the bottleneck that limited AI chip supply.</p>
   <div class="bar" role="toolbar" aria-label="View">
     <button id="v-structure" aria-pressed="true">Structure</button>
     <button id="v-causal" aria-pressed="false">Causal loops</button>
@@ -101,7 +117,11 @@ th button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}th button:fo
 </div></header>
 
 <section class="stage">
-  <div id="graph"><svg id="svg" role="img" aria-label="Ecosystem graph"></svg><div class="hint" id="hint">Drag to move · scroll or pinch to zoom · tap a node or arrow</div></div>
+  <div id="graph"><svg id="svg" role="img" aria-label="Ecosystem graph"></svg>
+    <div id="focusbar"></div>
+    <div id="gtools"><button id="panelbtn" aria-pressed="false">Hide details</button><button id="fsbtn" aria-pressed="false">⤢ Full screen</button></div>
+    <div id="tip" hidden></div>
+    <div class="hint" id="hint">Hover a node for its key insight · click for evidence · drag to move · scroll or pinch to zoom</div></div>
   <aside id="panel" aria-live="polite"></aside>
 </section>
 
@@ -190,6 +210,26 @@ function linkColor(l){
 }
 function marker(l){ const c = linkColor(l); return `url(#a-${c.includes("pink")?"pink":c.includes("sky")?"sky":"mute"})`; }
 
+/* ---------- hover tooltip ---------- */
+const tip = document.getElementById("tip"), gbox = document.getElementById("graph");
+function tipHTML(n){
+  if (n.type === "doc") { const s = SRC[n.id], st = STATS[n.id];
+    return `<b>${esc(s.title)}</b><div class="t">${esc(s.publisher)} · ${esc(s.date)} · ${esc(s.kind)}</div>${s.perspective ? `<div>⚠ ${esc(s.perspective)}</div>` : ""}<div class="f">${st.claims} claims backed · ${st.verified} quotes verified · click for details</div>`; }
+  if (n.type === "org") return `<b>${esc(ORGS[n.org].name)}</b><div class="t">Organisation · ${esc(ORGS[n.org].kind)}</div><div>Cited or mentioned by ${citedBy[n.org]?.size || 0} sources in the map.</div><div class="f">Click to see who relies on it</div>`;
+  const N = NODE[n.id], srcs = new Set((N.evidence || []).map(e => e.source));
+  [...G.edges, ...G.causal].forEach(e => { if (e.from === n.id || e.to === n.id) e.evidence.forEach(x => srcs.add(x.source)); });
+  return `<b>${esc(N.label)}</b><div class="t">${esc(TYPE_ES[N.type])}${N.chokepoint ? ' · <span style="color:var(--pink)">bottleneck</span>' : ""}</div><div>${esc(N.insight || N.desc)}</div><div class="f">Backed by ${srcs.size} source${srcs.size === 1 ? "" : "s"} · click for evidence</div>`;
+}
+function moveTip(e){
+  const b = gbox.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX - b.left + 16, y = e.clientY - b.top + 16;
+  if (x + w > b.width - 8) x = e.clientX - b.left - w - 16;
+  if (y + h > b.height - 8) y = e.clientY - b.top - h - 16;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function showTip(e, n){ tip.innerHTML = tipHTML(n); tip.hidden = false; moveTip(e); }
+function hideTip(){ tip.hidden = true; }
+
 function draw(){
   const box = document.getElementById("graph"), W = box.clientWidth, H = box.clientHeight;
   root.selectAll("*").remove();
@@ -210,12 +250,12 @@ function draw(){
   const ng = root.append("g").selectAll("g").data(nodes).join("g")
     .attr("class", n => "node" + (n.chokepoint ? " choke" : ""))
     .on("click", (e,n) => { e.stopPropagation(); select({node:n.id}); })
-    .call(d3.drag().on("start",(e,d)=>{ if(!e.active) sim.alphaTarget(.2).restart(); d.fx=d.x; d.fy=d.y; })
+    .call(d3.drag().on("start",(e,d)=>{ hideTip(); if(!e.active) sim.alphaTarget(.2).restart(); d.fx=d.x; d.fy=d.y; })
       .on("drag",(e,d)=>{ d.fx=e.x; d.fy=e.y; }).on("end",(e,d)=>{ if(!e.active) sim.alphaTarget(0); }));
   ng.filter(n => n.type !== "org").append("circle").attr("r", r).attr("fill", n => n.type === "doc" ? KIND_COLOR[n.kind] || "var(--var)" : COLOR[n.type]);
   ng.filter(n => n.type === "org").append("rect").attr("x", n => -r(n)).attr("y", n => -r(n)).attr("width", n => 2*r(n)).attr("height", n => 2*r(n)).attr("rx", 2).attr("fill", "#5f7f9f");
   ng.append("text").attr("x", n => r(n) + 5).attr("y", 4).text(n => short(n.label));
-  ng.append("title").text(n => n.label);
+  ng.on("mouseenter", showTip).on("mousemove", moveTip).on("mouseleave", hideTip);
 
   sim = d3.forceSimulation(nodes)
     .force("link", d3.forceLink(links).id(d => d.id).distance(view==="structure"?70:view==="sources"?80:140).strength(.35))
@@ -418,6 +458,27 @@ function legend(){
 document.getElementById("v-structure").onclick = () => setView("structure");
 document.getElementById("v-causal").onclick = () => setView("causal");
 document.getElementById("v-sources").onclick = () => setView("sources");
+
+/* ---------- full-screen focus mode ---------- */
+const fsbtn = document.getElementById("fsbtn"), panelbtn = document.getElementById("panelbtn"), fbar = document.getElementById("focusbar");
+const barEl = document.querySelector("header .bar"), chipsEl = document.getElementById("chips"), barHome = barEl.parentNode;
+function setFocus(on){
+  document.body.classList.toggle("focus", on);
+  fsbtn.textContent = on ? "Exit full screen" : "⤢ Full screen"; fsbtn.setAttribute("aria-pressed", on);
+  if (on) {
+    fbar.append(barEl, chipsEl);
+    try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch (_) {}
+  } else {
+    barHome.append(barEl, chipsEl);
+    document.body.classList.remove("nopanel"); panelbtn.textContent = "Hide details"; panelbtn.setAttribute("aria-pressed", false);
+    try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (_) {}
+  }
+  hideTip();
+}
+fsbtn.onclick = () => setFocus(!document.body.classList.contains("focus"));
+panelbtn.onclick = () => { const off = document.body.classList.toggle("nopanel"); panelbtn.textContent = off ? "Show details" : "Hide details"; panelbtn.setAttribute("aria-pressed", off); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("focus")) setFocus(false); });
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("focus")) setFocus(false); });
 document.getElementById("q").addEventListener("input", highlight);
 
 /* ---------- bottom band ---------- */
