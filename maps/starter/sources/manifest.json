@@ -1,1 +1,42 @@
-{}
+{
+ "farrell-newman-2019": {
+  "file": "learn/sources/pdf/farrell-newman-2019.pdf",
+  "sha256": "548071669965d46a082922b5f4712a2e942d56f7d5dced51d2ebe0e3fe6d5a71",
+  "bytes": 225575
+ },
+ "sterman-2002-all-models-wrong": {
+  "file": "learn/sources/pdf/sterman-2002-all-models-wrong.pdf",
+  "sha256": "57373ac2e6080ac92dd723350b1f50d34c8e9ffa6ba920cd44d36aea34724057",
+  "bytes": 216049
+ },
+ "senge-1990-fifth-discipline": {
+  "file": "learn/sources/pdf/senge-1990-fifth-discipline.pdf",
+  "sha256": "df22b2c68eeb1063a693a8432fce62d2e5526d3142aa11123eeb8ec4edf927ec",
+  "bytes": 3167743
+ },
+ "angles-2017-graph-query": {
+  "file": "learn/sources/pdf/angles-2017-graph-query.pdf",
+  "sha256": "10fc37d0351d3056bddfb5608ccd225b837d4d5a8fbc845de8299915e36da15f",
+  "bytes": 1040164
+ },
+ "sterman-2002-esd-system-dynamics": {
+  "file": "learn/sources/pdf/sterman-2002-esd-system-dynamics.pdf",
+  "sha256": "a6b0a7428e170c790b5e8a47219b70e2ef035a427bad1d1e582966e4e53217bd",
+  "bytes": 116725
+ },
+ "lane-1997-industrial-dynamics-review": {
+  "file": "learn/sources/pdf/lane-1997-industrial-dynamics-review.pdf",
+  "sha256": "b07cefdb11e4768fd7b2d2f1d485e3cd3690605009d3551799f8371bfef5d34b",
+  "bytes": 356703
+ },
+ "branz-2021-system-archetypes": {
+  "file": "learn/sources/pdf/branz-2021-system-archetypes.pdf",
+  "sha256": "acc98acbe1215fa6e7d906c959d01a0b077aa538dead92eeecb1f83272bf00b5",
+  "bytes": 1371123
+ },
+ "lehdonvirta-2025-cloud-weaponised-interdependence": {
+  "file": "learn/sources/pdf/lehdonvirta-2025-cloud-weaponised-interdependence.pdf",
+  "sha256": "747f3908b962f20473b3c531eb16b3ac7a433cb4cb74a1a92680ed935a3a54f4",
+  "bytes": 2317050
+ }
+}

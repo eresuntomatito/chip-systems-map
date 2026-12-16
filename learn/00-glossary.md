@@ -15,7 +15,7 @@ A set of interconnected elements organised in a way that produces a characterist
 
 *In this map:* The whole map: the chip supply chain is treated as one system whose shortages and escalations come from its structure.
 
-*Source:* Meadows (2008), ch. 1, The Basics; Forrester (1961), ch. 1
+*Source:* Meadows (2008), ch. 1, The Basics — “is an interconnected set of elements that is coherently organized in a way that achieves something” ✓; Forrester (1961), ch. 1
 
 **Model boundary**
 
@@ -31,7 +31,7 @@ A stock is an accumulation that can be measured at a point in time (inventory, c
 
 *In this map:* Not drawn explicitly: causal loop diagrams hide stocks. Fab capacity, HBM stockpiles and installed compute are stocks behind several links (e.g. the stockpiled HBM in e25). (`e25`, `c3`)
 
-*Source:* Meadows (2008), ch. 1, The Basics; Sterman (2000), ch. 6, Stocks and Flows
+*Source:* Meadows (2008), ch. 1, The Basics — “Stocks are the elements of the system that you can see, feel, count, or measure at any given time” ✓; Sterman (2000), ch. 6, Stocks and Flows
 
 **Mental model**
 
@@ -39,7 +39,7 @@ The simplified picture of how something works that a person carries in their hea
 
 *In this map:* This repository is a mental model of the chip ecosystem made explicit, with every assumption tied to evidence.
 
-*Source:* Senge (1990), ch. 1; Sterman (2002), p. 501
+*Source:* Senge (1990), ch. 1 — “Mental models are deeply ingrained assumptions, generalizations, or even pictures or images that influence how we understand the world and how we take action” ✓; Sterman (2002), p. 501 — “requires the use of formal models and simulations to test our mental models and develop our intuition about complex systems” ✓
 
 ## Causal loop diagrams
 
@@ -65,7 +65,7 @@ A closed chain of causal links in which a change eventually feeds back to influe
 
 *In this map:* All seven loops (R1–R5, B1, B2).
 
-*Source:* Meadows (2008), ch. 1, The Basics; Forrester (1961), ch. 2; Lane (1997), p. 1037 (on Forrester 1961)
+*Source:* Meadows (2008), ch. 1, The Basics — “A feedback loop is formed when changes in a stock affect the flows into or out of that same stock” ✓; Forrester (1961), ch. 2; Lane (1997), p. 1037 (on Forrester 1961) — “linked by information feedback loops involving delays and non-linear relationships” ✓
 
 **Reinforcing loop (R)**
 
@@ -73,7 +73,7 @@ A feedback loop that amplifies change in whatever direction it starts: growth br
 
 *In this map:* R1, the AI demand flywheel; R2, the substitution spiral. (`R1`, `R2`)
 
-*Source:* Sterman (2000), ch. 5; Meadows (2008), ch. 1, The Basics
+*Source:* Sterman (2000), ch. 5; Meadows (2008), ch. 1, The Basics — “A reinforcing feedback loop enhances whatever direction of change is imposed on it” ✓
 
 **Balancing loop (B)**
 
@@ -81,7 +81,7 @@ A feedback loop that counteracts change and pushes a variable towards a goal or 
 
 *In this map:* B1, the packaging bottleneck; B2, closing the gap. (`B1`, `B2`)
 
-*Source:* Sterman (2000), ch. 5; Meadows (2008), ch. 1, The Basics
+*Source:* Sterman (2000), ch. 5; Meadows (2008), ch. 1, The Basics — “Balancing feedback loops are goal-seeking or stability-seeking” ✓
 
 **Delay**
 
@@ -89,7 +89,7 @@ Time between a cause and its effect. Delays in balancing loops cause overshoot a
 
 *In this map:* Links marked ‖: new packaging capacity takes years to arrive (c3, c7), and Chinese capability builds slowly (c13). (`c3`, `c7`, `c13`)
 
-*Source:* Sterman (2000), ch. 11, Delays; Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo
+*Source:* Sterman (2000), ch. 11, Delays; Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo — “A delay in a balancing feedback loop makes a system likely to oscillate” ✓
 
 **Loop dominance**
 
@@ -97,7 +97,7 @@ At any moment some loops drive a system's behaviour more strongly than others. A
 
 *In this map:* R1 (the demand flywheel) dominates while capacity is ample; when CoWoS and HBM run short, B1 (the bottleneck) takes over and growth stalls until new capacity arrives. (`R1`, `B1`)
 
-*Source:* Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo
+*Source:* Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo — “This behavior is an example of shifting dominance of feedback loops” ✓
 
 **Goal-seeking behaviour**
 
@@ -105,7 +105,7 @@ The behaviour a balancing loop produces: a gap between the desired and actual st
 
 *In this map:* B2: when Chinese compute exceeds what the US accepts, controls tighten. (`B2`)
 
-*Source:* Sterman (2000), ch. 4, Structure and Behavior of Dynamic Systems; Meadows (2008), ch. 1, The Basics
+*Source:* Sterman (2000), ch. 4, Structure and Behavior of Dynamic Systems; Meadows (2008), ch. 1, The Basics — “This kind of stabilizing, goal-seeking, regulating loop is called a balancing feedback loop” ✓
 
 ## Archetypes and traps
 
@@ -115,7 +115,7 @@ A recurring combination of loops that produces a recognisable pattern of behavio
 
 *In this map:* Each loop is tagged with its archetype.
 
-*Source:* Senge (1990), ch. 6 and appendix 2, Systems Archetypes; Kim (1994), whole volume; Branz et al. (2021), p. 1
+*Source:* Senge (1990), ch. 6 and appendix 2, Systems Archetypes; Kim (1994), whole volume; Branz et al. (2021), p. 1 — “System archetypes are visual descriptions of generic, recurring system structures in the form of Causal Loop Diagrams” ✓
 
 **Limits to growth**
 
@@ -123,7 +123,7 @@ A reinforcing process drives growth until it runs into a balancing process that 
 
 *In this map:* R1 (AI demand) runs into B1 (CoWoS and HBM capacity). (`R1`, `B1`)
 
-*Source:* Senge (1990), ch. 6; Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo; Branz et al. (2021), archetype #5
+*Source:* Senge (1990), ch. 6; Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo — “Neither renewable nor nonrenewable limits to growth allow a physical stock to grow forever” ✓; Branz et al. (2021), archetype #5 — “archetype illustrates a reinforcing growth loop: as more effort is applied, performance improves” ✓
 
 **Escalation**
 
@@ -139,7 +139,7 @@ A fix relieves a symptom in the short term but has side effects that, after a de
 
 *In this map:* R3, incumbent revenue erosion: a hypothesis the evidence currently contests. (`R3`)
 
-*Source:* Senge (1990), appendix 2; Kim (1994), whole volume; Branz et al. (2021), archetype #2
+*Source:* Senge (1990), appendix 2; Kim (1994), whole volume; Branz et al. (2021), archetype #2 — “archetype describes attempts to address a problem through a short-term fix” ✓
 
 **Policy resistance**
 
@@ -147,7 +147,7 @@ The tendency of interventions to be delayed, diluted or defeated by the system's
 
 *In this map:* Workarounds (smuggling, remote access, 'compliant' chips) blunting export controls: R5 and c20. (`R5`, `c20`)
 
-*Source:* Sterman (2002), p. 3; Sterman (2000), ch. 1; Meadows (2008), ch. 5, System Traps
+*Source:* Sterman (2002), p. 3 — “policy resistance, the tendency for interventions to be defeated by the response of the system to the intervention itself” ✓; Sterman (2000), ch. 1; Meadows (2008), ch. 5, System Traps
 
 **Counterintuitive behaviour**
 
@@ -155,7 +155,7 @@ Complex systems often respond to policies in the opposite way from what intuitio
 
 *In this map:* Controls meant to slow China's chip industry can accelerate its innovation effort (R2, Liu et al. 2026). (`R2`, `c12`)
 
-*Source:* Forrester (1971), whole article; Sterman (2002), p. 5
+*Source:* Forrester (1971), whole article; Sterman (2002), p. 5 — “the often counterintuitive behavior of complex systems that emerges from the interactions of the agents over time” ✓
 
 ## Constraints and leverage
 
@@ -173,7 +173,7 @@ A place in a system where a small change can produce a large shift in behaviour.
 
 *In this map:* The policies in the map (controls, Big Fund, CHIPS Act, MATCH Act) act at different leverage points; see the exercise in learn/01. (`us_controls`, `big_fund`, `chips_act`)
 
-*Source:* Meadows (1999), whole essay; Meadows (2008), ch. 6, Leverage Points
+*Source:* Meadows (1999), whole essay — “Leverage points are points of power” ✓; Meadows (2008), ch. 6, Leverage Points
 
 **Network hub**
 
@@ -181,7 +181,7 @@ A node far more connected than others. Real-world networks tend to be asymmetric
 
 *In this map:* TSMC, ASML and the HBM makers; in the source map, Reuters and Bloomberg as cited organisations. (`tsmc`, `asml`, `hbm_makers`)
 
-*Source:* Farrell et al. (2019), p. 46
+*Source:* Farrell et al. (2019), p. 46 — “and are far more connected than others” ✓
 
 **Chokepoint (chokepoint effect)**
 
@@ -189,7 +189,7 @@ A hub that is hard to bypass. The chokepoint effect is a state's ability, throug
 
 *In this map:* Nodes with a pink ring: EUV, HBM, CoWoS, minerals, EDA. (`euv`, `hbm`, `cowos`, `minerals`, `eda`)
 
-*Source:* Farrell et al. (2019), pp. 55–58
+*Source:* Farrell et al. (2019), pp. 55–58 — “involves privileged states' capacity to limit or penalize use of hubs by” ✓
 
 **Weaponized interdependence**
 
@@ -299,7 +299,7 @@ A graph model in which nodes and relationships both carry key–value properties
 
 *In this map:* exports/graph.cypher; evidence sits directly on relationships as properties.
 
-*Source:* Angles et al. (2017), §2, data models
+*Source:* Angles et al. (2017), §2, data models — “property graphs, where nodes and edges can further have attributes” ✓
 
 **Reification**
 
@@ -331,9 +331,9 @@ Retrieval-augmented generation in which a language model first builds or uses a 
 - Henry Farrell, Abraham L. Newman (2019). *Weaponized Interdependence: How Global Economic Networks Shape State Coercion*. International Security 44(1). https://doi.org/10.1162/isec_a_00351
 - Jay W. Forrester (1971). *Counterintuitive behavior of social systems*. Technology Review 73(3). https://scholar.google.com/scholar?q=Counterintuitive+behavior+of+social+systems
 - Jay W. Forrester (1961). *Industrial Dynamics*. MIT Press. https://scholar.google.com/scholar?q=Industrial+Dynamics
-- John D. Sterman (2000). *Business Dynamics: Systems Thinking and Modeling for a Complex World*. McGraw-Hill. https://scholar.google.com/scholar?q=Business+Dynamics:+Systems+Thinking+and+Modeling+for+a+Complex+World
 - John D. Sterman (2002). *All models are wrong: reflections on becoming a systems scientist*. System Dynamics Review 18(4). https://doi.org/10.1002/sdr.261
 - John D. Sterman (2002). *System Dynamics: Systems Thinking and Modeling for a Complex World*. MIT Engineering Systems Division, Working Paper ESD-WP-2003-01.13. https://dspace.mit.edu/handle/1721.1/102741
+- John D. Sterman (2000). *Business Dynamics: Systems Thinking and Modeling for a Complex World*. McGraw-Hill. https://scholar.google.com/scholar?q=Business+Dynamics:+Systems+Thinking+and+Modeling+for+a+Complex+World
 - Linton C. Freeman (1977). *A Set of Measures of Centrality Based on Betweenness*. Sociometry 40(1). https://doi.org/10.2307/3033543
 - Michael Bostock, Vadim Ogievetsky, Jeffrey Heer (2011). *D3: Data-Driven Documents*. IEEE Transactions on Visualization and Computer Graphics 17(12). https://scholar.google.com/scholar?q=D3:+Data-Driven+Documents
 - Mikayla Branz, Allie Farrell, Min Hu, William Liem, Ellis Ballard (2021). *System Archetypes*. Social System Design Lab, Washington University in St. Louis. https://openscholarship.wustl.edu/ssdl/

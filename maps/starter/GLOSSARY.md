@@ -33,7 +33,7 @@ A stock is an accumulation that can be measured at a point in time (inventory, c
 
 The simplified picture of how something works that a person carries in their head and acts on. Formal models are a way to make mental models explicit, testable and shareable.
 
-*Source:* Senge (1990), ch. 1; Sterman (2002), p. 501
+*Source:* Senge (1990), ch. 1 — “Mental models are deeply ingrained assumptions, generalizations, or even pictures or images that influence how we understand the world and how we take action” ✓; Sterman (2002), p. 501 — “requires the use of formal models and simulations to test our mental models and develop our intuition about complex systems” ✓
 
 ## Causal loop diagrams
 
@@ -53,7 +53,7 @@ The sign of a causal arrow. Positive (+): if the cause rises, the effect rises a
 
 A closed chain of causal links in which a change eventually feeds back to influence itself. Feedback is the source of most dynamic behaviour in systems.
 
-*Source:* Meadows (2008), ch. 1, The Basics — “A feedback loop is formed when changes in a stock affect the flows into or out of that same stock” ✓; Forrester (1961), ch. 2; Lane (1997), p. 1037 (on Forrester 1961)
+*Source:* Meadows (2008), ch. 1, The Basics — “A feedback loop is formed when changes in a stock affect the flows into or out of that same stock” ✓; Forrester (1961), ch. 2; Lane (1997), p. 1037 (on Forrester 1961) — “linked by information feedback loops involving delays and non-linear relationships” ✓
 
 **Reinforcing loop (R)**
 
@@ -97,13 +97,13 @@ The behaviour a balancing loop produces: a gap between the desired and actual st
 
 A recurring combination of loops that produces a recognisable pattern of behaviour across very different domains. Recognising one suggests where to intervene.
 
-*Source:* Senge (1990), ch. 6 and appendix 2, Systems Archetypes; Kim (1994), whole volume; Branz et al. (2021), p. 1
+*Source:* Senge (1990), ch. 6 and appendix 2, Systems Archetypes; Kim (1994), whole volume; Branz et al. (2021), p. 1 — “System archetypes are visual descriptions of generic, recurring system structures in the form of Causal Loop Diagrams” ✓
 
 **Limits to growth**
 
 A reinforcing process drives growth until it runs into a balancing process that slows or stops it. Pushing harder on growth does not help; the leverage is in the limit.
 
-*Source:* Senge (1990), ch. 6; Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo — “Neither renewable nor nonrenewable limits to growth allow a physical stock to grow forever” ✓; Branz et al. (2021), archetype #5
+*Source:* Senge (1990), ch. 6; Meadows (2008), ch. 2, A Brief Visit to the Systems Zoo — “Neither renewable nor nonrenewable limits to growth allow a physical stock to grow forever” ✓; Branz et al. (2021), archetype #5 — “archetype illustrates a reinforcing growth loop: as more effort is applied, performance improves” ✓
 
 **Escalation**
 
@@ -115,19 +115,19 @@ Two parties each respond to the other's actions as a threat, so each move provok
 
 A fix relieves a symptom in the short term but has side effects that, after a delay, worsen the original problem.
 
-*Source:* Senge (1990), appendix 2; Kim (1994), whole volume; Branz et al. (2021), archetype #2
+*Source:* Senge (1990), appendix 2; Kim (1994), whole volume; Branz et al. (2021), archetype #2 — “archetype describes attempts to address a problem through a short-term fix” ✓
 
 **Policy resistance**
 
 The tendency of interventions to be delayed, diluted or defeated by the system's response to the intervention itself, because other actors pursue their own goals.
 
-*Source:* Sterman (2002), p. 3; Sterman (2000), ch. 1; Meadows (2008), ch. 5, System Traps
+*Source:* Sterman (2002), p. 3 — “policy resistance, the tendency for interventions to be defeated by the response of the system to the intervention itself” ✓; Sterman (2000), ch. 1; Meadows (2008), ch. 5, System Traps
 
 **Counterintuitive behaviour**
 
 Complex systems often respond to policies in the opposite way from what intuition predicts, because cause and effect are separated in time and space.
 
-*Source:* Forrester (1971), whole article; Sterman (2002), p. 5
+*Source:* Forrester (1971), whole article; Sterman (2002), p. 5 — “the often counterintuitive behavior of complex systems that emerges from the interactions of the agents over time” ✓
 
 ## Constraints and leverage
 
@@ -149,13 +149,13 @@ A place in a system where a small change can produce a large shift in behaviour.
 
 A node far more connected than others. Real-world networks tend to be asymmetric, with a few hubs that many flows pass through.
 
-*Source:* Farrell et al. (2019), p. 46
+*Source:* Farrell et al. (2019), p. 46 — “and are far more connected than others” ✓
 
 **Chokepoint (chokepoint effect)**
 
 A hub that is hard to bypass. The chokepoint effect is a state's ability, through jurisdiction over such a hub, to cut off or penalise others' use of it.
 
-*Source:* Farrell et al. (2019), pp. 55–58
+*Source:* Farrell et al. (2019), pp. 55–58 — “involves privileged states' capacity to limit or penalize use of hubs by” ✓
 
 **Weaponized interdependence**
 
@@ -239,7 +239,7 @@ The basic unit of the RDF standard: subject · predicate · object, each identif
 
 A graph model in which nodes and relationships both carry key–value properties. Queried with Cypher or the ISO GQL standard; used by databases such as Neo4j.
 
-*Source:* Angles et al. (2017), §2, data models
+*Source:* Angles et al. (2017), §2, data models — “property graphs, where nodes and edges can further have attributes” ✓
 
 **Reification**
 
@@ -267,9 +267,9 @@ Retrieval-augmented generation in which a language model first builds or uses a 
 - Henry Farrell, Abraham L. Newman (2019). *Weaponized Interdependence: How Global Economic Networks Shape State Coercion*. International Security 44(1). https://doi.org/10.1162/isec_a_00351
 - Jay W. Forrester (1971). *Counterintuitive behavior of social systems*. Technology Review 73(3). https://scholar.google.com/scholar?q=Counterintuitive+behavior+of+social+systems
 - Jay W. Forrester (1961). *Industrial Dynamics*. MIT Press. https://scholar.google.com/scholar?q=Industrial+Dynamics
-- John D. Sterman (2000). *Business Dynamics: Systems Thinking and Modeling for a Complex World*. McGraw-Hill. https://scholar.google.com/scholar?q=Business+Dynamics:+Systems+Thinking+and+Modeling+for+a+Complex+World
 - John D. Sterman (2002). *All models are wrong: reflections on becoming a systems scientist*. System Dynamics Review 18(4). https://doi.org/10.1002/sdr.261
 - John D. Sterman (2002). *System Dynamics: Systems Thinking and Modeling for a Complex World*. MIT Engineering Systems Division, Working Paper ESD-WP-2003-01.13. https://dspace.mit.edu/handle/1721.1/102741
+- John D. Sterman (2000). *Business Dynamics: Systems Thinking and Modeling for a Complex World*. McGraw-Hill. https://scholar.google.com/scholar?q=Business+Dynamics:+Systems+Thinking+and+Modeling+for+a+Complex+World
 - Linton C. Freeman (1977). *A Set of Measures of Centrality Based on Betweenness*. Sociometry 40(1). https://doi.org/10.2307/3033543
 - Michael Bostock, Vadim Ogievetsky, Jeffrey Heer (2011). *D3: Data-Driven Documents*. IEEE Transactions on Visualization and Computer Graphics 17(12). https://scholar.google.com/scholar?q=D3:+Data-Driven+Documents
 - Mikayla Branz, Allie Farrell, Min Hu, William Liem, Ellis Ballard (2021). *System Archetypes*. Social System Design Lab, Washington University in St. Louis. https://openscholarship.wustl.edu/ssdl/

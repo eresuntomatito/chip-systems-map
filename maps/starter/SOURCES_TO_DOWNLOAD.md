@@ -10,5 +10,5 @@ Save each file in `sources/pdf/` with the exact name shown, then re-run
   - Your own copy (subscription or library): https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/
   - Note: Free to read online at the URL. Save it as PDF into sources/pdf/meadows-1999-leverage-points.pdf to verify the quotes.
 
-Also, 19 sources of the shared glossary have no PDF yet. They are listed in
+Also, 11 sources of the shared glossary have no PDF yet. They are listed in
 `learn/sources.json`; save their PDFs in `learn/sources/pdf/` so every map can verify their quotes.
