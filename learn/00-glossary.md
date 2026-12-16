@@ -328,10 +328,10 @@ Retrieval-augmented generation in which a language model first builds or uses a 
 - Eugene Garfield (1955). *Citation Indexes for Science*. Science 122(3159). https://scholar.google.com/scholar?q=Citation+Indexes+for+Science
 - George P. Richardson (1991). *Feedback Thought in Social Science and Systems Theory*. University of Pennsylvania Press. https://scholar.google.com/scholar?q=Feedback+Thought+in+Social+Science+and+Systems+Theory
 - Henry Farrell, Abraham L. Newman (2019). *Weaponized Interdependence: How Global Economic Networks Shape State Coercion*. International Security 44(1). https://doi.org/10.1162/isec_a_00351
-- Jay W. Forrester (1971). *Counterintuitive behavior of social systems*. Technology Review 73(3). https://scholar.google.com/scholar?q=Counterintuitive+behavior+of+social+systems
 - Jay W. Forrester (1961). *Industrial Dynamics*. MIT Press. https://scholar.google.com/scholar?q=Industrial+Dynamics
-- John D. Sterman (2000). *Business Dynamics: Systems Thinking and Modeling for a Complex World*. McGraw-Hill. https://scholar.google.com/scholar?q=Business+Dynamics:+Systems+Thinking+and+Modeling+for+a+Complex+World
+- Jay W. Forrester (1971). *Counterintuitive behavior of social systems*. Technology Review 73(3). https://scholar.google.com/scholar?q=Counterintuitive+behavior+of+social+systems
 - John D. Sterman (2002). *System Dynamics: Systems Thinking and Modeling for a Complex World*. MIT Engineering Systems Division, Working Paper ESD-WP-2003-01.13. https://dspace.mit.edu/handle/1721.1/102741
+- John D. Sterman (2000). *Business Dynamics: Systems Thinking and Modeling for a Complex World*. McGraw-Hill. https://scholar.google.com/scholar?q=Business+Dynamics:+Systems+Thinking+and+Modeling+for+a+Complex+World
 - John D. Sterman (2002). *All models are wrong: reflections on becoming a systems scientist*. System Dynamics Review 18(4). https://doi.org/10.1002/sdr.261
 - Linton C. Freeman (1977). *A Set of Measures of Centrality Based on Betweenness*. Sociometry 40(1). https://doi.org/10.2307/3033543
 - Michael Bostock, Vadim Ogievetsky, Jeffrey Heer (2011). *D3: Data-Driven Documents*. IEEE Transactions on Visualization and Computer Graphics 17(12). https://scholar.google.com/scholar?q=D3:+Data-Driven+Documents

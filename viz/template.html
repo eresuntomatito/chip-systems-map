@@ -104,7 +104,7 @@ body.focus.nopanel .stage{grid-template-columns:minmax(0,1fr)}body.focus.nopanel
     <div><h3>Go further</h3><ul>
       <li>Look up any term in the <a href="#glossary">glossary</a></li>
       <li>Read <a href="#how">how this map was built</a>, step by step</li>
-      <li>Get the repository to add sources or build a map of your own</li></ul></div>
+      <li>Get the <a href="https://github.com/eresuntomatito/chip-systems-map">repository on GitHub</a> to add sources or build a map of your own</li></ul></div>
   </div>
   <p class="start">Start below, or press <b>Full screen</b> on the map to focus on it. It opens on <b>CoWoS packaging</b>, the bottleneck that limited AI chip supply.</p>
   <div class="bar" role="toolbar" aria-label="View">
@@ -146,7 +146,7 @@ body.focus.nopanel .stage{grid-template-columns:minmax(0,1fr)}body.focus.nopanel
 
 <section class="band" id="how"><div class="wrap">
   <h2>How this map was built</h2>
-  <p class="lede">Built in one session by Luis Aaron Avilés working with Claude as an AI agent: the human set the scope and supplied the sources, the agent researched, modelled, coded and verified. Full write-up in <code>docs/how-it-was-built.md</code>.</p>
+  <p class="lede">Built in one session by Luis Aaron Avilés working with Claude as an AI agent: the human set the scope and supplied the sources, the agent researched, modelled, coded and verified. Full write-up in <a href="https://github.com/eresuntomatito/chip-systems-map/blob/main/docs/how-it-was-built.md">docs/how-it-was-built.md</a>; code, data and guides in the <a href="https://github.com/eresuntomatito/chip-systems-map">GitHub repository</a>.</p>
   <div class="cols" id="process"></div>
 </div></section>
 
@@ -154,6 +154,7 @@ body.focus.nopanel .stage{grid-template-columns:minmax(0,1fr)}body.focus.nopanel
 <script>
 {
 const DATA = /*__DATA__*/null;
+const REPO = "https://github.com/eresuntomatito/chip-systems-map";
 const G = DATA.graph, M = DATA.metrics, PDFS = new Set(DATA.pdfs);
 const SRC = Object.fromEntries(DATA.sources.map(s => [s.id, s]));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -316,7 +317,7 @@ function highlight(){
 function evHTML(list){
   if (!list?.length) return `<p class="lede">No evidence of its own: it rests on its relationships.</p>`;
   return list.map(e => { const s = SRC[e.source] || {};
-    const pdf = PDFS.has(e.source) ? ` · <a href="../sources/pdf/${esc(e.source)}.pdf">PDF</a>` : ` · <span class="pend">PDF pending</span>`;
+    const pdf = !PDFS.has(e.source) ? ` · <span class="pend">PDF pending</span>` : s.share === "public" ? ` · <a href="${REPO}/blob/main/sources/pdf/${esc(e.source)}.pdf">PDF</a>` : ` · PDF archived privately`;
     return `<div class="ev conf-${esc(e.confidence)}">${esc(e.claim)}${quoteHTML(e)}<small><a href="#" data-src="${esc(e.source)}">${esc(s.publisher)}</a>, ${esc(s.date)} · ${esc(e.confidence)} confidence · <a href="${esc(s.url)}">source</a>${pdf}</small></div>`; }).join("");
 }
 function q(title, code){ return `<div class="qhead"><h3>${esc(title)}</h3><button data-copy>Copy</button></div><pre>${esc(code)}</pre>`; }
