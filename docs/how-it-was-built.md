@@ -153,6 +153,7 @@ Luis asked that the project teach not only the content of the map but how to bui
 | Confidence levels and `perspective` warnings | Sources differ in strength and interest; the map should show that, not flatten it. |
 | Separate "documents" from "organisations" | Makes citation chains and non-independent evidence visible. |
 | Public vs. private sources | Institutional reports are shared; copyrighted articles stay local. The map, quotes and hashes are always shareable. |
+| Git exclusion as an allowlist, not a blocklist | The first rule listed private files by name, so eight newly added PDFs with unfamiliar filenames slipped into a commit. Before publishing, the rule was inverted (everything private unless marked public) and the history was rewritten to remove them. |
 | Standard library only, single HTML file | Anyone can clone and run it without installing a stack. |
 | One commit per milestone | The git history doubles as a record of how the model evolved. |
 
