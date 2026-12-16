@@ -160,12 +160,14 @@ function sourceGraph(){
   // An organisation earns a square only if other sources cite it: at least two sources,
   // or at least one when it also published a document in the map (then the square links the two).
   const orgIds = new Set(Object.keys(ORGS).filter(o => (citedBy[o]?.size||0) >= 2 || (pubOf[o] && (citedBy[o]?.size||0) >= 1)));
-  const nodes = [...DATA.sources.map(s => ({id:s.id, label:srcLabel(s), type:"doc", kind:s.kind})),
+  // Shared-library sources that only back the glossary stay out of the drawing (they are in the table).
+  const shown = DATA.sources.filter(s => !s.library || STATS[s.id].claims > 0), docIds = new Set(shown.map(s => s.id));
+  const nodes = [...shown.map(s => ({id:s.id, label:srcLabel(s), type:"doc", kind:s.kind})),
     ...[...orgIds].map(o => ({id:"o:"+o, label:ORGS[o].name, type:"org", org:o}))];
   const links = [];
-  DATA.sources.forEach(s => { if (s.org && orgIds.has(s.org)) links.push({id:"p:"+s.id, from:s.id, to:"o:"+s.org, kind:"p", rel:"published"}); });
-  DATA.cites.forEach((c,i) => { if (orgIds.has(c.to)) links.push({id:"x"+i, from:c.from, to:"o:"+c.to, kind:"p", rel:c.kind, n:c.count, cite:c}); });
-  DATA.links.forEach((l,i) => links.push({id:"y"+i, from:l.from, to:l.to, kind:"p", rel:"links"}));
+  shown.forEach(s => { if (s.org && orgIds.has(s.org)) links.push({id:"p:"+s.id, from:s.id, to:"o:"+s.org, kind:"p", rel:"published"}); });
+  DATA.cites.forEach((c,i) => { if (docIds.has(c.from) && orgIds.has(c.to)) links.push({id:"x"+i, from:c.from, to:"o:"+c.to, kind:"p", rel:c.kind, n:c.count, cite:c}); });
+  DATA.links.forEach((l,i) => { if (docIds.has(l.from) && docIds.has(l.to)) links.push({id:"y"+i, from:l.from, to:l.to, kind:"p", rel:"links"}); });
   return {nodes, links};
 }
 const SG = sourceGraph();
@@ -302,7 +304,7 @@ function highlight(){
 function evHTML(list){
   if (!list?.length) return `<p class="lede">No evidence of its own: it rests on its relationships.</p>`;
   return list.map(e => { const s = SRC[e.source] || {};
-    const pdf = !PDFS.has(e.source) ? ` · <span class="pend">PDF pending</span>` : s.share === "public" && REPO ? ` · <a href="${REPO}/blob/main/${esc(CFG.path)}/sources/pdf/${esc(e.source)}.pdf">PDF</a>` : ` · PDF archived privately`;
+    const pdf = !PDFS.has(e.source) ? ` · <span class="pend">PDF pending</span>` : s.share === "public" && REPO ? ` · <a href="${REPO}/blob/main/${esc(DATA.pdf_files[e.source])}">PDF</a>` : ` · PDF archived privately`;
     return `<div class="ev conf-${esc(e.confidence)}">${esc(e.claim)}${quoteHTML(e)}<small><a href="#" data-src="${esc(e.source)}">${esc(s.publisher)}</a>, ${esc(s.date)} · ${esc(e.confidence)} confidence · <a href="${esc(s.url)}">source</a>${pdf}</small></div>`; }).join("");
 }
 function q(title, code){ return `<div class="qhead"><h3>${esc(title)}</h3><button data-copy>Copy</button></div><pre>${esc(code)}</pre>`; }
@@ -384,6 +386,7 @@ function sourcesOverview(){
   const nv = Object.values(STATS).reduce((a,s) => a + s.verified, 0), nc = Object.values(STATS).reduce((a,s) => a + s.claims, 0);
   return `<h2>How to read the source map</h2><p>Coloured circles are the documents behind the map, sized by how many claims they back. Grey squares are organisations those documents cite; when you highlight a kind of source, the squares that stay lit are the organisations it cites, not documents of that kind. A <span style="color:var(--lav)">dotted line</span> joins a document to its publisher, shown only when other sources cite that publisher; a <span style="color:var(--sky)">blue line</span> means it cites that organisation, thicker for more citations.</p>
   ${CFG.html.sources_note ? `<p>${CFG.html.sources_note}</p>` : ""}
+  ${DATA.sources.some(s => s.library && !STATS[s.id].claims) ? `<p>The ${DATA.sources.filter(s => s.library && !STATS[s.id].claims).length} sources behind the shared glossary are not drawn here; they are in the <a href="#glossary">glossary</a> and the source table below.</p>` : ""}
   <div class="stat" style="margin:14px 0"><div class="big">${nv}/${nc}</div><span>claims whose quote was found in the PDF</span></div>
   ${top.length ? "<h3>Most-cited organisations</h3>" : ""}${top.map(([o,s]) => `<div class="ev"><a href="#" data-org="${esc(o)}">${esc(ORGS[o].name)}</a> <small>${s.size} sources</small></div>`).join("")}`;
 }
@@ -435,7 +438,7 @@ function setView(v){
   chips(); legend(); draw(); render();
 }
 function legend(){
-  if (view === "sources") { document.getElementById("legend").innerHTML = Object.entries(KIND_COLOR).map(([k,c]) => `<span><i style="background:${c}"></i>${k[0].toUpperCase()+k.slice(1)}</span>`).join("") + `<span><i style="background:#5f7f9f;border-radius:2px"></i>Organisation cited (square)</span><span style="color:var(--lav)">· · · published by</span><span style="color:var(--sky)">── cites</span><span>- - mentions</span>`; return; }
+  if (view === "sources") { document.getElementById("legend").innerHTML = Object.entries(KIND_COLOR).filter(([k]) => DATA.sources.some(s => s.kind === k)).map(([k,c]) => `<span><i style="background:${c}"></i>${k[0].toUpperCase()+k.slice(1)}</span>`).join("") + `<span><i style="background:#5f7f9f;border-radius:2px"></i>Organisation cited (square)</span><span style="color:var(--lav)">· · · published by</span><span style="color:var(--sky)">── cites</span><span>- - mentions</span>`; return; }
   const types = view==="structure" ? Object.keys(TYPES).filter(t => t !== "variable") : ["variable"];
   const used = new Set(G.edges.map(e => relStyle(e.rel)));
   document.getElementById("legend").innerHTML = types.map(t => `<span><i style="background:${COLOR[t]}"></i>${TYPE_ES[t]}</span>`).join("")
@@ -489,7 +492,7 @@ const GL = DATA.glossary;
 const mapLabel = (id, k) => k === "loops" ? id + " " + G.loops.find(l => l.id === id).name : k === "constraints" ? id : k === "nodes" ? short(NODE[id].label) : id;
 document.getElementById("gloss").innerHTML = [...new Set(GL.map(t => t.group))].map(gname => `<h3>${esc(gname)}</h3><div class="g">${GL.filter(t => t.group === gname).map(t => `<details><summary>${esc(t.term)}</summary>
   <p style="font-size:15px;margin-top:6px">${esc(t.definition)}</p>
-  <p style="font-size:15px"><b>In this map:</b> ${esc(t.in_map)} ${(t.map||[]).map(m => `<a href="#graph" data-goto="${esc(m)}" data-kind="${esc(t.kinds[m])}">${esc(mapLabel(m, t.kinds[m]))}</a>`).join(" · ")}</p>
+  ${t.in_map || (t.map||[]).length ? `<p style="font-size:15px"><b>In this map:</b> ${esc(t.in_map || "")} ${(t.map||[]).map(m => `<a href="#graph" data-goto="${esc(m)}" data-kind="${esc(t.kinds[m])}">${esc(mapLabel(m, t.kinds[m]))}</a>`).join(" · ")}</p>` : ""}
   <p class="src">${t.refs.length ? t.refs.map(r => { const s = SRC[r.source]; return `<small>${esc(s.authors)} (${esc(s.date.slice(0,4))}). <a href="${esc(s.url)}">${esc(s.title)}</a>${r.locator ? ", " + esc(r.locator) : ""}${r.status === "verified" ? ` · <span class="ok">quote verified${r.pdf_page ? ", PDF p. " + r.pdf_page : ""}</span>` : ""}</small>`; }).join("") : `<small class="pend">No source yet: this term needs a citation.</small>`}</p></details>`).join("")}</div>`).join("");
 document.getElementById("gloss").addEventListener("click", e => {
   const a = e.target.closest("[data-goto]"); if (!a) return; e.preventDefault();

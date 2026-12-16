@@ -1,0 +1,82 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "sources.schema.json",
+ "title": "Source registry (data/sources.json, learn/sources.json)",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "id",
+   "title",
+   "publisher",
+   "authors",
+   "date",
+   "kind",
+   "url",
+   "get",
+   "share"
+  ],
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9\\-]*$",
+    "description": "publisher-year-topic; the PDF is sources/pdf/<id>.pdf"
+   },
+   "title": {
+    "type": "string"
+   },
+   "publisher": {
+    "type": "string"
+   },
+   "authors": {
+    "type": "string"
+   },
+   "date": {
+    "type": "string"
+   },
+   "kind": {
+    "enum": [
+     "report",
+     "analysis",
+     "news",
+     "academic"
+    ]
+   },
+   "url": {
+    "type": "string"
+   },
+   "pdf_url": {
+    "type": "string"
+   },
+   "get": {
+    "enum": [
+     "direct-pdf",
+     "pdf-from-landing-page",
+     "print-to-pdf",
+     "user-provided",
+     "book"
+    ]
+   },
+   "share": {
+    "enum": [
+     "public",
+     "private"
+    ],
+    "description": "public = redistributable and committed to git; private = kept on your computer."
+   },
+   "org": {
+    "type": "string",
+    "description": "Publisher's id in config.json organisations."
+   },
+   "perspective": {
+    "type": "string"
+   },
+   "note": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   }
+  }
+ }
+}

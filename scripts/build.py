@@ -11,6 +11,8 @@ Standard library only.
 import csv, hashlib, html, json, re, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import provenance as P
+import schema_check as S
+import check_private
 from collections import defaultdict, deque
 from pathlib import Path
 
@@ -34,12 +36,46 @@ def use_map(map_dir):
     errors.clear(); warnings.clear()
 
 
+LIB = ROOT / "learn"
+
+
 def load():
+    """The map's graph and sources, plus the shared library: sources from
+    learn/sources.json that the map cites or that back the core glossary."""
     g = json.loads((DATA / "graph.json").read_text(encoding="utf-8"))
     s = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
     for k in ("nodes", "edges", "causal", "loops", "constraints"):
         g.setdefault(k, [])
+    lib = json.loads((LIB / "sources.json").read_text(encoding="utf-8")) if (LIB / "sources.json").exists() else []
+    want = {e["source"] for k in ("nodes", "edges", "causal", "loops", "constraints") for o in g[k] for e in o.get("evidence", [])}
+    if CFG.get("glossary_core", True):
+        want |= {r["source"] for t in core_terms() for r in t.get("refs", [])}
+    mine = {x["id"] for x in s}
+    s += [dict(x, library=True) for x in lib if x["id"] in want and x["id"] not in mine]
     return g, s
+
+
+def core_terms():
+    p = LIB / "glossary.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+
+
+def merged_glossary():
+    """Core terms (learn/glossary.json) annotated by the map's data/glossary.json.
+    A map entry with a `definition` is a term of the map's own; one without
+    annotates the core term of the same name with `in_map` and `map`."""
+    core = [dict(t) for t in core_terms()] if CFG.get("glossary_core", True) else []
+    by_name = {t["term"].lower(): t for t in core}
+    gpath = DATA / "glossary.json"
+    own = []
+    for t in (json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else []):
+        if "definition" in t:
+            own.append(dict(t, refs=t.get("refs", [])))
+        elif t["term"].lower() in by_name:
+            by_name[t["term"].lower()].update({k: v for k, v in t.items() if k != "term"})
+        else:
+            errors.append(f"glossary: '{t['term']}' has no definition and is not a core term in learn/glossary.json")
+    return core + own
 
 
 # ---------------------------------------------------------------- validation
@@ -154,15 +190,15 @@ def metrics(g):
 def check_pdfs(sources):
     manifest, missing = {}, []
     for s in sources:
-        f = PDF_DIR / f"{s['id']}.pdf"
+        f = P.source_dir(s) / "pdf" / f"{s['id']}.pdf"
         if f.exists() and f.read_bytes()[:4] == b"%PDF":
-            manifest[s["id"]] = {"file": f"sources/pdf/{f.name}",
+            manifest[s["id"]] = {"file": f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else f.name,
                                  "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
                                  "bytes": f.stat().st_size}
         else:
             if f.exists():
                 warnings.append(f"{f.name} exists but does not look like a PDF")
-            if s.get("get") != "book":
+            if s.get("get") != "book" and not s.get("library"):
                 missing.append(s)
     (MAP / "sources" / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
 
@@ -182,6 +218,10 @@ def check_pdfs(sources):
                   f"  - {how[s['get']]}: {link}"]
         if s.get("note"):
             lines.append(f"  - Note: {s['note']}")
+    lib_missing = [x for x in sources if x.get("library") and x["id"] not in manifest and x.get("get") != "book"]
+    if lib_missing:
+        lines += ["", f"Also, {len(lib_missing)} sources of the shared glossary have no PDF yet. They are listed in",
+                  "`learn/sources.json`; save their PDFs in `learn/sources/pdf/` so every map can verify their quotes."]
     todo = MAP / "SOURCES_TO_DOWNLOAD.md"
     if missing:
         todo.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -276,7 +316,8 @@ def build_viz(g, sources, m, manifest, prov):
     cfg["path"] = MAP.relative_to(ROOT).as_posix() if MAP.is_relative_to(ROOT) else MAP.name
     cfg["html"] = {"sources_note": md(CFG.get("notes", {}).get("sources", "")),
                    "process_intro": md(CFG.get("process", {}).get("intro", ""))}
-    payload = json.dumps({"config": cfg, "graph": g, "sources": sources, "metrics": m, "pdfs": sorted(manifest), **prov},
+    payload = json.dumps({"config": cfg, "graph": g, "sources": sources, "metrics": m, "pdfs": sorted(manifest),
+                          "pdf_files": {k: v["file"] for k, v in manifest.items()}, **prov},
                          ensure_ascii=False).replace("</", "<\\/")
     body = (TEMPLATE.read_text(encoding="utf-8")
             .replace("{{TITLE}}", html.escape(CFG["title"]))
@@ -298,15 +339,23 @@ def build_viz(g, sources, m, manifest, prov):
 def build_map(map_dir):
     use_map(map_dir)
     print(f"\n=== {CFG['title']}  ({Path(map_dir).relative_to(ROOT) if Path(map_dir).is_relative_to(ROOT) else map_dir})")
+    # 1. shape: every file against its JSON Schema (schema/*.schema.json)
+    for f, name in ((MAP / "config.json", "config"), (DATA / "graph.json", "graph"), (DATA / "sources.json", "sources"),
+                    (DATA / "glossary.json", "glossary"), (LIB / "sources.json", "sources"), (LIB / "glossary.json", "glossary")):
+        errors.extend(S.check_file(f, name))
+    # 2. meaning: ids, vocabulary, evidence and loop polarity
     g, sources = load()
     validate(g, sources)
+    if errors:   # don't generate anything from a model that doesn't validate
+        for e in errors: print("ERROR:", e)
+        print(f"{len(errors)} error(s): nothing was generated. Fix them and build again.")
+        return len(errors)
     m = metrics(g)
     manifest = check_pdfs(sources)
 
     # provenance: verify quotes, map citations, write database and gap report
     texts = P.load_texts(sources, warnings)
-    gpath = DATA / "glossary.json"
-    terms = P.glossary(json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else [], sources, texts, g, errors)
+    terms = P.glossary(merged_glossary(), sources, texts, g, errors)
     if CFG.get("featured") and (MAP / "GLOSSARY.md").exists():
         (ROOT / "learn" / "00-glossary.md").write_text((MAP / "GLOSSARY.md").read_text(encoding="utf-8"), encoding="utf-8")
     status = P.verify(g, texts)
@@ -320,7 +369,9 @@ def build_map(map_dir):
     EXPORTS.mkdir(exist_ok=True)
     P.write_sqlite(EXPORTS / "sources.sqlite", g, sources, cites, links, stats)
     P.write_gaps(MAP / "EVIDENCE_GAPS.md", g, sources, stats, cites)
-    P.write_gitignore(sources)
+    P.write_gitignore([s for s in sources if not s.get("library")])
+    if (LIB / "sources.json").exists():
+        P.write_gitignore(json.loads((LIB / "sources.json").read_text(encoding="utf-8")), P.LIB_DIR)
     for kind in ("nodes", "edges", "causal", "constraints"):
         for o in g[kind]:
             for e in o.get("evidence", []):
@@ -349,6 +400,10 @@ def main():
     if not maps:
         sys.exit("No maps found: expected maps/<name>/config.json (or pass a map folder).")
     failed = sum(build_map(m) > 0 for m in maps)
+    leaked = check_private.leaks()
+    for f in leaked:
+        print(f"ERROR: private source file tracked by git: {f}")
+    failed += bool(leaked)
     sys.exit(1 if failed else 0)
 
 

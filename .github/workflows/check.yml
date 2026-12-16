@@ -1,0 +1,39 @@
+# Runs on every push and pull request. It checks the maps; it does not commit anything.
+# Private sources are not in the repository, so their quotes show as "no-text" here:
+# quote verification against them happens on the computer that holds the PDFs.
+name: Check maps
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: No private source files in git
+        run: python3 scripts/check_private.py
+
+      - name: Build every map (schema, vocabulary, evidence and loop checks)
+        run: python3 scripts/build.py
+
+      - name: Scaffold a new map and build it
+        run: |
+          python3 scripts/new_map.py "CI smoke test" ci-smoke-test
+          python3 scripts/build.py maps/ci-smoke-test
+
+      - name: Round-trip a map through the spreadsheet format
+        run: |
+          python3 scripts/sheet.py export maps/starter /tmp/sheet
+          python3 scripts/sheet.py import maps/starter /tmp/sheet
+          git diff --exit-code -- maps/starter/data/

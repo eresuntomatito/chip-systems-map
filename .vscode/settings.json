@@ -1,0 +1,8 @@
+{
+  "json.schemas": [
+    {"fileMatch": ["maps/*/config.json"], "url": "./schema/config.schema.json"},
+    {"fileMatch": ["maps/*/data/graph.json"], "url": "./schema/graph.schema.json"},
+    {"fileMatch": ["maps/*/data/sources.json", "learn/sources.json"], "url": "./schema/sources.schema.json"},
+    {"fileMatch": ["maps/*/data/glossary.json", "learn/glossary.json"], "url": "./schema/glossary.schema.json"}
+  ]
+}

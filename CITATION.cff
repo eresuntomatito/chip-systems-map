@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this map, its data or its engine, please cite it as below. Each source in the map belongs to its authors; cite them for their findings."
+type: software
+title: "Chip systems map: an evidence-backed systems map of the global chip and AI supply chain, and an engine for building maps like it"
+authors:
+  - family-names: "Avilés"
+    given-names: "Luis Aaron"
+repository-code: "https://github.com/eresuntomatito/chip-systems-map"
+license:
+  - MIT
+  - CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-12-16"
+keywords:
+  - systems thinking
+  - causal loop diagram
+  - knowledge graph
+  - provenance
+  - semiconductors
+  - supply chain
+  - export controls
+  - artificial intelligence
+abstract: >-
+  An interactive systems map of the global semiconductor supply chain behind AI, in which every
+  relationship is backed by a public source with a verbatim quote and page checked against the PDF.
+  The repository separates a reusable engine (validation, quote verification, citation network,
+  exports to RDF, Cypher, CSV and SQLite, and a single-file D3.js viewer) from map content, includes
+  a starter map, and teaches systems thinking, knowledge graphs and how to build such maps.

@@ -1,6 +1,6 @@
 # Ontology and data format
 
-Each map lives in `maps/<name>/`. Its vocabulary is in `config.json`, its model in `data/graph.json`, its sources in `data/sources.json`. Everything is validated with `python3 scripts/build.py maps/<name>`.
+Each map lives in `maps/<name>/`. Every file has a JSON Schema in `schema/`, which the build checks first (shape), before its own rules (meaning). Its vocabulary is in `config.json`, its model in `data/graph.json`, its sources in `data/sources.json`. Everything is validated with `python3 scripts/build.py maps/<name>`.
 
 The node types and relations below are the **chip map's** ontology. Another map defines its own in its `config.json` (see [Map configuration](#map-configuration-configjson)); the build rejects any type or relation the config does not define.
 
@@ -72,6 +72,15 @@ A loop is an ordered list of causal ids that must close (each link's `to` is the
 | `share` | `public` (redistributable, committed to git) or `private` (kept local) |
 | `get` | how to obtain it: `direct-pdf`, `pdf-from-landing-page`, `print-to-pdf`, `user-provided` |
 | `org` | the publisher's organisation id, matching a key in `config.json` `organisations` (draws the "published by" line in the Sources view) |
+
+## Glossary (`learn/glossary.json` and `data/glossary.json`)
+
+The **core glossary** in `learn/glossary.json` is shared by every map: each term has a `group`, a `definition` and `refs` (`{source, locator, quote}`), with its sources registered in the shared library `learn/sources.json` (their PDFs and texts go in `learn/sources/`). A map's own `data/glossary.json` holds:
+
+- **notes on core terms**: `{"term": "Loop dominance", "in_map": "where it shows up here", "map": ["B2"]}` (no definition), and
+- **terms of its own**: entries with a `definition`, `group` and `refs`, cited from the map's sources.
+
+The build merges them into the map's `GLOSSARY.md` and page. Set `"glossary_core": false` in `config.json` to leave the core terms out. A map may also cite any library source as evidence without registering it again.
 
 ## Citation network (generated)
 

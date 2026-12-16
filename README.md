@@ -35,17 +35,24 @@ scripts/build.py         validates, verifies quotes, maps citations, exports, re
 scripts/provenance.py    the provenance layer: quote verification, citation network, SQLite, gap report
 scripts/ingest.py        registers new PDFs as sources of a map
 scripts/new_map.py       creates a new map folder from the starter map
+scripts/sheet.py         exports a map to CSV files for a spreadsheet, and imports them back
+scripts/check_private.py fails if git holds a private source file (build, CI and pre-commit hook)
+schema/                  JSON Schemas for every data file (checked by the build; editors use them too)
 scripts/queries.sql      example SQL over a map's source database
 viz/template.html        the page engine (D3.js): Structure, Causal loops and Sources views
 learn/                   guides: glossary, systems thinking, knowledge graphs, agents, method
+learn/glossary.json      the shared core glossary (definitions with sources), used by every map
+learn/sources.json       the shared library: sources behind the core glossary
 docs/                    ontology, how it was built, and the published page (GitHub Pages)
 AGENTS.md                the contract for AI agents working in this repo
+CITATION.cff             how to cite this repository (GitHub shows a "Cite this repository" button)
+.github/workflows/       the automatic check that runs on every push
 
 maps/<name>/             one map: everything specific to a topic lives here
   config.json            title, texts, node types, relations, layout, organisations to detect
   data/graph.json        nodes, relationships, causal links, loops and constraints
   data/sources.json      source registry with URLs, publisher, kind and share (public/private)
-  data/glossary.json     glossary terms with citations (generates GLOSSARY.md)
+  data/glossary.json     where core glossary terms show up in this map, plus terms of its own
   sources/pdf/           PDF backup of every source (private ones stay on your computer)
   sources/text/          text extracted from each PDF (used to verify quotes and map citations)
   sources/inbox/         drop new PDFs here, then run scripts/ingest.py
@@ -71,9 +78,13 @@ The build verifies that every claim's quote appears in its source PDF and record
 
 1. **Start from a copy.** Click **Use this template** on GitHub (or fork or clone), then run `python3 scripts/new_map.py "Your topic"`. It copies the starter map to `maps/your-topic/`, which builds straight away.
 2. **Define your vocabulary** in `config.json`: the node types (with colours), the relations (and which ones are flows), the layout columns and bands, and the header texts. This is your ontology: the build rejects anything not defined here.
-3. **Register sources** in `data/sources.json`, and put their PDFs in `sources/pdf/` (or in `sources/inbox/` and run `scripts/ingest.py maps/your-topic`).
+3. **Register sources** in `data/sources.json` (sources already in the shared library, `learn/sources.json`, can be cited directly), and put their PDFs in `sources/pdf/` (or in `sources/inbox/` and run `scripts/ingest.py maps/your-topic`).
 4. **Model** in `data/graph.json`: nodes with a `column` and `band`, relationships, causal links with a polarity, and loops. Every relationship needs evidence: a source id and a short verbatim quote.
 5. **Build and fix** with `python3 scripts/build.py maps/your-topic`, then read `EVIDENCE_GAPS.md`.
+
+**Prefer a spreadsheet?** `python3 scripts/sheet.py export maps/your-topic` writes the map as six CSV files (sources, nodes, relationships, causal links, loops, evidence) that open as tabs in Excel or Google Sheets. Edit them, then `python3 scripts/sheet.py import maps/your-topic` and build. **Prefer an editor?** VS Code picks up the JSON Schemas in `schema/` automatically: autocomplete and errors as you type.
+
+**Checks on GitHub.** Every push runs `.github/workflows/check.yml`: no private source files, every map builds, a new map can be scaffolded, and the spreadsheet round trip is lossless. A red cross on a commit means one of those failed. To catch a private file before it is even committed, install the hook: `ln -s ../../scripts/check_private.py .git/hooks/pre-commit`.
 
 The [method guide](learn/04-building-a-systems-map.md) explains each step, and [`docs/ontology.md`](docs/ontology.md) every field. Working with an AI agent? Point it at [`AGENTS.md`](AGENTS.md).
 

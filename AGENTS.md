@@ -6,7 +6,8 @@ This repository builds evidence-backed systems maps. You may be asked to add sou
 
 - **Engine** (shared by every map): `scripts/`, `viz/template.html`, `learn/`, `docs/`. Don't put topic-specific content here.
 - **Maps** (one folder each): `maps/<name>/` with `config.json`, `data/graph.json`, `data/sources.json`, `data/glossary.json`, `sources/`. Generated files (`site/`, `exports/`, `EVIDENCE_GAPS.md`, `SOURCES_TO_DOWNLOAD.md`, `GLOSSARY.md`, `sources/manifest.json`, `sources/.gitignore`) are rebuilt by the build: never edit them by hand.
-- The schema is in [`docs/ontology.md`](docs/ontology.md). Read it before editing a map.
+- The schema is in [`docs/ontology.md`](docs/ontology.md), and as JSON Schemas in `schema/`. Read it before editing a map.
+- Shared across maps: the core glossary (`learn/glossary.json`) and its sources (`learn/sources.json`). Change these only when the human asks, since every map uses them.
 
 ## The evidence rule
 
@@ -28,15 +29,19 @@ This repository builds evidence-backed systems maps. You may be asked to add sou
 python3 scripts/build.py maps/<name>
 ```
 
-- Run it after every change. **Errors stop you**: fix them before doing anything else. Don't weaken a check to make the build pass.
+- Run it after every change. It checks the files against `schema/`, then the vocabulary, evidence and loops, and stops before generating anything if there are errors. **Errors stop you**: fix them before doing anything else. Don't weaken a check to make the build pass.
 - Then read `maps/<name>/EVIDENCE_GAPS.md`. A quote marked `not-found` means it is wrong or misattributed: fix it, don't delete the check.
 - Report warnings to the human rather than silencing them.
 
 ## Sources and copyright
 
-- **Never commit a private source.** PDFs and texts of sources with `"share": "private"` (news, subscription articles, journal papers, books) stay on the human's computer. Each map's `sources/.gitignore` is an allowlist written by the build; don't edit it, and never use `git add -f` on anything under `sources/`.
+- **Never commit a private source.** `python3 scripts/check_private.py` must pass before every commit; the build and the GitHub check run it too. PDFs and texts of sources with `"share": "private"` (news, subscription articles, journal papers, books) stay on the human's computer. Each map's `sources/.gitignore` is an allowlist written by the build; don't edit it, and never use `git add -f` on anything under `sources/`.
 - Only mark a source `"share": "public"` if its licence allows redistribution (for example a government report). When unsure, leave it private and ask.
 - You may not be able to download sources yourself. Ask the human for the PDF, and register it with `python3 scripts/ingest.py maps/<name>` once it is in `sources/inbox/`.
+
+## Spreadsheets
+
+If the human edits in a spreadsheet, round-trip through `scripts/sheet.py export|import maps/<name>` rather than hand-editing JSON they are also editing. Import is a merge by id: a row missing from a sheet deletes that object.
 
 ## Working with the human
 

@@ -1,0 +1,529 @@
+[
+ {
+  "term": "System",
+  "group": "Systems basics",
+  "definition": "A set of interconnected elements organised in a way that produces a characteristic pattern of behaviour over time. A system is more than its parts: its behaviour comes from how the parts are connected.",
+  "refs": [
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1, The Basics",
+    "quote": "is an interconnected set of elements that is coherently organized in a way that achieves something"
+   },
+   {
+    "source": "forrester-1961-industrial-dynamics",
+    "locator": "ch. 1"
+   }
+  ]
+ },
+ {
+  "term": "Model boundary",
+  "group": "Systems basics",
+  "definition": "The line between what a model explains (endogenous variables) and what it takes as given (exogenous inputs). Where you draw it decides which behaviours the model can explain.",
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 3, The Modeling Process (model boundary chart)"
+   }
+  ]
+ },
+ {
+  "term": "Stock and flow",
+  "group": "Systems basics",
+  "definition": "A stock is an accumulation that can be measured at a point in time (inventory, capacity, money); flows are the rates that fill or drain it. Stocks give systems memory and inertia.",
+  "refs": [
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1, The Basics",
+    "quote": "Stocks are the elements of the system that you can see, feel, count, or measure at any given time"
+   },
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 6, Stocks and Flows"
+   }
+  ]
+ },
+ {
+  "term": "Mental model",
+  "group": "Systems basics",
+  "definition": "The simplified picture of how something works that a person carries in their head and acts on. Formal models are a way to make mental models explicit, testable and shareable.",
+  "refs": [
+   {
+    "source": "senge-1990-fifth-discipline",
+    "locator": "ch. 1",
+    "quote": "Mental models are deeply ingrained assumptions, generalizations, or even pictures or images that influence how we understand the world and how we take action"
+   },
+   {
+    "source": "sterman-2002-all-models-wrong",
+    "locator": "p. 501",
+    "quote": "requires the use of formal models and simulations to test our mental models and develop our intuition about complex systems"
+   }
+  ]
+ },
+ {
+  "term": "Causal loop diagram (CLD)",
+  "group": "Causal loop diagrams",
+  "definition": "A diagram of variables connected by arrows that show causal influence, each marked with a polarity. Closed chains of arrows form feedback loops.",
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 5, Causal Loop Diagrams"
+   },
+   {
+    "source": "richardson-1991-feedback-thought",
+    "locator": "on loop polarity"
+   }
+  ]
+ },
+ {
+  "term": "Link polarity",
+  "group": "Causal loop diagrams",
+  "definition": "The sign of a causal arrow. Positive (+): if the cause rises, the effect rises above what it would otherwise have been. Negative (−): if the cause rises, the effect falls below what it would otherwise have been.",
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 5"
+   },
+   {
+    "source": "richardson-1991-feedback-thought",
+    "locator": "on loop polarity"
+   }
+  ]
+ },
+ {
+  "term": "Feedback loop",
+  "group": "Causal loop diagrams",
+  "definition": "A closed chain of causal links in which a change eventually feeds back to influence itself. Feedback is the source of most dynamic behaviour in systems.",
+  "refs": [
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1, The Basics",
+    "quote": "A feedback loop is formed when changes in a stock affect the flows into or out of that same stock"
+   },
+   {
+    "source": "forrester-1961-industrial-dynamics",
+    "locator": "ch. 2"
+   },
+   {
+    "source": "lane-1997-industrial-dynamics-review",
+    "locator": "p. 1037 (on Forrester 1961)",
+    "quote": "linked by information feedback loops involving delays and non-linear relationships"
+   }
+  ]
+ },
+ {
+  "term": "Reinforcing loop (R)",
+  "group": "Causal loop diagrams",
+  "definition": "A feedback loop that amplifies change in whatever direction it starts: growth breeds growth, decline breeds decline. It has an even number of negative links.",
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 5"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1, The Basics",
+    "quote": "A reinforcing feedback loop enhances whatever direction of change is imposed on it"
+   }
+  ]
+ },
+ {
+  "term": "Balancing loop (B)",
+  "group": "Causal loop diagrams",
+  "definition": "A feedback loop that counteracts change and pushes a variable towards a goal or limit. It has an odd number of negative links.",
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 5"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1, The Basics",
+    "quote": "Balancing feedback loops are goal-seeking or stability-seeking"
+   }
+  ]
+ },
+ {
+  "term": "Delay",
+  "group": "Causal loop diagrams",
+  "definition": "Time between a cause and its effect. Delays in balancing loops cause overshoot and oscillation; people routinely underestimate them.",
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 11, Delays"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 2, A Brief Visit to the Systems Zoo",
+    "quote": "A delay in a balancing feedback loop makes a system likely to oscillate"
+   }
+  ]
+ },
+ {
+  "term": "Loop dominance",
+  "group": "Causal loop diagrams",
+  "definition": "At any moment some loops drive a system's behaviour more strongly than others. As conditions change, dominance can shift from one loop to another, and the system's behaviour changes with it.",
+  "refs": [
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 2, A Brief Visit to the Systems Zoo",
+    "quote": "This behavior is an example of shifting dominance of feedback loops"
+   }
+  ]
+ },
+ {
+  "term": "Goal-seeking behaviour",
+  "group": "Causal loop diagrams",
+  "definition": "The behaviour a balancing loop produces: a gap between the desired and actual state triggers corrective action that closes the gap.",
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 4, Structure and Behavior of Dynamic Systems"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 1, The Basics",
+    "quote": "This kind of stabilizing, goal-seeking, regulating loop is called a balancing feedback loop"
+   }
+  ]
+ },
+ {
+  "term": "System archetype",
+  "group": "Archetypes and traps",
+  "definition": "A recurring combination of loops that produces a recognisable pattern of behaviour across very different domains. Recognising one suggests where to intervene.",
+  "refs": [
+   {
+    "source": "senge-1990-fifth-discipline",
+    "locator": "ch. 6 and appendix 2, Systems Archetypes"
+   },
+   {
+    "source": "kim-1994-systems-archetypes",
+    "locator": "whole volume"
+   },
+   {
+    "source": "branz-2021-system-archetypes",
+    "locator": "p. 1",
+    "quote": "System archetypes are visual descriptions of generic, recurring system structures in the form of Causal Loop Diagrams"
+   }
+  ]
+ },
+ {
+  "term": "Limits to growth",
+  "group": "Archetypes and traps",
+  "definition": "A reinforcing process drives growth until it runs into a balancing process that slows or stops it. Pushing harder on growth does not help; the leverage is in the limit.",
+  "refs": [
+   {
+    "source": "senge-1990-fifth-discipline",
+    "locator": "ch. 6"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 2, A Brief Visit to the Systems Zoo",
+    "quote": "Neither renewable nor nonrenewable limits to growth allow a physical stock to grow forever"
+   },
+   {
+    "source": "branz-2021-system-archetypes",
+    "locator": "archetype #5",
+    "quote": "archetype illustrates a reinforcing growth loop: as more effort is applied, performance improves"
+   }
+  ]
+ },
+ {
+  "term": "Escalation",
+  "group": "Archetypes and traps",
+  "definition": "Two parties each respond to the other's actions as a threat, so each move provokes a stronger counter-move. A reinforcing loop made of two balancing intentions.",
+  "refs": [
+   {
+    "source": "senge-1990-fifth-discipline",
+    "locator": "appendix 2"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 5, System Traps"
+   }
+  ]
+ },
+ {
+  "term": "Fixes that fail",
+  "group": "Archetypes and traps",
+  "definition": "A fix relieves a symptom in the short term but has side effects that, after a delay, worsen the original problem.",
+  "refs": [
+   {
+    "source": "senge-1990-fifth-discipline",
+    "locator": "appendix 2"
+   },
+   {
+    "source": "kim-1994-systems-archetypes",
+    "locator": "whole volume"
+   },
+   {
+    "source": "branz-2021-system-archetypes",
+    "locator": "archetype #2",
+    "quote": "archetype describes attempts to address a problem through a short-term fix"
+   }
+  ]
+ },
+ {
+  "term": "Policy resistance",
+  "group": "Archetypes and traps",
+  "definition": "The tendency of interventions to be delayed, diluted or defeated by the system's response to the intervention itself, because other actors pursue their own goals.",
+  "refs": [
+   {
+    "source": "sterman-2002-esd-system-dynamics",
+    "locator": "p. 3",
+    "quote": "policy resistance, the tendency for interventions to be defeated by the response of the system to the intervention itself"
+   },
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 1"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 5, System Traps"
+   }
+  ]
+ },
+ {
+  "term": "Counterintuitive behaviour",
+  "group": "Archetypes and traps",
+  "definition": "Complex systems often respond to policies in the opposite way from what intuition predicts, because cause and effect are separated in time and space.",
+  "refs": [
+   {
+    "source": "forrester-1971-counterintuitive",
+    "locator": "whole article"
+   },
+   {
+    "source": "sterman-2002-esd-system-dynamics",
+    "locator": "p. 5",
+    "quote": "the often counterintuitive behavior of complex systems that emerges from the interactions of the agents over time"
+   }
+  ]
+ },
+ {
+  "term": "Constraint (binding constraint)",
+  "group": "Constraints and leverage",
+  "definition": "The single resource that limits a system's throughput at a given time. Improving anything other than the constraint does not raise output.",
+  "refs": [
+   {
+    "source": "goldratt-1984-the-goal",
+    "locator": "whole book (Theory of Constraints)"
+   }
+  ]
+ },
+ {
+  "term": "Leverage point",
+  "group": "Constraints and leverage",
+  "definition": "A place in a system where a small change can produce a large shift in behaviour. Meadows ranks them from weak (numbers, parameters) to strong (rules, goals, paradigms).",
+  "refs": [
+   {
+    "source": "meadows-1999-leverage-points",
+    "locator": "whole essay",
+    "quote": "Leverage points are points of power"
+   },
+   {
+    "source": "meadows-2008-thinking-in-systems",
+    "locator": "ch. 6, Leverage Points"
+   }
+  ]
+ },
+ {
+  "term": "Network hub",
+  "group": "Constraints and leverage",
+  "definition": "A node far more connected than others. Real-world networks tend to be asymmetric, with a few hubs that many flows pass through.",
+  "refs": [
+   {
+    "source": "farrell-newman-2019",
+    "locator": "p. 46",
+    "quote": "and are far more connected than others"
+   }
+  ]
+ },
+ {
+  "term": "Chokepoint (chokepoint effect)",
+  "group": "Constraints and leverage",
+  "definition": "A hub that is hard to bypass. The chokepoint effect is a state's ability, through jurisdiction over such a hub, to cut off or penalise others' use of it.",
+  "refs": [
+   {
+    "source": "farrell-newman-2019",
+    "locator": "pp. 55–58",
+    "quote": "involves privileged states' capacity to limit or penalize use of hubs by"
+   }
+  ]
+ },
+ {
+  "term": "Weaponized interdependence",
+  "group": "Constraints and leverage",
+  "definition": "The use, by states with jurisdiction over central nodes of global economic networks, of those nodes to gather information or deny access to adversaries.",
+  "refs": [
+   {
+    "source": "farrell-newman-2019",
+    "locator": "whole article"
+   },
+   {
+    "source": "lehdonvirta-2025-cloud-weaponised-interdependence",
+    "locator": "whole article (application to cloud data centres)"
+   }
+  ]
+ },
+ {
+  "term": "Betweenness centrality",
+  "group": "Networks and evidence",
+  "definition": "The share of shortest paths between all pairs of nodes that pass through a given node. High betweenness marks brokers and potential bottlenecks.",
+  "refs": [
+   {
+    "source": "freeman-1977-betweenness",
+    "locator": "whole article"
+   }
+  ]
+ },
+ {
+  "term": "Provenance",
+  "group": "Networks and evidence",
+  "definition": "A record of where a piece of information came from and how it was produced, so that its trustworthiness can be assessed.",
+  "refs": [
+   {
+    "source": "w3c-2013-prov-o",
+    "locator": "W3C Recommendation"
+   }
+  ]
+ },
+ {
+  "term": "Independence of evidence",
+  "group": "Networks and evidence",
+  "definition": "Two sources corroborate a claim only if one is not simply repeating the other. When reports echo a single origin, apparent agreement is really one source counted several times (circular reporting).",
+  "refs": []
+ },
+ {
+  "term": "Dynamic hypothesis",
+  "group": "Building a map (method)",
+  "definition": "A working theory that explains a problem's behaviour in terms of the system's feedback structure. You state it early, then test and revise it against evidence.",
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 3, The Modeling Process"
+   }
+  ]
+ },
+ {
+  "term": "Reference mode",
+  "group": "Building a map (method)",
+  "definition": "A graph of how key variables actually behaved over time (and might behave in future). It anchors a model to the pattern it must explain.",
+  "refs": [
+   {
+    "source": "sterman-2000-business-dynamics",
+    "locator": "ch. 3, The Modeling Process"
+   }
+  ]
+ },
+ {
+  "term": "Ontology",
+  "group": "Building a map (method)",
+  "definition": "An explicit specification of the concepts a model uses: which kinds of things exist and which relationships can hold between them. It is the contract every new piece of data must follow.",
+  "refs": [
+   {
+    "source": "gruber-1993-ontology",
+    "locator": "whole article"
+   },
+   {
+    "source": "hogan-2021-knowledge-graphs",
+    "locator": "§4, Schema, Identity, Context"
+   }
+  ]
+ },
+ {
+  "term": "Schema validation",
+  "group": "Building a map (method)",
+  "definition": "Checking data automatically against rules it must satisfy (required fields, allowed values, references that must exist). It turns modelling conventions into errors a machine can catch.",
+  "refs": [
+   {
+    "source": "w3c-2017-shacl",
+    "locator": "W3C Recommendation"
+   },
+   {
+    "source": "hogan-2021-knowledge-graphs",
+    "locator": "§3, validation"
+   }
+  ]
+ },
+ {
+  "term": "Citation analysis",
+  "group": "Building a map (method)",
+  "definition": "Studying who cites whom to trace how ideas and evidence travel, and to see which sources a field depends on.",
+  "refs": [
+   {
+    "source": "garfield-1955-citation",
+    "locator": "whole article"
+   }
+  ]
+ },
+ {
+  "term": "Force-directed layout",
+  "group": "Building a map (method)",
+  "definition": "A way of drawing graphs by simulating physics: nodes repel each other, edges act as springs, and the picture settles where forces balance. Extra forces can pull nodes into meaningful positions.",
+  "refs": [
+   {
+    "source": "fruchterman-1991-force",
+    "locator": "whole article"
+   },
+   {
+    "source": "bostock-2011-d3",
+    "locator": "whole article (the D3 library used here)"
+   }
+  ]
+ },
+ {
+  "term": "Knowledge graph",
+  "group": "Knowledge graphs",
+  "definition": "A graph of data intended to accumulate knowledge about the real world, with entities as nodes, relations as edges, a schema, stable identifiers and provenance.",
+  "refs": [
+   {
+    "source": "hogan-2021-knowledge-graphs",
+    "locator": "§1, Introduction"
+   }
+  ]
+ },
+ {
+  "term": "Triple (RDF)",
+  "group": "Knowledge graphs",
+  "definition": "The basic unit of the RDF standard: subject · predicate · object, each identified by a URI. A set of triples is a graph that any RDF tool can query with SPARQL.",
+  "refs": [
+   {
+    "source": "w3c-2014-rdf11",
+    "locator": "§3, RDF Graphs"
+   }
+  ]
+ },
+ {
+  "term": "Property graph",
+  "group": "Knowledge graphs",
+  "definition": "A graph model in which nodes and relationships both carry key–value properties. Queried with Cypher or the ISO GQL standard; used by databases such as Neo4j.",
+  "refs": [
+   {
+    "source": "angles-2017-graph-query",
+    "locator": "§2, data models",
+    "quote": "property graphs, where nodes and edges can further have attributes"
+   }
+  ]
+ },
+ {
+  "term": "Reification",
+  "group": "Knowledge graphs",
+  "definition": "Turning a statement into a node so you can say things about it: who claims it, from which source, with what confidence. RDF needs it because a plain triple cannot carry properties.",
+  "refs": [
+   {
+    "source": "hogan-2021-knowledge-graphs",
+    "locator": "§3, Deductive knowledge / §4 Context"
+   }
+  ]
+ },
+ {
+  "term": "GraphRAG",
+  "group": "Knowledge graphs",
+  "definition": "Retrieval-augmented generation in which a language model first builds or uses a graph of entities and their relations, then answers from that structure rather than from loose text chunks.",
+  "refs": [
+   {
+    "source": "edge-2024-graphrag",
+    "locator": "whole paper"
+   }
+  ]
+ }
+]

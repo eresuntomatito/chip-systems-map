@@ -1,0 +1,299 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "graph.schema.json",
+ "title": "Systems map graph (data/graph.json)",
+ "type": "object",
+ "required": [
+  "meta",
+  "nodes",
+  "edges"
+ ],
+ "$defs": {
+  "evidence": {
+   "type": "object",
+   "required": [
+    "source",
+    "claim",
+    "confidence"
+   ],
+   "properties": {
+    "source": {
+     "type": "string",
+     "description": "Id of a source in data/sources.json (or learn/sources.json)."
+    },
+    "claim": {
+     "type": "string",
+     "description": "Our paraphrase of what the source supports."
+    },
+    "quote": {
+     "type": "string",
+     "description": "Short verbatim passage from the source (under ~25 words). Omit only for the modeller's own inference."
+    },
+    "confidence": {
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    }
+   }
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_\\-]+$"
+  }
+ },
+ "properties": {
+  "meta": {
+   "type": "object",
+   "required": [
+    "title",
+    "as_of"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "as_of": {
+     "type": "string",
+     "description": "Date the data refers to, YYYY-MM-DD."
+    },
+    "scope": {
+     "type": "string"
+    },
+    "license": {
+     "type": "string"
+    }
+   }
+  },
+  "nodes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "type"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "label": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "description": "A key of node_types in config.json."
+     },
+     "column": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Position left to right in the Structure view."
+     },
+     "band": {
+      "type": "string",
+      "description": "A key of layout.bands in config.json."
+     },
+     "region": {
+      "type": "string"
+     },
+     "chokepoint": {
+      "type": "boolean"
+     },
+     "evidence_optional": {
+      "type": "boolean"
+     },
+     "desc": {
+      "type": "string"
+     },
+     "insight": {
+      "type": "string",
+      "description": "One sentence on why it matters, shown on hover."
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/evidence"
+      }
+     }
+    }
+   }
+  },
+  "edges": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "from",
+     "to",
+     "rel",
+     "evidence"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "from": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     },
+     "rel": {
+      "type": "string",
+      "description": "A key of relations in config.json."
+     },
+     "desc": {
+      "type": "string"
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/evidence"
+      },
+      "minItems": 1
+     }
+    }
+   }
+  },
+  "causal": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "from",
+     "to",
+     "polarity",
+     "evidence"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "from": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     },
+     "polarity": {
+      "enum": [
+       "+",
+       "-"
+      ]
+     },
+     "delay": {
+      "type": "boolean"
+     },
+     "contested": {
+      "type": "boolean"
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/evidence"
+      },
+      "minItems": 1
+     }
+    }
+   }
+  },
+  "loops": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "name",
+     "edges"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "type": {
+      "enum": [
+       "R",
+       "B"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "archetype": {
+      "type": "string"
+     },
+     "edges": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      },
+      "description": "Causal link ids in order; the loop must close."
+     },
+     "story": {
+      "type": "string"
+     },
+     "evidence_status": {
+      "enum": [
+       "supported",
+       "contested",
+       "hypothesis"
+      ]
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/evidence"
+      }
+     }
+    }
+   }
+  },
+  "constraints": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "binding",
+     "nodes"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "name": {
+      "type": "string"
+     },
+     "binding": {
+      "type": "string"
+     },
+     "nodes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "story": {
+      "type": "string"
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/evidence"
+      }
+     }
+    }
+   }
+  }
+ }
+}

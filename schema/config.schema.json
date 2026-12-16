@@ -1,0 +1,178 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "config.schema.json",
+ "title": "Map configuration (maps/<map>/config.json)",
+ "type": "object",
+ "required": [
+  "title",
+  "node_types",
+  "relations",
+  "layout"
+ ],
+ "properties": {
+  "title": {
+   "type": "string"
+  },
+  "search_description": {
+   "type": "string"
+  },
+  "meta": {
+   "type": "string"
+  },
+  "headline": {
+   "type": "string"
+  },
+  "lede": {
+   "type": "string"
+  },
+  "intro": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "start": {
+   "type": "object",
+   "properties": {
+    "node": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "repo": {
+   "type": "string"
+  },
+  "namespace": {
+   "type": "string"
+  },
+  "featured": {
+   "type": "boolean"
+  },
+  "glossary_core": {
+   "type": "boolean"
+  },
+  "layout": {
+   "type": "object",
+   "required": [
+    "columns",
+    "bands"
+   ],
+   "properties": {
+    "columns": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "bands": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "flow_label": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "node_types": {
+   "type": "object",
+   "required": [
+    "variable"
+   ],
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "label"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "relations": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "flow": {
+      "type": "boolean"
+     },
+     "style": {
+      "enum": [
+       "flow",
+       "restrict",
+       "fund",
+       "plain"
+      ]
+     }
+    }
+   }
+  },
+  "organisations": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "name",
+     "pattern"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "pattern": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "notes": {
+   "type": "object",
+   "properties": {
+    "sources": {
+     "type": "string"
+    }
+   }
+  },
+  "process": {
+   "type": "object",
+   "properties": {
+    "intro": {
+     "type": "string"
+    },
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

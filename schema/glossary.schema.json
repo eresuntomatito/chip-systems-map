@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "glossary.schema.json",
+ "title": "Glossary (learn/glossary.json core terms, or a map's data/glossary.json)",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "term"
+  ],
+  "properties": {
+   "term": {
+    "type": "string"
+   },
+   "group": {
+    "type": "string"
+   },
+   "definition": {
+    "type": "string",
+    "description": "Present = a full term. Absent (in a map) = a note on the core term of the same name."
+   },
+   "in_map": {
+    "type": "string"
+   },
+   "map": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "refs": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "source"
+     ],
+     "properties": {
+      "source": {
+       "type": "string"
+      },
+      "locator": {
+       "type": "string"
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,35 +1,41 @@
 [
  {
-  "term": "Balancing loop",
-  "group": "Feedback",
-  "definition": "A feedback loop that pushes a stock towards a goal and resists change away from it. Marked B.",
+  "term": "Balancing loop (B)",
   "in_map": "B1 (the thermostat) and B2 (the heat leak).",
   "map": [
    "B1",
    "B2"
-  ],
-  "refs": [
-   {
-    "source": "meadows-1999-leverage-points",
-    "locator": "Leverage point 8",
-    "quote": "A thermostat loop is the classic example."
-   }
   ]
  },
  {
   "term": "Loop dominance",
-  "group": "Feedback",
-  "definition": "Which loop drives a system's behaviour at a given moment. Dominance can shift as conditions change.",
-  "in_map": "On a very cold day the heat leak (B2) can beat the thermostat (B1).",
+  "in_map": "On a very cold day, in a leaky house, the heat leak (B2) beats the thermostat (B1).",
   "map": [
    "B2"
-  ],
-  "refs": [
-   {
-    "source": "meadows-2008-thinking-in-systems",
-    "locator": "ch. 2",
-    "quote": "shifting dominance in the thermostat system"
-   }
+  ]
+ },
+ {
+  "term": "Stock and flow",
+  "in_map": "The heat in the room is the stock; the furnace and the leak are its inflow and outflow.",
+  "map": [
+   "room",
+   "c3",
+   "c4"
+  ]
+ },
+ {
+  "term": "Goal-seeking behaviour",
+  "in_map": "B1 pulls the room towards the thermostat setting.",
+  "map": [
+   "B1"
+  ]
+ },
+ {
+  "term": "Leverage point",
+  "in_map": "The thermostat setting, and insulation (a parameter that changes which loop dominates).",
+  "map": [
+   "thermostat",
+   "c6"
   ]
  }
 ]

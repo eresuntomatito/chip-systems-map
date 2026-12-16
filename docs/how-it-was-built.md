@@ -151,6 +151,9 @@ Luis asked how much of the repository someone could reuse for a different topic.
 - **Engine from content.** Everything topic-specific moved into `maps/chips/config.json` or onto the nodes themselves (`column`, `band`). The template, scripts and guides no longer mention chips. The config doubles as the ontology: an undefined node type or relation is now a build error.
 - **A starter map and a scaffold.** `maps/starter/` is the smallest complete example, Meadows' thermostat (two balancing loops and shifting dominance, 15 verified quotes), and `scripts/new_map.py` copies it to start a new map.
 - **An agent contract.** `AGENTS.md` tells an AI agent the rules of the repository: the evidence rule, the build as the gate, and never committing private sources.
+- **Spreadsheets and schemas.** `scripts/sheet.py` exports a map to six CSV files and imports them back, losslessly, so people who think in spreadsheets can build maps too. JSON Schemas in `schema/` describe every file; the build checks them first, and editors use them for autocomplete.
+- **A shared glossary.** The 37 core terms and the 26 sources behind them moved to `learn/`, so every map shares them; each map only notes where a term shows up in it, or adds terms of its own.
+- **Checks on every push, and a citation.** A GitHub workflow builds every map, scaffolds a new one, round-trips the spreadsheet format and fails if a private source file is ever tracked (the same guard runs in the build). `CITATION.cff` says how to cite the work.
 - **Proof of no regression.** The chip map was rendered before and after in a headless browser: identical text, links and node positions.
 
 ## 3. Design decisions and why
